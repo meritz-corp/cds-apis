@@ -407,6 +407,10 @@ message MarketMakingPricing {
 
     // 자기 ETF 마지막 체결가를 mid 로 따라가는 프라이싱
     LastFilledPricing last_filled = 5;
+
+    // 주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를
+    // 이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동).
+    UnderlyingPricing underlying = 6;
   }
 }
 
@@ -418,6 +422,10 @@ message MeanBidAsk {}
 
 // EtfPricing::LastFilled — ETF 자기 마지막 체결가 추종 (추가 파라미터 없음)
 message LastFilledPricing {}
+
+// 주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를
+// 이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동).
+message UnderlyingPricing {}
 
 // EtfPricing::FutureBasis { prev_index }
 message Nav {

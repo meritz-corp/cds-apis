@@ -189,7 +189,7 @@ pub struct MarketMakingConfiguration {
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MarketMakingPricing {
     /// EtfPricing 전략 (oneof)
-    #[prost(oneof="market_making_pricing::Pricing", tags="1, 2, 3, 4, 5")]
+    #[prost(oneof="market_making_pricing::Pricing", tags="1, 2, 3, 4, 5, 6")]
     pub pricing: ::core::option::Option<market_making_pricing::Pricing>,
 }
 /// Nested message and enum types in `MarketMakingPricing`.
@@ -213,6 +213,10 @@ pub mod market_making_pricing {
         /// 자기 ETF 마지막 체결가를 mid 로 따라가는 프라이싱
         #[prost(message, tag="5")]
         LastFilled(super::LastFilledPricing),
+        /// 주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를
+        /// 이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동).
+        #[prost(message, tag="6")]
+        Underlying(super::UnderlyingPricing),
     }
 }
 /// EtfPricing::PdfNavHedge
@@ -229,6 +233,12 @@ pub struct MeanBidAsk {
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct LastFilledPricing {
+}
+/// 주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를
+/// 이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동).
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct UnderlyingPricing {
 }
 /// EtfPricing::FutureBasis { prev_index }
 #[allow(clippy::derive_partial_eq_without_eq)]

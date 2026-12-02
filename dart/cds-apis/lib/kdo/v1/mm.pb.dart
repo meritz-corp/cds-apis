@@ -692,6 +692,7 @@ enum MarketMakingPricing_Pricing {
   nav, 
   krxNav, 
   lastFilled, 
+  underlying, 
   notSet
 }
 
@@ -703,6 +704,7 @@ class MarketMakingPricing extends $pb.GeneratedMessage {
     Nav? nav,
     KrxNav? krxNav,
     LastFilledPricing? lastFilled,
+    UnderlyingPricing? underlying,
   }) {
     final result = create();
     if (plainFollow != null) result.plainFollow = plainFollow;
@@ -710,6 +712,7 @@ class MarketMakingPricing extends $pb.GeneratedMessage {
     if (nav != null) result.nav = nav;
     if (krxNav != null) result.krxNav = krxNav;
     if (lastFilled != null) result.lastFilled = lastFilled;
+    if (underlying != null) result.underlying = underlying;
     return result;
   }
 
@@ -724,15 +727,17 @@ class MarketMakingPricing extends $pb.GeneratedMessage {
     3 : MarketMakingPricing_Pricing.nav,
     4 : MarketMakingPricing_Pricing.krxNav,
     5 : MarketMakingPricing_Pricing.lastFilled,
+    6 : MarketMakingPricing_Pricing.underlying,
     0 : MarketMakingPricing_Pricing.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'MarketMakingPricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.mm'), createEmptyInstance: create)
-    ..oo(0, [1, 2, 3, 4, 5])
+    ..oo(0, [1, 2, 3, 4, 5, 6])
     ..aOM<PlainFollow>(1, _omitFieldNames ? '' : 'plainFollow', subBuilder: PlainFollow.create)
     ..aOM<MeanBidAsk>(2, _omitFieldNames ? '' : 'meanBidAsk', subBuilder: MeanBidAsk.create)
     ..aOM<Nav>(3, _omitFieldNames ? '' : 'nav', subBuilder: Nav.create)
     ..aOM<KrxNav>(4, _omitFieldNames ? '' : 'krxNav', subBuilder: KrxNav.create)
     ..aOM<LastFilledPricing>(5, _omitFieldNames ? '' : 'lastFilled', subBuilder: LastFilledPricing.create)
+    ..aOM<UnderlyingPricing>(6, _omitFieldNames ? '' : 'underlying', subBuilder: UnderlyingPricing.create)
     ..hasRequiredFields = false
   ;
 
@@ -815,6 +820,19 @@ class MarketMakingPricing extends $pb.GeneratedMessage {
   void clearLastFilled() => $_clearField(5);
   @$pb.TagNumber(5)
   LastFilledPricing ensureLastFilled() => $_ensure(4);
+
+  /// 주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를
+  /// 이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동).
+  @$pb.TagNumber(6)
+  UnderlyingPricing get underlying => $_getN(5);
+  @$pb.TagNumber(6)
+  set underlying(UnderlyingPricing value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasUnderlying() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearUnderlying() => $_clearField(6);
+  @$pb.TagNumber(6)
+  UnderlyingPricing ensureUnderlying() => $_ensure(5);
 }
 
 /// EtfPricing::PdfNavHedge
@@ -908,6 +926,38 @@ class LastFilledPricing extends $pb.GeneratedMessage {
   @$core.pragma('dart2js:noInline')
   static LastFilledPricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<LastFilledPricing>(create);
   static LastFilledPricing? _defaultInstance;
+}
+
+/// 주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를
+/// 이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동).
+class UnderlyingPricing extends $pb.GeneratedMessage {
+  factory UnderlyingPricing() => create();
+
+  UnderlyingPricing._();
+
+  factory UnderlyingPricing.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory UnderlyingPricing.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UnderlyingPricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.mm'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnderlyingPricing clone() => UnderlyingPricing()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  UnderlyingPricing copyWith(void Function(UnderlyingPricing) updates) => super.copyWith((message) => updates(message as UnderlyingPricing)) as UnderlyingPricing;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UnderlyingPricing create() => UnderlyingPricing._();
+  @$core.override
+  UnderlyingPricing createEmptyInstance() => create();
+  static $pb.PbList<UnderlyingPricing> createRepeated() => $pb.PbList<UnderlyingPricing>();
+  @$core.pragma('dart2js:noInline')
+  static UnderlyingPricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UnderlyingPricing>(create);
+  static UnderlyingPricing? _defaultInstance;
 }
 
 /// EtfPricing::FutureBasis { prev_index }

@@ -281,6 +281,7 @@ const MarketMakingPricing$json = {
     {'1': 'nav', '3': 3, '4': 1, '5': 11, '6': '.kdo.v1.mm.Nav', '9': 0, '10': 'nav'},
     {'1': 'krx_nav', '3': 4, '4': 1, '5': 11, '6': '.kdo.v1.mm.KrxNav', '9': 0, '10': 'krxNav'},
     {'1': 'last_filled', '3': 5, '4': 1, '5': 11, '6': '.kdo.v1.mm.LastFilledPricing', '9': 0, '10': 'lastFilled'},
+    {'1': 'underlying', '3': 6, '4': 1, '5': 11, '6': '.kdo.v1.mm.UnderlyingPricing', '9': 0, '10': 'underlying'},
   ],
   '8': [
     {'1': 'pricing'},
@@ -294,7 +295,8 @@ final $typed_data.Uint8List marketMakingPricingDescriptor = $convert.base64Decod
     'djEubW0uTWVhbkJpZEFza0gAUgptZWFuQmlkQXNrEiIKA25hdhgDIAEoCzIOLmtkby52MS5tbS'
     '5OYXZIAFIDbmF2EiwKB2tyeF9uYXYYBCABKAsyES5rZG8udjEubW0uS3J4TmF2SABSBmtyeE5h'
     'dhI/CgtsYXN0X2ZpbGxlZBgFIAEoCzIcLmtkby52MS5tbS5MYXN0RmlsbGVkUHJpY2luZ0gAUg'
-    'psYXN0RmlsbGVkQgkKB3ByaWNpbmc=');
+    'psYXN0RmlsbGVkEj4KCnVuZGVybHlpbmcYBiABKAsyHC5rZG8udjEubW0uVW5kZXJseWluZ1By'
+    'aWNpbmdIAFIKdW5kZXJseWluZ0IJCgdwcmljaW5n');
 
 @$core.Deprecated('Use plainFollowDescriptor instead')
 const PlainFollow$json = {
@@ -322,6 +324,15 @@ const LastFilledPricing$json = {
 /// Descriptor for `LastFilledPricing`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List lastFilledPricingDescriptor = $convert.base64Decode(
     'ChFMYXN0RmlsbGVkUHJpY2luZw==');
+
+@$core.Deprecated('Use underlyingPricingDescriptor instead')
+const UnderlyingPricing$json = {
+  '1': 'UnderlyingPricing',
+};
+
+/// Descriptor for `UnderlyingPricing`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List underlyingPricingDescriptor = $convert.base64Decode(
+    'ChFVbmRlcmx5aW5nUHJpY2luZw==');
 
 @$core.Deprecated('Use navDescriptor instead')
 const Nav$json = {

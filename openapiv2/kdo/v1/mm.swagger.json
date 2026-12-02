@@ -2073,6 +2073,10 @@
         "lastFilled": {
           "$ref": "#/definitions/mmLastFilledPricing",
           "title": "자기 ETF 마지막 체결가를 mid 로 따라가는 프라이싱"
+        },
+        "underlying": {
+          "$ref": "#/definitions/mmUnderlyingPricing",
+          "description": "주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를\n이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동)."
         }
       },
       "title": "NAV pricing 상세 설정"
@@ -2748,6 +2752,10 @@
         }
       },
       "title": "Trade Analyzer 런타임 상태 (갤럭티코 SingleTradeAnalyzer 포팅)"
+    },
+    "mmUnderlyingPricing": {
+      "type": "object",
+      "description": "주식선물 MM 슬롯 전용 — 선물 마스터의 기초자산(underlying_code) 주식 중간가 × (선물 기준가 ÷ 주식 기준가)를\n이론가로 쓰고, 장중 basis 변화는 F2M 이 따른다. 파라미터 없음(기초주식은 선물 마스터에서 자동)."
     },
     "protobufAny": {
       "type": "object",
