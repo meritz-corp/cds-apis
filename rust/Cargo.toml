@@ -1,6 +1,6 @@
 [package]
 name = "ids-apis"
-version = "1.0.562"
+version = "1.0.563"
 edition = "2021"
 description = "IDS APIs in Rust"
 license = "MIT"

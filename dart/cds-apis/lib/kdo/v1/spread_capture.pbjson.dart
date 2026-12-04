@@ -142,12 +142,16 @@ const SpreadCapture$json = {
     {'1': 'reentry_ticks', '3': 14, '4': 1, '5': 1, '10': 'reentryTicks'},
     {'1': 'flatten_start_ticks', '3': 19, '4': 1, '5': 1, '9': 1, '10': 'flattenStartTicks', '17': true},
     {'1': 'flatten_amend_ticks', '3': 18, '4': 1, '5': 1, '10': 'flattenAmendTicks'},
+    {'1': 'thin_opposite_ticks', '3': 23, '4': 1, '5': 1, '9': 2, '10': 'thinOppositeTicks', '17': true},
+    {'1': 'thin_opposite_ratio', '3': 24, '4': 1, '5': 1, '9': 3, '10': 'thinOppositeRatio', '17': true},
     {'1': 'max_net_quantity', '3': 16, '4': 1, '5': 3, '10': 'maxNetQuantity'},
     {'1': 'update_time', '3': 17, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '8': {}, '10': 'updateTime'},
   ],
   '8': [
     {'1': '_unwind_threshold_ticks'},
     {'1': '_flatten_start_ticks'},
+    {'1': '_thin_opposite_ticks'},
+    {'1': '_thin_opposite_ratio'},
   ],
   '9': [
     {'1': 15, '2': 16},
@@ -169,11 +173,14 @@ final $typed_data.Uint8List spreadCaptureDescriptor = $convert.base64Decode(
     'FSDnRocmVzaG9sZFRpY2tzEjkKFnVud2luZF90aHJlc2hvbGRfdGlja3MYFiABKAFIAFIUdW53'
     'aW5kVGhyZXNob2xkVGlja3OIAQESIwoNcmVlbnRyeV90aWNrcxgOIAEoAVIMcmVlbnRyeVRpY2'
     'tzEjMKE2ZsYXR0ZW5fc3RhcnRfdGlja3MYEyABKAFIAVIRZmxhdHRlblN0YXJ0VGlja3OIAQES'
-    'LgoTZmxhdHRlbl9hbWVuZF90aWNrcxgSIAEoAVIRZmxhdHRlbkFtZW5kVGlja3MSKAoQbWF4X2'
-    '5ldF9xdWFudGl0eRgQIAEoA1IObWF4TmV0UXVhbnRpdHkSQQoLdXBkYXRlX3RpbWUYESABKAsy'
-    'Gi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgTiQQEDUgp1cGRhdGVUaW1lQhkKF191bndpbm'
-    'RfdGhyZXNob2xkX3RpY2tzQhYKFF9mbGF0dGVuX3N0YXJ0X3RpY2tzSgQIDxAQUhZmbGF0dGVu'
-    'X3NsaXBwYWdlX3RpY2tz');
+    'LgoTZmxhdHRlbl9hbWVuZF90aWNrcxgSIAEoAVIRZmxhdHRlbkFtZW5kVGlja3MSMwoTdGhpbl'
+    '9vcHBvc2l0ZV90aWNrcxgXIAEoAUgCUhF0aGluT3Bwb3NpdGVUaWNrc4gBARIzChN0aGluX29w'
+    'cG9zaXRlX3JhdGlvGBggASgBSANSEXRoaW5PcHBvc2l0ZVJhdGlviAEBEigKEG1heF9uZXRfcX'
+    'VhbnRpdHkYECABKANSDm1heE5ldFF1YW50aXR5EkEKC3VwZGF0ZV90aW1lGBEgASgLMhouZ29v'
+    'Z2xlLnByb3RvYnVmLlRpbWVzdGFtcEIE4kEBA1IKdXBkYXRlVGltZUIZChdfdW53aW5kX3Rocm'
+    'VzaG9sZF90aWNrc0IWChRfZmxhdHRlbl9zdGFydF90aWNrc0IWChRfdGhpbl9vcHBvc2l0ZV90'
+    'aWNrc0IWChRfdGhpbl9vcHBvc2l0ZV9yYXRpb0oECA8QEFIWZmxhdHRlbl9zbGlwcGFnZV90aW'
+    'Nrcw==');
 
 @$core.Deprecated('Use spreadCaptureOrderDescriptor instead')
 const SpreadCaptureOrder$json = {

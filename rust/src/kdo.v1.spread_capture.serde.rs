@@ -917,6 +917,12 @@ impl serde::Serialize for SpreadCapture {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.spread_capture.SpreadCapture", len)?;
         if true {
             struct_ser.serialize_field("etf_symbol", &self.etf_symbol)?;
@@ -983,6 +989,12 @@ impl serde::Serialize for SpreadCapture {
         if true {
             struct_ser.serialize_field("flatten_amend_ticks", &self.flatten_amend_ticks)?;
         }
+        if let Some(v) = self.thin_opposite_ticks.as_ref() {
+            struct_ser.serialize_field("thin_opposite_ticks", v)?;
+        }
+        if let Some(v) = self.thin_opposite_ratio.as_ref() {
+            struct_ser.serialize_field("thin_opposite_ratio", v)?;
+        }
         if true {
             #[allow(clippy::needless_borrow)]
             #[allow(clippy::needless_borrows_for_generic_args)]
@@ -1036,6 +1048,10 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
             "flattenStartTicks",
             "flatten_amend_ticks",
             "flattenAmendTicks",
+            "thin_opposite_ticks",
+            "thinOppositeTicks",
+            "thin_opposite_ratio",
+            "thinOppositeRatio",
             "max_net_quantity",
             "maxNetQuantity",
             "update_time",
@@ -1063,6 +1079,8 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
             ReentryTicks,
             FlattenStartTicks,
             FlattenAmendTicks,
+            ThinOppositeTicks,
+            ThinOppositeRatio,
             MaxNetQuantity,
             UpdateTime,
             __SkipField__,
@@ -1106,6 +1124,8 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                             "reentryTicks" | "reentry_ticks" => Ok(GeneratedField::ReentryTicks),
                             "flattenStartTicks" | "flatten_start_ticks" => Ok(GeneratedField::FlattenStartTicks),
                             "flattenAmendTicks" | "flatten_amend_ticks" => Ok(GeneratedField::FlattenAmendTicks),
+                            "thinOppositeTicks" | "thin_opposite_ticks" => Ok(GeneratedField::ThinOppositeTicks),
+                            "thinOppositeRatio" | "thin_opposite_ratio" => Ok(GeneratedField::ThinOppositeRatio),
                             "maxNetQuantity" | "max_net_quantity" => Ok(GeneratedField::MaxNetQuantity),
                             "updateTime" | "update_time" => Ok(GeneratedField::UpdateTime),
                             _ => Ok(GeneratedField::__SkipField__),
@@ -1146,6 +1166,8 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                 let mut reentry_ticks__ = None;
                 let mut flatten_start_ticks__ = None;
                 let mut flatten_amend_ticks__ = None;
+                let mut thin_opposite_ticks__ = None;
+                let mut thin_opposite_ratio__ = None;
                 let mut max_net_quantity__ = None;
                 let mut update_time__ = None;
                 while let Some(k) = map_.next_key()? {
@@ -1296,6 +1318,22 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                                 Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
                             ;
                         }
+                        GeneratedField::ThinOppositeTicks => {
+                            if thin_opposite_ticks__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("thinOppositeTicks"));
+                            }
+                            thin_opposite_ticks__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::ThinOppositeRatio => {
+                            if thin_opposite_ratio__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("thinOppositeRatio"));
+                            }
+                            thin_opposite_ratio__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
                         GeneratedField::MaxNetQuantity => {
                             if max_net_quantity__.is_some() {
                                 return Err(serde::de::Error::duplicate_field("maxNetQuantity"));
@@ -1335,6 +1373,8 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                     reentry_ticks: reentry_ticks__.unwrap_or_default(),
                     flatten_start_ticks: flatten_start_ticks__,
                     flatten_amend_ticks: flatten_amend_ticks__.unwrap_or_default(),
+                    thin_opposite_ticks: thin_opposite_ticks__,
+                    thin_opposite_ratio: thin_opposite_ratio__,
                     max_net_quantity: max_net_quantity__.unwrap_or_default(),
                     update_time: update_time__,
                 })

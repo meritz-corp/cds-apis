@@ -49,6 +49,8 @@ class SpreadCapture extends $pb.GeneratedMessage {
     $core.double? bidOffset,
     $core.double? askOffset,
     $core.double? unwindThresholdTicks,
+    $core.double? thinOppositeTicks,
+    $core.double? thinOppositeRatio,
   }) {
     final result = create();
     if (etfSymbol != null) result.etfSymbol = etfSymbol;
@@ -72,6 +74,8 @@ class SpreadCapture extends $pb.GeneratedMessage {
     if (bidOffset != null) result.bidOffset = bidOffset;
     if (askOffset != null) result.askOffset = askOffset;
     if (unwindThresholdTicks != null) result.unwindThresholdTicks = unwindThresholdTicks;
+    if (thinOppositeTicks != null) result.thinOppositeTicks = thinOppositeTicks;
+    if (thinOppositeRatio != null) result.thinOppositeRatio = thinOppositeRatio;
     return result;
   }
 
@@ -102,6 +106,8 @@ class SpreadCapture extends $pb.GeneratedMessage {
     ..a<$core.double>(20, _omitFieldNames ? '' : 'bidOffset', $pb.PbFieldType.OD)
     ..a<$core.double>(21, _omitFieldNames ? '' : 'askOffset', $pb.PbFieldType.OD)
     ..a<$core.double>(22, _omitFieldNames ? '' : 'unwindThresholdTicks', $pb.PbFieldType.OD)
+    ..a<$core.double>(23, _omitFieldNames ? '' : 'thinOppositeTicks', $pb.PbFieldType.OD)
+    ..a<$core.double>(24, _omitFieldNames ? '' : 'thinOppositeRatio', $pb.PbFieldType.OD)
     ..hasRequiredFields = false
   ;
 
@@ -341,6 +347,31 @@ class SpreadCapture extends $pb.GeneratedMessage {
   $core.bool hasUnwindThresholdTicks() => $_has(20);
   @$pb.TagNumber(22)
   void clearUnwindThresholdTicks() => $_clearField(22);
+
+  /// 얇은 상대 호가 청산 임계 (선물 틱, 소수 가능) — 공정가가 불리한 방향 틱 경계(매수 노출이면 아래 경계, 매도 노출이면 위 경계)까지 이만큼
+  /// 남았고, 시장 상대 1호가(매도 청산은 매수 1호가, 매수 청산은 매도 1호가)가 그 경계 가격인데 그 잔량(그 가격의 우리 상주 호가 제외)이
+  /// 순노출 × thin_opposite_ratio 보다 적으면 청산 시작선 전이라도 그 경계 가격 지정가로 청산한다. 임계보다 크면 안전 구간에서도 — 그때는
+  /// 경계 쪽 상주 호가를 먼저 비키고 청산을 낸다. 이렇게 낸 청산은 공정가가 경계에서 max(임계, 이 값) + 되돌림 여유 밖으로 돌아가면 거둔다.
+  /// 0 이상, 이 값 + 되돌림 여유는 호가단위 − 임계(원 환산)보다 작아야 한다. thin_opposite_ratio 와 함께 넣고, 둘 다 없으면 끈다
+  @$pb.TagNumber(23)
+  $core.double get thinOppositeTicks => $_getN(21);
+  @$pb.TagNumber(23)
+  set thinOppositeTicks($core.double value) => $_setDouble(21, value);
+  @$pb.TagNumber(23)
+  $core.bool hasThinOppositeTicks() => $_has(21);
+  @$pb.TagNumber(23)
+  void clearThinOppositeTicks() => $_clearField(23);
+
+  /// 얇은 상대 호가 배수 (소수 가능, 0 보다 큼) — 시장 상대 1호가 잔량(그 가격의 우리 상주 호가 제외)이 순노출 × 이 값보다 적으면 얇다고 본다.
+  /// thin_opposite_ticks 와 함께 넣는다
+  @$pb.TagNumber(24)
+  $core.double get thinOppositeRatio => $_getN(22);
+  @$pb.TagNumber(24)
+  set thinOppositeRatio($core.double value) => $_setDouble(22, value);
+  @$pb.TagNumber(24)
+  $core.bool hasThinOppositeRatio() => $_has(22);
+  @$pb.TagNumber(24)
+  void clearThinOppositeRatio() => $_clearField(24);
 }
 
 /// 살아 있는 주문 1건 — 상주 호가 또는 전환 구간 청산
