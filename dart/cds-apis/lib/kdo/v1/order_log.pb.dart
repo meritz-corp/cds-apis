@@ -52,6 +52,7 @@ class OrderLog extends $pb.GeneratedMessage {
     $3.OrderTpCode? tpCode,
     $core.String? cancellationCode,
     $core.String? askTypeCode,
+    $core.String? programTradingTypeCode,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -79,6 +80,7 @@ class OrderLog extends $pb.GeneratedMessage {
     if (tpCode != null) result.tpCode = tpCode;
     if (cancellationCode != null) result.cancellationCode = cancellationCode;
     if (askTypeCode != null) result.askTypeCode = askTypeCode;
+    if (programTradingTypeCode != null) result.programTradingTypeCode = programTradingTypeCode;
     return result;
   }
 
@@ -113,6 +115,7 @@ class OrderLog extends $pb.GeneratedMessage {
     ..e<$3.OrderTpCode>(24, _omitFieldNames ? '' : 'tpCode', $pb.PbFieldType.OE, defaultOrMaker: $3.OrderTpCode.ORDER_TP_CODE_UNSPECIFIED, valueOf: $3.OrderTpCode.valueOf, enumValues: $3.OrderTpCode.values)
     ..aOS(25, _omitFieldNames ? '' : 'cancellationCode')
     ..aOS(26, _omitFieldNames ? '' : 'askTypeCode')
+    ..aOS(27, _omitFieldNames ? '' : 'programTradingTypeCode')
     ..hasRequiredFields = false
   ;
 
@@ -397,6 +400,18 @@ class OrderLog extends $pb.GeneratedMessage {
   $core.bool hasAskTypeCode() => $_has(24);
   @$pb.TagNumber(26)
   void clearAskTypeCode() => $_clearField(26);
+
+  /// PT구분코드(KRX 호가 25번 칸, 2자리). 현물 00 일반·11 지수차익·12 주식차익·23 ETF LP 헤지 등, 파생 00 일반·10 차익·20 헤지.
+  /// 접수·거래소 거부·FEP 거부·자동취소 전문이 되돌려 준 값이고, 체결 행은 비어 있다(체결 전문에 PT 칸이 없음).
+  /// 이 필드 추가 전 행은 비어 있다(백필 안 함).
+  @$pb.TagNumber(27)
+  $core.String get programTradingTypeCode => $_getSZ(25);
+  @$pb.TagNumber(27)
+  set programTradingTypeCode($core.String value) => $_setString(25, value);
+  @$pb.TagNumber(27)
+  $core.bool hasProgramTradingTypeCode() => $_has(25);
+  @$pb.TagNumber(27)
+  void clearProgramTradingTypeCode() => $_clearField(27);
 }
 
 class OrderLogFillStatistics extends $pb.GeneratedMessage {

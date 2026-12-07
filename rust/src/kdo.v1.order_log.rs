@@ -92,6 +92,11 @@ pub struct OrderLog {
     /// (정정·취소 전문 자체의 매도유형 칸은 규격상 공백). 이 필드 추가 전 행은 비어 있다(백필 안 함).
     #[prost(string, optional, tag="26")]
     pub ask_type_code: ::core::option::Option<::prost::alloc::string::String>,
+    /// PT구분코드(KRX 호가 25번 칸, 2자리). 현물 00 일반·11 지수차익·12 주식차익·23 ETF LP 헤지 등, 파생 00 일반·10 차익·20 헤지.
+    /// 접수·거래소 거부·FEP 거부·자동취소 전문이 되돌려 준 값이고, 체결 행은 비어 있다(체결 전문에 PT 칸이 없음).
+    /// 이 필드 추가 전 행은 비어 있다(백필 안 함).
+    #[prost(string, optional, tag="27")]
+    pub program_trading_type_code: ::core::option::Option<::prost::alloc::string::String>,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]

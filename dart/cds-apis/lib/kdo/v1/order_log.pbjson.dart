@@ -94,6 +94,7 @@ const OrderLog$json = {
     {'1': 'tp_code', '3': 24, '4': 1, '5': 14, '6': '.kdo.v1.hedge.OrderTpCode', '10': 'tpCode'},
     {'1': 'cancellation_code', '3': 25, '4': 1, '5': 9, '9': 8, '10': 'cancellationCode', '17': true},
     {'1': 'ask_type_code', '3': 26, '4': 1, '5': 9, '9': 9, '10': 'askTypeCode', '17': true},
+    {'1': 'program_trading_type_code', '3': 27, '4': 1, '5': 9, '9': 10, '10': 'programTradingTypeCode', '17': true},
   ],
   '8': [
     {'1': '_original_order_id'},
@@ -106,6 +107,7 @@ const OrderLog$json = {
     {'1': '_last_ask_bid_tp_code'},
     {'1': '_cancellation_code'},
     {'1': '_ask_type_code'},
+    {'1': '_program_trading_type_code'},
   ],
   '9': [
     {'1': 22, '2': 23},
@@ -133,10 +135,12 @@ final $typed_data.Uint8List orderLogDescriptor = $convert.base64Decode(
     'ZFRwQ29kZUgHUhBsYXN0QXNrQmlkVHBDb2RliAEBEjIKB3RwX2NvZGUYGCABKA4yGS5rZG8udj'
     'EuaGVkZ2UuT3JkZXJUcENvZGVSBnRwQ29kZRIwChFjYW5jZWxsYXRpb25fY29kZRgZIAEoCUgI'
     'UhBjYW5jZWxsYXRpb25Db2RliAEBEicKDWFza190eXBlX2NvZGUYGiABKAlICVILYXNrVHlwZU'
-    'NvZGWIAQFCFAoSX29yaWdpbmFsX29yZGVyX2lkQg8KDV9maWxsZWRfcHJpY2VCEgoQX2ZpbGxl'
-    'ZF9xdWFudGl0eUIQCg5fZmlsbGVkX2Ftb3VudEIRCg9fcmVqZWN0aW9uX2NvZGVCEAoOX2Vycm'
-    '9yX21lc3NhZ2VCDAoKX3VzZXJfYXJlYUIXChVfbGFzdF9hc2tfYmlkX3RwX2NvZGVCFAoSX2Nh'
-    'bmNlbGxhdGlvbl9jb2RlQhAKDl9hc2tfdHlwZV9jb2RlSgQIFhAX');
+    'NvZGWIAQESPgoZcHJvZ3JhbV90cmFkaW5nX3R5cGVfY29kZRgbIAEoCUgKUhZwcm9ncmFtVHJh'
+    'ZGluZ1R5cGVDb2RliAEBQhQKEl9vcmlnaW5hbF9vcmRlcl9pZEIPCg1fZmlsbGVkX3ByaWNlQh'
+    'IKEF9maWxsZWRfcXVhbnRpdHlCEAoOX2ZpbGxlZF9hbW91bnRCEQoPX3JlamVjdGlvbl9jb2Rl'
+    'QhAKDl9lcnJvcl9tZXNzYWdlQgwKCl91c2VyX2FyZWFCFwoVX2xhc3RfYXNrX2JpZF90cF9jb2'
+    'RlQhQKEl9jYW5jZWxsYXRpb25fY29kZUIQCg5fYXNrX3R5cGVfY29kZUIcChpfcHJvZ3JhbV90'
+    'cmFkaW5nX3R5cGVfY29kZUoECBYQFw==');
 
 @$core.Deprecated('Use orderLogFillStatisticsDescriptor instead')
 const OrderLogFillStatistics$json = {

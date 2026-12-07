@@ -1756,6 +1756,9 @@ impl serde::Serialize for OrderLog {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.order_log.OrderLog", len)?;
         if true {
             #[allow(clippy::needless_borrow)]
@@ -1854,6 +1857,9 @@ impl serde::Serialize for OrderLog {
         if let Some(v) = self.ask_type_code.as_ref() {
             struct_ser.serialize_field("ask_type_code", v)?;
         }
+        if let Some(v) = self.program_trading_type_code.as_ref() {
+            struct_ser.serialize_field("program_trading_type_code", v)?;
+        }
         struct_ser.end()
     }
 }
@@ -1908,6 +1914,8 @@ impl<'de> serde::Deserialize<'de> for OrderLog {
             "cancellationCode",
             "ask_type_code",
             "askTypeCode",
+            "program_trading_type_code",
+            "programTradingTypeCode",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -1937,6 +1945,7 @@ impl<'de> serde::Deserialize<'de> for OrderLog {
             TpCode,
             CancellationCode,
             AskTypeCode,
+            ProgramTradingTypeCode,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -1984,6 +1993,7 @@ impl<'de> serde::Deserialize<'de> for OrderLog {
                             "tpCode" | "tp_code" => Ok(GeneratedField::TpCode),
                             "cancellationCode" | "cancellation_code" => Ok(GeneratedField::CancellationCode),
                             "askTypeCode" | "ask_type_code" => Ok(GeneratedField::AskTypeCode),
+                            "programTradingTypeCode" | "program_trading_type_code" => Ok(GeneratedField::ProgramTradingTypeCode),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -2028,6 +2038,7 @@ impl<'de> serde::Deserialize<'de> for OrderLog {
                 let mut tp_code__ = None;
                 let mut cancellation_code__ = None;
                 let mut ask_type_code__ = None;
+                let mut program_trading_type_code__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Id => {
@@ -2192,6 +2203,12 @@ impl<'de> serde::Deserialize<'de> for OrderLog {
                             }
                             ask_type_code__ = map_.next_value()?;
                         }
+                        GeneratedField::ProgramTradingTypeCode => {
+                            if program_trading_type_code__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("programTradingTypeCode"));
+                            }
+                            program_trading_type_code__ = map_.next_value()?;
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -2223,6 +2240,7 @@ impl<'de> serde::Deserialize<'de> for OrderLog {
                     tp_code: tp_code__.unwrap_or_default(),
                     cancellation_code: cancellation_code__,
                     ask_type_code: ask_type_code__,
+                    program_trading_type_code: program_trading_type_code__,
                 })
             }
         }
