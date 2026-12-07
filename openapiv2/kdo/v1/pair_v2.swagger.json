@@ -239,6 +239,10 @@
                 "spreadAlert": {
                   "type": "boolean",
                   "description": "스프레드 조건 알림 - true 면 정지(PAUSED) 중에도 스프레드가 발사 조건(target_spread 를 매수차는 초과·매도차는 미만,\nleverage_future 는 선물 매도 초과·선물 매수 미만)에 들어서는 순간 발주 없이 알림을 보낸다 (Warning, event_type \"SpreadAlert\").\n자동 발사 중(ACTIVE)인 페어는 알리지 않는다.\n판정은 자동 발사와 같은 시세 기준(양다리 연속매매·5초 이내 호가)에서 스프레드 조건만 본다 — 쿨다운·총회차·운영시간창·\n슬리피지 가드 등은 보지 않는다. 조건에 머무는 동안은 다시 알리지 않고, 경계를 들락날락해도 페어별 1분에 한 번까지만 알린다.\n서버마다 따로 판정해 그 서버에 접속한 사용자에게 보낸다.\nUpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false."
+                },
+                "reorderAutoCancelled": {
+                  "type": "boolean",
+                  "description": "자동취소분 재발주 - true 면 이 페어 주문(회차 발사·목표회차까지 발주·다리 수동 주문과 그 정정 주문)이 거래소 SMP(자기체결방지,\n취소유형코드 7)로 자동취소될 때, 취소된 수량만큼 그 다리 자기호가(매수=매수1호가, 매도=매도1호가)로 같은 회차 주문을 다시 내고\nauto_amend SelfQuote(amend_threshold)로 체결까지 추격한다. 그 사이 다른 주문(다음 회차 되메움·목표회차까지 발주·다리 수동 주문)이\n그 다리를 이미 채웠으면 그만큼 덜 낸다. 같은 회차·같은 다리는 3번까지만 다시 내고, 그 뒤 취소분은 지금처럼 다음 회차가 되메운다.\n정지(PAUSED) 중에도 동작한다. SMP 밖의 취소유형(조건호가취소·일괄취소·KillSwitch 등)은 다시 내지 않는다.\nUpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false."
                 }
               },
               "title": "수정할 PairV2",
@@ -1394,6 +1398,10 @@
         "spreadAlert": {
           "type": "boolean",
           "description": "스프레드 조건 알림 - true 면 정지(PAUSED) 중에도 스프레드가 발사 조건(target_spread 를 매수차는 초과·매도차는 미만,\nleverage_future 는 선물 매도 초과·선물 매수 미만)에 들어서는 순간 발주 없이 알림을 보낸다 (Warning, event_type \"SpreadAlert\").\n자동 발사 중(ACTIVE)인 페어는 알리지 않는다.\n판정은 자동 발사와 같은 시세 기준(양다리 연속매매·5초 이내 호가)에서 스프레드 조건만 본다 — 쿨다운·총회차·운영시간창·\n슬리피지 가드 등은 보지 않는다. 조건에 머무는 동안은 다시 알리지 않고, 경계를 들락날락해도 페어별 1분에 한 번까지만 알린다.\n서버마다 따로 판정해 그 서버에 접속한 사용자에게 보낸다.\nUpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false."
+        },
+        "reorderAutoCancelled": {
+          "type": "boolean",
+          "description": "자동취소분 재발주 - true 면 이 페어 주문(회차 발사·목표회차까지 발주·다리 수동 주문과 그 정정 주문)이 거래소 SMP(자기체결방지,\n취소유형코드 7)로 자동취소될 때, 취소된 수량만큼 그 다리 자기호가(매수=매수1호가, 매도=매도1호가)로 같은 회차 주문을 다시 내고\nauto_amend SelfQuote(amend_threshold)로 체결까지 추격한다. 그 사이 다른 주문(다음 회차 되메움·목표회차까지 발주·다리 수동 주문)이\n그 다리를 이미 채웠으면 그만큼 덜 낸다. 같은 회차·같은 다리는 3번까지만 다시 내고, 그 뒤 취소분은 지금처럼 다음 회차가 되메운다.\n정지(PAUSED) 중에도 동작한다. SMP 밖의 취소유형(조건호가취소·일괄취소·KillSwitch 등)은 다시 내지 않는다.\nUpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false."
         }
       },
       "description": "PairV2 전략 — base·counter 지정 호가로 재는 스프레드(\"선물 − 현물\")가 target_spread 를\n발사 방향(매수차 초과·매도차 미만, leverage_future 는 선물 매도 초과·선물 매수 미만)으로 넘으면\n그 가격 그대로 양다리를 동시 발주한다.",

@@ -57,6 +57,7 @@ class PairV2 extends $pb.GeneratedMessage {
     PairV2Pricing? pricing,
     $core.int? totalRounds,
     $core.bool? spreadAlert,
+    $core.bool? reorderAutoCancelled,
   }) {
     final result = create();
     if (name != null) result.name = name;
@@ -83,6 +84,7 @@ class PairV2 extends $pb.GeneratedMessage {
     if (pricing != null) result.pricing = pricing;
     if (totalRounds != null) result.totalRounds = totalRounds;
     if (spreadAlert != null) result.spreadAlert = spreadAlert;
+    if (reorderAutoCancelled != null) result.reorderAutoCancelled = reorderAutoCancelled;
     return result;
   }
 
@@ -116,6 +118,7 @@ class PairV2 extends $pb.GeneratedMessage {
     ..aOM<PairV2Pricing>(22, _omitFieldNames ? '' : 'pricing', subBuilder: PairV2Pricing.create)
     ..a<$core.int>(23, _omitFieldNames ? '' : 'totalRounds', $pb.PbFieldType.OU3)
     ..aOB(24, _omitFieldNames ? '' : 'spreadAlert')
+    ..aOB(25, _omitFieldNames ? '' : 'reorderAutoCancelled')
     ..hasRequiredFields = false
   ;
 
@@ -431,6 +434,21 @@ class PairV2 extends $pb.GeneratedMessage {
   $core.bool hasSpreadAlert() => $_has(23);
   @$pb.TagNumber(24)
   void clearSpreadAlert() => $_clearField(24);
+
+  /// 자동취소분 재발주 - true 면 이 페어 주문(회차 발사·목표회차까지 발주·다리 수동 주문과 그 정정 주문)이 거래소 SMP(자기체결방지,
+  /// 취소유형코드 7)로 자동취소될 때, 취소된 수량만큼 그 다리 자기호가(매수=매수1호가, 매도=매도1호가)로 같은 회차 주문을 다시 내고
+  /// auto_amend SelfQuote(amend_threshold)로 체결까지 추격한다. 그 사이 다른 주문(다음 회차 되메움·목표회차까지 발주·다리 수동 주문)이
+  /// 그 다리를 이미 채웠으면 그만큼 덜 낸다. 같은 회차·같은 다리는 3번까지만 다시 내고, 그 뒤 취소분은 지금처럼 다음 회차가 되메운다.
+  /// 정지(PAUSED) 중에도 동작한다. SMP 밖의 취소유형(조건호가취소·일괄취소·KillSwitch 등)은 다시 내지 않는다.
+  /// UpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false.
+  @$pb.TagNumber(25)
+  $core.bool get reorderAutoCancelled => $_getBF(24);
+  @$pb.TagNumber(25)
+  set reorderAutoCancelled($core.bool value) => $_setBool(24, value);
+  @$pb.TagNumber(25)
+  $core.bool hasReorderAutoCancelled() => $_has(24);
+  @$pb.TagNumber(25)
+  void clearReorderAutoCancelled() => $_clearField(25);
 }
 
 /// 페어의 한쪽 엔트리 (단일 심볼 주문 스펙).

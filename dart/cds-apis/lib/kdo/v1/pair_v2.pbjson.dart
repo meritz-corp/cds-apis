@@ -197,6 +197,7 @@ const PairV2$json = {
     {'1': 'pricing', '3': 22, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2Pricing', '10': 'pricing'},
     {'1': 'total_rounds', '3': 23, '4': 1, '5': 13, '9': 4, '10': 'totalRounds', '17': true},
     {'1': 'spread_alert', '3': 24, '4': 1, '5': 8, '9': 5, '10': 'spreadAlert', '17': true},
+    {'1': 'reorder_auto_cancelled', '3': 25, '4': 1, '5': 8, '9': 6, '10': 'reorderAutoCancelled', '17': true},
   ],
   '7': {},
   '8': [
@@ -206,6 +207,7 @@ const PairV2$json = {
     {'1': '_min_fill_rate_pct'},
     {'1': '_total_rounds'},
     {'1': '_spread_alert'},
+    {'1': '_reorder_auto_cancelled'},
   ],
 };
 
@@ -231,10 +233,12 @@ final $typed_data.Uint8List pairV2Descriptor = $convert.base64Decode(
     'VsbBIuChFtaW5fZmlsbF9yYXRlX3BjdBgVIAEoAUgDUg5taW5GaWxsUmF0ZVBjdIgBARI3Cgdw'
     'cmljaW5nGBYgASgLMh0ua2RvLnYxLnBhaXJfdjIuUGFpclYyUHJpY2luZ1IHcHJpY2luZxImCg'
     'x0b3RhbF9yb3VuZHMYFyABKA1IBFILdG90YWxSb3VuZHOIAQESJgoMc3ByZWFkX2FsZXJ0GBgg'
-    'ASgISAVSC3NwcmVhZEFsZXJ0iAEBOi/qQSwKFmtkby5jZHNhcGlzLnh5ei9QYWlyVjISEnBhaX'
-    'JfdjJzL3twYWlyX3YyfUISChBfcGF1c2VfbGF1bmNoX25vQhcKFV90cmFkaW5nX3dpbmRvd19z'
-    'dGFydEIVChNfdHJhZGluZ193aW5kb3dfZW5kQhQKEl9taW5fZmlsbF9yYXRlX3BjdEIPCg1fdG'
-    '90YWxfcm91bmRzQg8KDV9zcHJlYWRfYWxlcnQ=');
+    'ASgISAVSC3NwcmVhZEFsZXJ0iAEBEjkKFnJlb3JkZXJfYXV0b19jYW5jZWxsZWQYGSABKAhIBl'
+    'IUcmVvcmRlckF1dG9DYW5jZWxsZWSIAQE6L+pBLAoWa2RvLmNkc2FwaXMueHl6L1BhaXJWMhIS'
+    'cGFpcl92MnMve3BhaXJfdjJ9QhIKEF9wYXVzZV9sYXVuY2hfbm9CFwoVX3RyYWRpbmdfd2luZG'
+    '93X3N0YXJ0QhUKE190cmFkaW5nX3dpbmRvd19lbmRCFAoSX21pbl9maWxsX3JhdGVfcGN0Qg8K'
+    'DV90b3RhbF9yb3VuZHNCDwoNX3NwcmVhZF9hbGVydEIZChdfcmVvcmRlcl9hdXRvX2NhbmNlbG'
+    'xlZA==');
 
 @$core.Deprecated('Use pairV2EntryDescriptor instead')
 const PairV2Entry$json = {
