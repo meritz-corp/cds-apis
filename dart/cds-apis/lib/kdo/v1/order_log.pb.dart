@@ -51,6 +51,7 @@ class OrderLog extends $pb.GeneratedMessage {
     LastAskBidTpCode? lastAskBidTpCode,
     $3.OrderTpCode? tpCode,
     $core.String? cancellationCode,
+    $core.String? askTypeCode,
   }) {
     final result = create();
     if (id != null) result.id = id;
@@ -77,6 +78,7 @@ class OrderLog extends $pb.GeneratedMessage {
     if (lastAskBidTpCode != null) result.lastAskBidTpCode = lastAskBidTpCode;
     if (tpCode != null) result.tpCode = tpCode;
     if (cancellationCode != null) result.cancellationCode = cancellationCode;
+    if (askTypeCode != null) result.askTypeCode = askTypeCode;
     return result;
   }
 
@@ -110,6 +112,7 @@ class OrderLog extends $pb.GeneratedMessage {
     ..e<LastAskBidTpCode>(23, _omitFieldNames ? '' : 'lastAskBidTpCode', $pb.PbFieldType.OE, defaultOrMaker: LastAskBidTpCode.LAST_ASK_BID_TP_CODE_UNSPECIFIED, valueOf: LastAskBidTpCode.valueOf, enumValues: LastAskBidTpCode.values)
     ..e<$3.OrderTpCode>(24, _omitFieldNames ? '' : 'tpCode', $pb.PbFieldType.OE, defaultOrMaker: $3.OrderTpCode.ORDER_TP_CODE_UNSPECIFIED, valueOf: $3.OrderTpCode.valueOf, enumValues: $3.OrderTpCode.values)
     ..aOS(25, _omitFieldNames ? '' : 'cancellationCode')
+    ..aOS(26, _omitFieldNames ? '' : 'askTypeCode')
     ..hasRequiredFields = false
   ;
 
@@ -381,6 +384,19 @@ class OrderLog extends $pb.GeneratedMessage {
   $core.bool hasCancellationCode() => $_has(23);
   @$pb.TagNumber(25)
   void clearCancellationCode() => $_clearField(25);
+
+  /// 매도유형코드(공매도 태그, KRX 호가 21번 칸). 현물(코스피·코스닥) 매도만 "01" 일반매도 · "02" 차입매도.
+  /// 매수·파생(전문 값 "00")과 시장 구분을 모르는 행은 비어 있다.
+  /// 전문 회원사용영역의 포지션구분에서 되읽은 값이라 체결·정정·취소·자동취소 행도 원주문 값을 싣는다
+  /// (정정·취소 전문 자체의 매도유형 칸은 규격상 공백). 이 필드 추가 전 행은 비어 있다(백필 안 함).
+  @$pb.TagNumber(26)
+  $core.String get askTypeCode => $_getSZ(24);
+  @$pb.TagNumber(26)
+  set askTypeCode($core.String value) => $_setString(24, value);
+  @$pb.TagNumber(26)
+  $core.bool hasAskTypeCode() => $_has(24);
+  @$pb.TagNumber(26)
+  void clearAskTypeCode() => $_clearField(26);
 }
 
 class OrderLogFillStatistics extends $pb.GeneratedMessage {
