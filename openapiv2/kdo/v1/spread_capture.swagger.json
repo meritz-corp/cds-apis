@@ -387,7 +387,7 @@
                     },
                     "pricing": {
                       "$ref": "#/definitions/commonEtfPricing",
-                      "title": "공정가 계산 방식 — 선물 하나로 계산하는 FUTURE_BASIS·LEVERAGE_FUTURE·INDEX_TRACKING_HEDGE·PDF_DECOMPOSE_HEDGE 만 허용.\nPDF_DECOMPOSE_HEDGE 는 하위 ETF 까지 분해한 PDF 에 선물이 하나만 남아야 한다(start 때 확인 — 곱버스처럼 추적 선물이 마스터에 없는 ETF 용,\n선물 외 구성종목은 start 때 값으로 고정·basis 미적용). 공정가 = NAV(pricing·basis) + adjustment ∓ 호가단위 × offset"
+                      "title": "공정가 계산 방식 — 선물 하나로 계산하는 FUTURE_BASIS·LEVERAGE_FUTURE·INDEX_TRACKING_HEDGE·PDF_DECOMPOSE_HEDGE 만 허용.\nPDF_DECOMPOSE_HEDGE 는 하위 ETF 까지 분해한 PDF 의 선물로 계산한다(곱버스처럼 추적 선물이 마스터에 없는 ETF 용). 선물이 여럿이면(만기주 롤 기간의\n근월·원월) start 때 수량을 모두 더해 수량이 가장 큰 선물 하나로 본다 — 월물 간 스프레드는 전일 종가 그대로라고 보는 근사, 승수가 다르면 start 거부.\n선물 외 구성종목은 start 때 값으로 고정·basis 미적용. 공정가 = NAV(pricing·basis) + adjustment ∓ 호가단위 × offset"
                     },
                     "bidBasis": {
                       "type": "number",
@@ -687,7 +687,7 @@
         },
         "pricing": {
           "$ref": "#/definitions/commonEtfPricing",
-          "title": "공정가 계산 방식 — 선물 하나로 계산하는 FUTURE_BASIS·LEVERAGE_FUTURE·INDEX_TRACKING_HEDGE·PDF_DECOMPOSE_HEDGE 만 허용.\nPDF_DECOMPOSE_HEDGE 는 하위 ETF 까지 분해한 PDF 에 선물이 하나만 남아야 한다(start 때 확인 — 곱버스처럼 추적 선물이 마스터에 없는 ETF 용,\n선물 외 구성종목은 start 때 값으로 고정·basis 미적용). 공정가 = NAV(pricing·basis) + adjustment ∓ 호가단위 × offset"
+          "title": "공정가 계산 방식 — 선물 하나로 계산하는 FUTURE_BASIS·LEVERAGE_FUTURE·INDEX_TRACKING_HEDGE·PDF_DECOMPOSE_HEDGE 만 허용.\nPDF_DECOMPOSE_HEDGE 는 하위 ETF 까지 분해한 PDF 의 선물로 계산한다(곱버스처럼 추적 선물이 마스터에 없는 ETF 용). 선물이 여럿이면(만기주 롤 기간의\n근월·원월) start 때 수량을 모두 더해 수량이 가장 큰 선물 하나로 본다 — 월물 간 스프레드는 전일 종가 그대로라고 보는 근사, 승수가 다르면 start 거부.\n선물 외 구성종목은 start 때 값으로 고정·basis 미적용. 공정가 = NAV(pricing·basis) + adjustment ∓ 호가단위 × offset"
         },
         "bidBasis": {
           "type": "number",
