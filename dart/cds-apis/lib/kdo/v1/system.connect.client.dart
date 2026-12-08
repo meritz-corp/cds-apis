@@ -119,4 +119,31 @@ extension type SystemServiceClient (connect.Transport _transport) {
       onTrailer: onTrailer,
     );
   }
+
+  /// SendScheduledOrderAdjustment sends the FEP scheduled-order (예약주문) send-time adjustment
+  /// (FEP TR "89", same as mmm SendMeasurementMessage) to each KRX order-sending process
+  /// in [process_from, process_to] of the given market — process name = KOSPI "Ksp" / KOSDAQ "Ksq" /
+  /// DERIVATIVE "Drv" + 2-digit number (e.g. "Drv21"). The FEP then sends its scheduled orders
+  /// adjustment_nanos before the opening time. FEP's own network-time calculation is off ("N")
+  /// and its calculation window is left blank. KOSDAQ goes through the KOSPI order session.
+  /// The FEP does not reply: OK only means the messages were written to the order session —
+  /// confirm with the FEP log or {group}_schedord_ctrl.info.
+  /// FAILED_PRECONDITION if the market's FEP is not configured on this server,
+  /// UNAVAILABLE if the order session is not connected or the write fails.
+  Future<kdov1system.SendScheduledOrderAdjustmentResponse> sendScheduledOrderAdjustment(
+    kdov1system.SendScheduledOrderAdjustmentRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.SystemService.sendScheduledOrderAdjustment,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
 }

@@ -37,6 +37,17 @@ type SystemServiceClient interface {
 	// per-core assignments, per-pool reserved vs in-use cores, roles running unpinned,
 	// and instances that could not get a core.
 	GetCpuAffinity(ctx context.Context, in *GetCpuAffinityRequest, opts ...grpc.CallOption) (*GetCpuAffinityResponse, error)
+	// SendScheduledOrderAdjustment sends the FEP scheduled-order (예약주문) send-time adjustment
+	// (FEP TR "89", same as mmm SendMeasurementMessage) to each KRX order-sending process
+	// in [process_from, process_to] of the given market — process name = KOSPI "Ksp" / KOSDAQ "Ksq" /
+	// DERIVATIVE "Drv" + 2-digit number (e.g. "Drv21"). The FEP then sends its scheduled orders
+	// adjustment_nanos before the opening time. FEP's own network-time calculation is off ("N")
+	// and its calculation window is left blank. KOSDAQ goes through the KOSPI order session.
+	// The FEP does not reply: OK only means the messages were written to the order session —
+	// confirm with the FEP log or {group}_schedord_ctrl.info.
+	// FAILED_PRECONDITION if the market's FEP is not configured on this server,
+	// UNAVAILABLE if the order session is not connected or the write fails.
+	SendScheduledOrderAdjustment(ctx context.Context, in *SendScheduledOrderAdjustmentRequest, opts ...grpc.CallOption) (*SendScheduledOrderAdjustmentResponse, error)
 }
 
 type systemServiceClient struct {
@@ -101,6 +112,15 @@ func (c *systemServiceClient) GetCpuAffinity(ctx context.Context, in *GetCpuAffi
 	return out, nil
 }
 
+func (c *systemServiceClient) SendScheduledOrderAdjustment(ctx context.Context, in *SendScheduledOrderAdjustmentRequest, opts ...grpc.CallOption) (*SendScheduledOrderAdjustmentResponse, error) {
+	out := new(SendScheduledOrderAdjustmentResponse)
+	err := c.cc.Invoke(ctx, "/kdo.v1.system.SystemService/SendScheduledOrderAdjustment", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SystemServiceServer is the server API for SystemService service.
 // All implementations must embed UnimplementedSystemServiceServer
 // for forward compatibility
@@ -120,6 +140,17 @@ type SystemServiceServer interface {
 	// per-core assignments, per-pool reserved vs in-use cores, roles running unpinned,
 	// and instances that could not get a core.
 	GetCpuAffinity(context.Context, *GetCpuAffinityRequest) (*GetCpuAffinityResponse, error)
+	// SendScheduledOrderAdjustment sends the FEP scheduled-order (예약주문) send-time adjustment
+	// (FEP TR "89", same as mmm SendMeasurementMessage) to each KRX order-sending process
+	// in [process_from, process_to] of the given market — process name = KOSPI "Ksp" / KOSDAQ "Ksq" /
+	// DERIVATIVE "Drv" + 2-digit number (e.g. "Drv21"). The FEP then sends its scheduled orders
+	// adjustment_nanos before the opening time. FEP's own network-time calculation is off ("N")
+	// and its calculation window is left blank. KOSDAQ goes through the KOSPI order session.
+	// The FEP does not reply: OK only means the messages were written to the order session —
+	// confirm with the FEP log or {group}_schedord_ctrl.info.
+	// FAILED_PRECONDITION if the market's FEP is not configured on this server,
+	// UNAVAILABLE if the order session is not connected or the write fails.
+	SendScheduledOrderAdjustment(context.Context, *SendScheduledOrderAdjustmentRequest) (*SendScheduledOrderAdjustmentResponse, error)
 	mustEmbedUnimplementedSystemServiceServer()
 }
 
@@ -144,6 +175,9 @@ func (UnimplementedSystemServiceServer) StopSymbolFund(context.Context, *StopSym
 }
 func (UnimplementedSystemServiceServer) GetCpuAffinity(context.Context, *GetCpuAffinityRequest) (*GetCpuAffinityResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCpuAffinity not implemented")
+}
+func (UnimplementedSystemServiceServer) SendScheduledOrderAdjustment(context.Context, *SendScheduledOrderAdjustmentRequest) (*SendScheduledOrderAdjustmentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendScheduledOrderAdjustment not implemented")
 }
 func (UnimplementedSystemServiceServer) mustEmbedUnimplementedSystemServiceServer() {}
 
@@ -266,6 +300,24 @@ func _SystemService_GetCpuAffinity_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SystemService_SendScheduledOrderAdjustment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendScheduledOrderAdjustmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SystemServiceServer).SendScheduledOrderAdjustment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.system.SystemService/SendScheduledOrderAdjustment",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SystemServiceServer).SendScheduledOrderAdjustment(ctx, req.(*SendScheduledOrderAdjustmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SystemService_ServiceDesc is the grpc.ServiceDesc for SystemService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -296,6 +348,10 @@ var SystemService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCpuAffinity",
 			Handler:    _SystemService_GetCpuAffinity_Handler,
+		},
+		{
+			MethodName: "SendScheduledOrderAdjustment",
+			Handler:    _SystemService_SendScheduledOrderAdjustment_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

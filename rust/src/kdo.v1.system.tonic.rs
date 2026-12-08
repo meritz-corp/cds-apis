@@ -244,6 +244,36 @@ pub mod system_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn send_scheduled_order_adjustment(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SendScheduledOrderAdjustmentRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SendScheduledOrderAdjustmentResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kdo.v1.system.SystemService/SendScheduledOrderAdjustment",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kdo.v1.system.SystemService",
+                        "SendScheduledOrderAdjustment",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -293,6 +323,13 @@ pub mod system_service_server {
             request: tonic::Request<super::GetCpuAffinityRequest>,
         ) -> std::result::Result<
             tonic::Response<super::GetCpuAffinityResponse>,
+            tonic::Status,
+        >;
+        async fn send_scheduled_order_adjustment(
+            &self,
+            request: tonic::Request<super::SendScheduledOrderAdjustmentRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::SendScheduledOrderAdjustmentResponse>,
             tonic::Status,
         >;
     }
@@ -632,6 +669,58 @@ pub mod system_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = GetCpuAffinitySvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/kdo.v1.system.SystemService/SendScheduledOrderAdjustment" => {
+                    #[allow(non_camel_case_types)]
+                    struct SendScheduledOrderAdjustmentSvc<T: SystemService>(pub Arc<T>);
+                    impl<
+                        T: SystemService,
+                    > tonic::server::UnaryService<
+                        super::SendScheduledOrderAdjustmentRequest,
+                    > for SendScheduledOrderAdjustmentSvc<T> {
+                        type Response = super::SendScheduledOrderAdjustmentResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<
+                                super::SendScheduledOrderAdjustmentRequest,
+                            >,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as SystemService>::send_scheduled_order_adjustment(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SendScheduledOrderAdjustmentSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(

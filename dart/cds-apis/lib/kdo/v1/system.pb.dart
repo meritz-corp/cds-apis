@@ -12,8 +12,10 @@
 
 import 'dart:core' as $core;
 
+import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'common.pbenum.dart' as $2;
 import 'user.pbenum.dart' as $1;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
@@ -786,6 +788,121 @@ class FepClientInfo extends $pb.GeneratedMessage {
   $core.bool hasHostname() => $_has(8);
   @$pb.TagNumber(9)
   void clearHostname() => $_clearField(9);
+}
+
+class SendScheduledOrderAdjustmentRequest extends $pb.GeneratedMessage {
+  factory SendScheduledOrderAdjustmentRequest({
+    $2.MarketType? marketType,
+    $core.int? processFrom,
+    $core.int? processTo,
+    $fixnum.Int64? adjustmentNanos,
+  }) {
+    final result = create();
+    if (marketType != null) result.marketType = marketType;
+    if (processFrom != null) result.processFrom = processFrom;
+    if (processTo != null) result.processTo = processTo;
+    if (adjustmentNanos != null) result.adjustmentNanos = adjustmentNanos;
+    return result;
+  }
+
+  SendScheduledOrderAdjustmentRequest._();
+
+  factory SendScheduledOrderAdjustmentRequest.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory SendScheduledOrderAdjustmentRequest.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SendScheduledOrderAdjustmentRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.system'), createEmptyInstance: create)
+    ..e<$2.MarketType>(1, _omitFieldNames ? '' : 'marketType', $pb.PbFieldType.OE, defaultOrMaker: $2.MarketType.MARKET_TYPE_UNSPECIFIED, valueOf: $2.MarketType.valueOf, enumValues: $2.MarketType.values)
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'processFrom', $pb.PbFieldType.OU3)
+    ..a<$core.int>(3, _omitFieldNames ? '' : 'processTo', $pb.PbFieldType.OU3)
+    ..a<$fixnum.Int64>(4, _omitFieldNames ? '' : 'adjustmentNanos', $pb.PbFieldType.OU6, defaultOrMaker: $fixnum.Int64.ZERO)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SendScheduledOrderAdjustmentRequest clone() => SendScheduledOrderAdjustmentRequest()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SendScheduledOrderAdjustmentRequest copyWith(void Function(SendScheduledOrderAdjustmentRequest) updates) => super.copyWith((message) => updates(message as SendScheduledOrderAdjustmentRequest)) as SendScheduledOrderAdjustmentRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SendScheduledOrderAdjustmentRequest create() => SendScheduledOrderAdjustmentRequest._();
+  @$core.override
+  SendScheduledOrderAdjustmentRequest createEmptyInstance() => create();
+  static $pb.PbList<SendScheduledOrderAdjustmentRequest> createRepeated() => $pb.PbList<SendScheduledOrderAdjustmentRequest>();
+  @$core.pragma('dart2js:noInline')
+  static SendScheduledOrderAdjustmentRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SendScheduledOrderAdjustmentRequest>(create);
+  static SendScheduledOrderAdjustmentRequest? _defaultInstance;
+
+  /// KOSPI, KOSDAQ or DERIVATIVE. UNSPECIFIED is INVALID_ARGUMENT.
+  @$pb.TagNumber(1)
+  $2.MarketType get marketType => $_getN(0);
+  @$pb.TagNumber(1)
+  set marketType($2.MarketType value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasMarketType() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearMarketType() => $_clearField(1);
+
+  /// First and last order-sending process number, inclusive (1 ~ 99, process_from <= process_to).
+  @$pb.TagNumber(2)
+  $core.int get processFrom => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set processFrom($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProcessFrom() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProcessFrom() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get processTo => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set processTo($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasProcessTo() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearProcessTo() => $_clearField(3);
+
+  /// Adjustment in nanoseconds (0 ~ 9,999,999,999 — the FEP field is 10 digits).
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get adjustmentNanos => $_getI64(3);
+  @$pb.TagNumber(4)
+  set adjustmentNanos($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAdjustmentNanos() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAdjustmentNanos() => $_clearField(4);
+}
+
+class SendScheduledOrderAdjustmentResponse extends $pb.GeneratedMessage {
+  factory SendScheduledOrderAdjustmentResponse() => create();
+
+  SendScheduledOrderAdjustmentResponse._();
+
+  factory SendScheduledOrderAdjustmentResponse.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory SendScheduledOrderAdjustmentResponse.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SendScheduledOrderAdjustmentResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.system'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SendScheduledOrderAdjustmentResponse clone() => SendScheduledOrderAdjustmentResponse()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SendScheduledOrderAdjustmentResponse copyWith(void Function(SendScheduledOrderAdjustmentResponse) updates) => super.copyWith((message) => updates(message as SendScheduledOrderAdjustmentResponse)) as SendScheduledOrderAdjustmentResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SendScheduledOrderAdjustmentResponse create() => SendScheduledOrderAdjustmentResponse._();
+  @$core.override
+  SendScheduledOrderAdjustmentResponse createEmptyInstance() => create();
+  static $pb.PbList<SendScheduledOrderAdjustmentResponse> createRepeated() => $pb.PbList<SendScheduledOrderAdjustmentResponse>();
+  @$core.pragma('dart2js:noInline')
+  static SendScheduledOrderAdjustmentResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SendScheduledOrderAdjustmentResponse>(create);
+  static SendScheduledOrderAdjustmentResponse? _defaultInstance;
 }
 
 class GetCpuAffinityRequest extends $pb.GeneratedMessage {

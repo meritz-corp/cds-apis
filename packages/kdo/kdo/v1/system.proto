@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package kdo.v1.system;
 
+import "kdo/v1/common.proto";
 import "kdo/v1/user.proto";
 
 option go_package = "github.com/meritz-corp/cds-apis/go/kdo/v1;kdo";
@@ -28,6 +29,18 @@ service SystemService {
   // per-core assignments, per-pool reserved vs in-use cores, roles running unpinned,
   // and instances that could not get a core.
   rpc GetCpuAffinity(GetCpuAffinityRequest) returns (GetCpuAffinityResponse) {}
+
+  // SendScheduledOrderAdjustment sends the FEP scheduled-order (예약주문) send-time adjustment
+  // (FEP TR "89", same as mmm SendMeasurementMessage) to each KRX order-sending process
+  // in [process_from, process_to] of the given market — process name = KOSPI "Ksp" / KOSDAQ "Ksq" /
+  // DERIVATIVE "Drv" + 2-digit number (e.g. "Drv21"). The FEP then sends its scheduled orders
+  // adjustment_nanos before the opening time. FEP's own network-time calculation is off ("N")
+  // and its calculation window is left blank. KOSDAQ goes through the KOSPI order session.
+  // The FEP does not reply: OK only means the messages were written to the order session —
+  // confirm with the FEP log or {group}_schedord_ctrl.info.
+  // FAILED_PRECONDITION if the market's FEP is not configured on this server,
+  // UNAVAILABLE if the order session is not connected or the write fails.
+  rpc SendScheduledOrderAdjustment(SendScheduledOrderAdjustmentRequest) returns (SendScheduledOrderAdjustmentResponse) {}
 }
 
 message StopAllTradingRequest {}
@@ -109,6 +122,20 @@ message FepClientInfo {
   string path = 8;            // unix socket path (for unix) or empty (for tcp)
   string hostname = 9;        // resolved hostname/alias (e.g., "pfds11", "pfds14")
 }
+
+message SendScheduledOrderAdjustmentRequest {
+  // KOSPI, KOSDAQ or DERIVATIVE. UNSPECIFIED is INVALID_ARGUMENT.
+  kdo.v1.common.MarketType market_type = 1;
+
+  // First and last order-sending process number, inclusive (1 ~ 99, process_from <= process_to).
+  uint32 process_from = 2;
+  uint32 process_to = 3;
+
+  // Adjustment in nanoseconds (0 ~ 9,999,999,999 — the FEP field is 10 digits).
+  uint64 adjustment_nanos = 4;
+}
+
+message SendScheduledOrderAdjustmentResponse {}
 
 message GetCpuAffinityRequest {}
 

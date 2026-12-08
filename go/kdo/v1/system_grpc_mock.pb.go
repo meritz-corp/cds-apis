@@ -114,6 +114,26 @@ func (mr *MockSystemServiceClientMockRecorder) GetVersionInfo(ctx, in interface{
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetVersionInfo", reflect.TypeOf((*MockSystemServiceClient)(nil).GetVersionInfo), varargs...)
 }
 
+// SendScheduledOrderAdjustment mocks base method.
+func (m *MockSystemServiceClient) SendScheduledOrderAdjustment(ctx context.Context, in *SendScheduledOrderAdjustmentRequest, opts ...grpc.CallOption) (*SendScheduledOrderAdjustmentResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "SendScheduledOrderAdjustment", varargs...)
+	ret0, _ := ret[0].(*SendScheduledOrderAdjustmentResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SendScheduledOrderAdjustment indicates an expected call of SendScheduledOrderAdjustment.
+func (mr *MockSystemServiceClientMockRecorder) SendScheduledOrderAdjustment(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SendScheduledOrderAdjustment", reflect.TypeOf((*MockSystemServiceClient)(nil).SendScheduledOrderAdjustment), varargs...)
+}
+
 // StopAllTrading mocks base method.
 func (m *MockSystemServiceClient) StopAllTrading(ctx context.Context, in *StopAllTradingRequest, opts ...grpc.CallOption) (*StopAllTradingResponse, error) {
 	m.ctrl.T.Helper()
@@ -235,6 +255,21 @@ func (m *MockSystemServiceServer) GetVersionInfo(ctx context.Context, in *GetVer
 func (mr *MockSystemServiceServerMockRecorder) GetVersionInfo(ctx, in interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetVersionInfo", reflect.TypeOf((*MockSystemServiceServer)(nil).GetVersionInfo), ctx, in)
+}
+
+// SendScheduledOrderAdjustment mocks base method.
+func (m *MockSystemServiceServer) SendScheduledOrderAdjustment(ctx context.Context, in *SendScheduledOrderAdjustmentRequest) (*SendScheduledOrderAdjustmentResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SendScheduledOrderAdjustment", ctx, in)
+	ret0, _ := ret[0].(*SendScheduledOrderAdjustmentResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SendScheduledOrderAdjustment indicates an expected call of SendScheduledOrderAdjustment.
+func (mr *MockSystemServiceServerMockRecorder) SendScheduledOrderAdjustment(ctx, in interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SendScheduledOrderAdjustment", reflect.TypeOf((*MockSystemServiceServer)(nil).SendScheduledOrderAdjustment), ctx, in)
 }
 
 // StopAllTrading mocks base method.

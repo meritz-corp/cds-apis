@@ -199,6 +199,33 @@ final $typed_data.Uint8List fepClientInfoDescriptor = $convert.base64Decode(
     'UgASgJUg10cmFuc3BvcnRUeXBlEhIKBGhvc3QYBiABKAlSBGhvc3QSEgoEcG9ydBgHIAEoDVIE'
     'cG9ydBISCgRwYXRoGAggASgJUgRwYXRoEhoKCGhvc3RuYW1lGAkgASgJUghob3N0bmFtZQ==');
 
+@$core.Deprecated('Use sendScheduledOrderAdjustmentRequestDescriptor instead')
+const SendScheduledOrderAdjustmentRequest$json = {
+  '1': 'SendScheduledOrderAdjustmentRequest',
+  '2': [
+    {'1': 'market_type', '3': 1, '4': 1, '5': 14, '6': '.kdo.v1.common.MarketType', '10': 'marketType'},
+    {'1': 'process_from', '3': 2, '4': 1, '5': 13, '10': 'processFrom'},
+    {'1': 'process_to', '3': 3, '4': 1, '5': 13, '10': 'processTo'},
+    {'1': 'adjustment_nanos', '3': 4, '4': 1, '5': 4, '10': 'adjustmentNanos'},
+  ],
+};
+
+/// Descriptor for `SendScheduledOrderAdjustmentRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sendScheduledOrderAdjustmentRequestDescriptor = $convert.base64Decode(
+    'CiNTZW5kU2NoZWR1bGVkT3JkZXJBZGp1c3RtZW50UmVxdWVzdBI6CgttYXJrZXRfdHlwZRgBIA'
+    'EoDjIZLmtkby52MS5jb21tb24uTWFya2V0VHlwZVIKbWFya2V0VHlwZRIhCgxwcm9jZXNzX2Zy'
+    'b20YAiABKA1SC3Byb2Nlc3NGcm9tEh0KCnByb2Nlc3NfdG8YAyABKA1SCXByb2Nlc3NUbxIpCh'
+    'BhZGp1c3RtZW50X25hbm9zGAQgASgEUg9hZGp1c3RtZW50TmFub3M=');
+
+@$core.Deprecated('Use sendScheduledOrderAdjustmentResponseDescriptor instead')
+const SendScheduledOrderAdjustmentResponse$json = {
+  '1': 'SendScheduledOrderAdjustmentResponse',
+};
+
+/// Descriptor for `SendScheduledOrderAdjustmentResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List sendScheduledOrderAdjustmentResponseDescriptor = $convert.base64Decode(
+    'CiRTZW5kU2NoZWR1bGVkT3JkZXJBZGp1c3RtZW50UmVzcG9uc2U=');
+
 @$core.Deprecated('Use getCpuAffinityRequestDescriptor instead')
 const GetCpuAffinityRequest$json = {
   '1': 'GetCpuAffinityRequest',

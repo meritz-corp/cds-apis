@@ -66,6 +66,20 @@ class SystemServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getCpuAffinity, request, options: options);
   }
 
+  /// SendScheduledOrderAdjustment sends the FEP scheduled-order (예약주문) send-time adjustment
+  /// (FEP TR "89", same as mmm SendMeasurementMessage) to each KRX order-sending process
+  /// in [process_from, process_to] of the given market — process name = KOSPI "Ksp" / KOSDAQ "Ksq" /
+  /// DERIVATIVE "Drv" + 2-digit number (e.g. "Drv21"). The FEP then sends its scheduled orders
+  /// adjustment_nanos before the opening time. FEP's own network-time calculation is off ("N")
+  /// and its calculation window is left blank. KOSDAQ goes through the KOSPI order session.
+  /// The FEP does not reply: OK only means the messages were written to the order session —
+  /// confirm with the FEP log or {group}_schedord_ctrl.info.
+  /// FAILED_PRECONDITION if the market's FEP is not configured on this server,
+  /// UNAVAILABLE if the order session is not connected or the write fails.
+  $grpc.ResponseFuture<$0.SendScheduledOrderAdjustmentResponse> sendScheduledOrderAdjustment($0.SendScheduledOrderAdjustmentRequest request, {$grpc.CallOptions? options,}) {
+    return $createUnaryCall(_$sendScheduledOrderAdjustment, request, options: options);
+  }
+
     // method descriptors
 
   static final _$getServerInfo = $grpc.ClientMethod<$0.GetServerInfoRequest, $0.GetServerInfoResponse>(
@@ -92,6 +106,10 @@ class SystemServiceClient extends $grpc.Client {
       '/kdo.v1.system.SystemService/GetCpuAffinity',
       ($0.GetCpuAffinityRequest value) => value.writeToBuffer(),
       $0.GetCpuAffinityResponse.fromBuffer);
+  static final _$sendScheduledOrderAdjustment = $grpc.ClientMethod<$0.SendScheduledOrderAdjustmentRequest, $0.SendScheduledOrderAdjustmentResponse>(
+      '/kdo.v1.system.SystemService/SendScheduledOrderAdjustment',
+      ($0.SendScheduledOrderAdjustmentRequest value) => value.writeToBuffer(),
+      $0.SendScheduledOrderAdjustmentResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('kdo.v1.system.SystemService')
@@ -141,6 +159,13 @@ abstract class SystemServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.GetCpuAffinityRequest.fromBuffer(value),
         ($0.GetCpuAffinityResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SendScheduledOrderAdjustmentRequest, $0.SendScheduledOrderAdjustmentResponse>(
+        'SendScheduledOrderAdjustment',
+        sendScheduledOrderAdjustment_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.SendScheduledOrderAdjustmentRequest.fromBuffer(value),
+        ($0.SendScheduledOrderAdjustmentResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.GetServerInfoResponse> getServerInfo_Pre($grpc.ServiceCall $call, $async.Future<$0.GetServerInfoRequest> $request) async {
@@ -178,5 +203,11 @@ abstract class SystemServiceBase extends $grpc.Service {
   }
 
   $async.Future<$0.GetCpuAffinityResponse> getCpuAffinity($grpc.ServiceCall call, $0.GetCpuAffinityRequest request);
+
+  $async.Future<$0.SendScheduledOrderAdjustmentResponse> sendScheduledOrderAdjustment_Pre($grpc.ServiceCall $call, $async.Future<$0.SendScheduledOrderAdjustmentRequest> $request) async {
+    return sendScheduledOrderAdjustment($call, await $request);
+  }
+
+  $async.Future<$0.SendScheduledOrderAdjustmentResponse> sendScheduledOrderAdjustment($grpc.ServiceCall call, $0.SendScheduledOrderAdjustmentRequest request);
 
 }

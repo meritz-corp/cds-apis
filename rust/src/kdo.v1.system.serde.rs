@@ -1753,6 +1753,238 @@ impl<'de> serde::Deserialize<'de> for MarketFeedInfo {
         deserializer.deserialize_struct("kdo.v1.system.MarketFeedInfo", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for SendScheduledOrderAdjustmentRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.system.SendScheduledOrderAdjustmentRequest", len)?;
+        if true {
+            let v = super::common::MarketType::try_from(self.market_type)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", self.market_type)))?;
+            struct_ser.serialize_field("market_type", &v)?;
+        }
+        if true {
+            struct_ser.serialize_field("process_from", &self.process_from)?;
+        }
+        if true {
+            struct_ser.serialize_field("process_to", &self.process_to)?;
+        }
+        if true {
+            #[allow(clippy::needless_borrow)]
+            #[allow(clippy::needless_borrows_for_generic_args)]
+            struct_ser.serialize_field("adjustment_nanos", ToString::to_string(&self.adjustment_nanos).as_str())?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for SendScheduledOrderAdjustmentRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "market_type",
+            "marketType",
+            "process_from",
+            "processFrom",
+            "process_to",
+            "processTo",
+            "adjustment_nanos",
+            "adjustmentNanos",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            MarketType,
+            ProcessFrom,
+            ProcessTo,
+            AdjustmentNanos,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "marketType" | "market_type" => Ok(GeneratedField::MarketType),
+                            "processFrom" | "process_from" => Ok(GeneratedField::ProcessFrom),
+                            "processTo" | "process_to" => Ok(GeneratedField::ProcessTo),
+                            "adjustmentNanos" | "adjustment_nanos" => Ok(GeneratedField::AdjustmentNanos),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = SendScheduledOrderAdjustmentRequest;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.system.SendScheduledOrderAdjustmentRequest")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<SendScheduledOrderAdjustmentRequest, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut market_type__ = None;
+                let mut process_from__ = None;
+                let mut process_to__ = None;
+                let mut adjustment_nanos__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::MarketType => {
+                            if market_type__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("marketType"));
+                            }
+                            market_type__ = Some(map_.next_value::<super::common::MarketType>()? as i32);
+                        }
+                        GeneratedField::ProcessFrom => {
+                            if process_from__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("processFrom"));
+                            }
+                            process_from__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::ProcessTo => {
+                            if process_to__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("processTo"));
+                            }
+                            process_to__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::AdjustmentNanos => {
+                            if adjustment_nanos__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("adjustmentNanos"));
+                            }
+                            adjustment_nanos__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(SendScheduledOrderAdjustmentRequest {
+                    market_type: market_type__.unwrap_or_default(),
+                    process_from: process_from__.unwrap_or_default(),
+                    process_to: process_to__.unwrap_or_default(),
+                    adjustment_nanos: adjustment_nanos__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.system.SendScheduledOrderAdjustmentRequest", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for SendScheduledOrderAdjustmentResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let len = 0;
+        let struct_ser = serializer.serialize_struct("kdo.v1.system.SendScheduledOrderAdjustmentResponse", len)?;
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for SendScheduledOrderAdjustmentResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                            Ok(GeneratedField::__SkipField__)
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = SendScheduledOrderAdjustmentResponse;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.system.SendScheduledOrderAdjustmentResponse")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<SendScheduledOrderAdjustmentResponse, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                while map_.next_key::<GeneratedField>()?.is_some() {
+                    let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                }
+                Ok(SendScheduledOrderAdjustmentResponse {
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.system.SendScheduledOrderAdjustmentResponse", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for StopAllTradingRequest {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>

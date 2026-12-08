@@ -139,6 +139,25 @@ pub struct FepClientInfo {
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct SendScheduledOrderAdjustmentRequest {
+    /// KOSPI, KOSDAQ or DERIVATIVE. UNSPECIFIED is INVALID_ARGUMENT.
+    #[prost(enumeration="super::common::MarketType", tag="1")]
+    pub market_type: i32,
+    /// First and last order-sending process number, inclusive (1 ~ 99, process_from <= process_to).
+    #[prost(uint32, tag="2")]
+    pub process_from: u32,
+    #[prost(uint32, tag="3")]
+    pub process_to: u32,
+    /// Adjustment in nanoseconds (0 ~ 9,999,999,999 — the FEP field is 10 digits).
+    #[prost(uint64, tag="4")]
+    pub adjustment_nanos: u64,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct SendScheduledOrderAdjustmentResponse {
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct GetCpuAffinityRequest {
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
