@@ -295,6 +295,78 @@ impl OrderConditionType {
         }
     }
 }
+/// PT구분코드(KRX 호가 25번) — 주문이 어떤 거래인지 거래소에 신고하는 값. 값 번호를 거래소 코드와 같게 둔다.
+/// 상품·펀드에 쓸 수 없는 값은 서버가 거부한다: 현물(주식·ETF)은 10·20 을, 파생은 00·10·20 밖을 못 쓰고,
+/// 23 은 Fund.etf_lp_hedge 펀드만, 11·12·19 는 종목 조건(지수 편입·주식선물 상장)을 갖춘 주식만 쓴다.
+/// 15(DR차익)·16(KDR차익)·21(ELW LP 헤지)·25(ETN LP 헤지)는 당팀 미사용, 17·18(ETN 차익)·22(파생MM 헤지)·24(장외파생 헤지)는 해당 거래가 없어 두지 않는다.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum ProgramTrading {
+    /// 00 일반 — 미지정이면 일반
+    Unspecified = 0,
+    /// 10 차익거래(주식 및 주가지수) — 파생
+    DerivArbitrage = 10,
+    /// 11 지수차익거래 — KOSPI200·KOSDAQ150 구성 주식
+    IndexArbitrage = 11,
+    /// 12 주식차익거래 — 주식선물이 상장된 주식
+    StockArbitrage = 12,
+    /// 13 ETF차익거래이면서 지수비차익거래
+    EtfArbitrageIndexNonArbitrage = 13,
+    /// 14 ETF차익거래이면서 지수비차익거래가 아닌 경우
+    EtfArbitrage = 14,
+    /// 19 섹터지수차익거래 — KOSPI200·고배당·BBIG·2차전지·바이오 구성 주식
+    SectorIndexArbitrage = 19,
+    /// 20 헤지거래(주식 및 주가지수) — 파생
+    DerivHedge = 20,
+    /// 23 ETF LP 헤지거래 — Fund.etf_lp_hedge 펀드만
+    EtfLpHedge = 23,
+    /// 31 지수비차익거래
+    IndexNonArbitrage = 31,
+    /// 41 ETF설정거래이면서 지수비차익거래
+    EtfCreationIndexNonArbitrage = 41,
+    /// 42 ETF설정거래이면서 지수비차익거래가 아닌 경우
+    EtfCreation = 42,
+}
+impl ProgramTrading {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            ProgramTrading::Unspecified => "PROGRAM_TRADING_UNSPECIFIED",
+            ProgramTrading::DerivArbitrage => "PROGRAM_TRADING_DERIV_ARBITRAGE",
+            ProgramTrading::IndexArbitrage => "PROGRAM_TRADING_INDEX_ARBITRAGE",
+            ProgramTrading::StockArbitrage => "PROGRAM_TRADING_STOCK_ARBITRAGE",
+            ProgramTrading::EtfArbitrageIndexNonArbitrage => "PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE",
+            ProgramTrading::EtfArbitrage => "PROGRAM_TRADING_ETF_ARBITRAGE",
+            ProgramTrading::SectorIndexArbitrage => "PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE",
+            ProgramTrading::DerivHedge => "PROGRAM_TRADING_DERIV_HEDGE",
+            ProgramTrading::EtfLpHedge => "PROGRAM_TRADING_ETF_LP_HEDGE",
+            ProgramTrading::IndexNonArbitrage => "PROGRAM_TRADING_INDEX_NON_ARBITRAGE",
+            ProgramTrading::EtfCreationIndexNonArbitrage => "PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE",
+            ProgramTrading::EtfCreation => "PROGRAM_TRADING_ETF_CREATION",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "PROGRAM_TRADING_UNSPECIFIED" => Some(Self::Unspecified),
+            "PROGRAM_TRADING_DERIV_ARBITRAGE" => Some(Self::DerivArbitrage),
+            "PROGRAM_TRADING_INDEX_ARBITRAGE" => Some(Self::IndexArbitrage),
+            "PROGRAM_TRADING_STOCK_ARBITRAGE" => Some(Self::StockArbitrage),
+            "PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE" => Some(Self::EtfArbitrageIndexNonArbitrage),
+            "PROGRAM_TRADING_ETF_ARBITRAGE" => Some(Self::EtfArbitrage),
+            "PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE" => Some(Self::SectorIndexArbitrage),
+            "PROGRAM_TRADING_DERIV_HEDGE" => Some(Self::DerivHedge),
+            "PROGRAM_TRADING_ETF_LP_HEDGE" => Some(Self::EtfLpHedge),
+            "PROGRAM_TRADING_INDEX_NON_ARBITRAGE" => Some(Self::IndexNonArbitrage),
+            "PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE" => Some(Self::EtfCreationIndexNonArbitrage),
+            "PROGRAM_TRADING_ETF_CREATION" => Some(Self::EtfCreation),
+            _ => None,
+        }
+    }
+}
 /// 참조 가격 소스 — entry(주문) 의 side 기준 자기/상대 호가. 절대 위치(Bid1/Ask1/MidPrice 등)를
 /// 나타내는 kdo.v1.basket.PriceSource 와 달리 side 에 상대적이므로 혼동 방지를 위해 이름을
 /// RelativePriceSource 로 구분한다. kdo.v1.pair.PriceSource 와 동일한 의미.

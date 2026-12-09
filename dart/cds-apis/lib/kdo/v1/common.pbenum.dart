@@ -151,6 +151,45 @@ class OrderConditionType extends $pb.ProtobufEnum {
   const OrderConditionType._(super.value, super.name);
 }
 
+/// PT구분코드(KRX 호가 25번) — 주문이 어떤 거래인지 거래소에 신고하는 값. 값 번호를 거래소 코드와 같게 둔다.
+/// 상품·펀드에 쓸 수 없는 값은 서버가 거부한다: 현물(주식·ETF)은 10·20 을, 파생은 00·10·20 밖을 못 쓰고,
+/// 23 은 Fund.etf_lp_hedge 펀드만, 11·12·19 는 종목 조건(지수 편입·주식선물 상장)을 갖춘 주식만 쓴다.
+/// 15(DR차익)·16(KDR차익)·21(ELW LP 헤지)·25(ETN LP 헤지)는 당팀 미사용, 17·18(ETN 차익)·22(파생MM 헤지)·24(장외파생 헤지)는 해당 거래가 없어 두지 않는다.
+class ProgramTrading extends $pb.ProtobufEnum {
+  static const ProgramTrading PROGRAM_TRADING_UNSPECIFIED = ProgramTrading._(0, _omitEnumNames ? '' : 'PROGRAM_TRADING_UNSPECIFIED');
+  static const ProgramTrading PROGRAM_TRADING_DERIV_ARBITRAGE = ProgramTrading._(10, _omitEnumNames ? '' : 'PROGRAM_TRADING_DERIV_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_INDEX_ARBITRAGE = ProgramTrading._(11, _omitEnumNames ? '' : 'PROGRAM_TRADING_INDEX_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_STOCK_ARBITRAGE = ProgramTrading._(12, _omitEnumNames ? '' : 'PROGRAM_TRADING_STOCK_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE = ProgramTrading._(13, _omitEnumNames ? '' : 'PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_ETF_ARBITRAGE = ProgramTrading._(14, _omitEnumNames ? '' : 'PROGRAM_TRADING_ETF_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE = ProgramTrading._(19, _omitEnumNames ? '' : 'PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_DERIV_HEDGE = ProgramTrading._(20, _omitEnumNames ? '' : 'PROGRAM_TRADING_DERIV_HEDGE');
+  static const ProgramTrading PROGRAM_TRADING_ETF_LP_HEDGE = ProgramTrading._(23, _omitEnumNames ? '' : 'PROGRAM_TRADING_ETF_LP_HEDGE');
+  static const ProgramTrading PROGRAM_TRADING_INDEX_NON_ARBITRAGE = ProgramTrading._(31, _omitEnumNames ? '' : 'PROGRAM_TRADING_INDEX_NON_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE = ProgramTrading._(41, _omitEnumNames ? '' : 'PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE');
+  static const ProgramTrading PROGRAM_TRADING_ETF_CREATION = ProgramTrading._(42, _omitEnumNames ? '' : 'PROGRAM_TRADING_ETF_CREATION');
+
+  static const $core.List<ProgramTrading> values = <ProgramTrading> [
+    PROGRAM_TRADING_UNSPECIFIED,
+    PROGRAM_TRADING_DERIV_ARBITRAGE,
+    PROGRAM_TRADING_INDEX_ARBITRAGE,
+    PROGRAM_TRADING_STOCK_ARBITRAGE,
+    PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE,
+    PROGRAM_TRADING_ETF_ARBITRAGE,
+    PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE,
+    PROGRAM_TRADING_DERIV_HEDGE,
+    PROGRAM_TRADING_ETF_LP_HEDGE,
+    PROGRAM_TRADING_INDEX_NON_ARBITRAGE,
+    PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE,
+    PROGRAM_TRADING_ETF_CREATION,
+  ];
+
+  static final $core.Map<$core.int, ProgramTrading> _byValue = $pb.ProtobufEnum.initByValue(values);
+  static ProgramTrading? valueOf($core.int value) => _byValue[value];
+
+  const ProgramTrading._(super.value, super.name);
+}
+
 /// 참조 가격 소스 — entry(주문) 의 side 기준 자기/상대 호가. 절대 위치(Bid1/Ask1/MidPrice 등)를
 /// 나타내는 kdo.v1.basket.PriceSource 와 달리 side 에 상대적이므로 혼동 방지를 위해 이름을
 /// RelativePriceSource 로 구분한다. kdo.v1.pair.PriceSource 와 동일한 의미.

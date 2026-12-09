@@ -381,9 +381,12 @@ message PairV2Entry {
   // 주문 tp_code (NONE=일반, LP=유동성공급자). 정정/취소는 거래소가 원주문 tp_code 를 따른다.
   kdo.v1.hedge.OrderTpCode tp_code = 6;
 
-  // 이 다리 주문의 PT구분코드(KRX 호가 25번) 2자리 — 비우면 "00"(일반). 받는 값·검사는 SubmitOrderRequest.program_trading_type_code 와 같다.
-  // 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
-  optional string program_trading_type_code = 7;
+  // 7 = program_trading_type_code (1.0.569~1.0.571 에서만, 미사용) — program_trading(8) 으로 바꿨다
+  reserved 7;
+  reserved "program_trading_type_code";
+
+  // 이 다리 주문의 PT구분코드. 미지정이면 00(일반). 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
+  kdo.v1.common.ProgramTrading program_trading = 8;
 }
 
 // ============================================================================

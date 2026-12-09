@@ -58,12 +58,10 @@ pub struct SubmitOrderRequest {
     /// quick_order_origin 이 QUOTE_HEDGE 가 아니면 무시된다.
     #[prost(int32, optional, tag="16")]
     pub hedge_id: ::core::option::Option<i32>,
-    /// PT구분코드(KRX 호가 25번) 2자리 — 이 주문이 어떤 거래인지 거래소에 신고하는 값. 비우면 "00"(일반).
-    /// 현물(주식·ETF) 00·11·12·13·14·19·23·31·41·42, 파생 00·10·20 만 받는다. 15·16·21·25 는 당팀 미사용이라 거부한다.
-    /// 23(ETF LP 헤지거래)은 Fund.etf_lp_hedge 펀드만, 11(KOSPI200·KOSDAQ150)·12(주식선물 상장)·19(섹터지수) 는 종목 조건을 서버가 검사해 거부한다.
+    /// PT구분코드(KRX 호가 25번). 미지정이면 00(일반). 이 상품·펀드에 쓸 수 없는 값(선물에 23 등)은 서버가 거부한다 — common.ProgramTrading 주석.
     /// 정정·취소는 원주문 값을 그대로 쓴다.
-    #[prost(string, optional, tag="17")]
-    pub program_trading_type_code: ::core::option::Option<::prost::alloc::string::String>,
+    #[prost(enumeration="super::common::ProgramTrading", tag="18")]
+    pub program_trading: i32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

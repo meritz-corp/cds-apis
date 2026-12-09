@@ -132,7 +132,7 @@ const SubmitOrderRequest$json = {
     {'1': 'quick_order_origin', '3': 13, '4': 1, '5': 14, '6': '.kdo.v1.order.QuickOrderOrigin', '9': 5, '10': 'quickOrderOrigin', '17': true},
     {'1': 'slot_id', '3': 14, '4': 1, '5': 9, '9': 6, '10': 'slotId', '17': true},
     {'1': 'hedge_id', '3': 16, '4': 1, '5': 5, '9': 7, '10': 'hedgeId', '17': true},
-    {'1': 'program_trading_type_code', '3': 17, '4': 1, '5': 9, '9': 8, '10': 'programTradingTypeCode', '17': true},
+    {'1': 'program_trading', '3': 18, '4': 1, '5': 14, '6': '.kdo.v1.common.ProgramTrading', '10': 'programTrading'},
   ],
   '8': [
     {'1': '_auto_amend_strategy'},
@@ -143,12 +143,12 @@ const SubmitOrderRequest$json = {
     {'1': '_quick_order_origin'},
     {'1': '_slot_id'},
     {'1': '_hedge_id'},
-    {'1': '_program_trading_type_code'},
   ],
   '9': [
     {'1': 15, '2': 16},
+    {'1': 17, '2': 18},
   ],
-  '10': ['pair_v2_id'],
+  '10': ['pair_v2_id', 'program_trading_type_code'],
 };
 
 /// Descriptor for `SubmitOrderRequest`. Decode as a `google.protobuf.DescriptorProto`.
@@ -167,11 +167,12 @@ final $typed_data.Uint8List submitOrderRequestDescriptor = $convert.base64Decode
     '9BbWVuZEluaXRpYWxXYWl0TXOIAQESUQoScXVpY2tfb3JkZXJfb3JpZ2luGA0gASgOMh4ua2Rv'
     'LnYxLm9yZGVyLlF1aWNrT3JkZXJPcmlnaW5IBVIQcXVpY2tPcmRlck9yaWdpbogBARIcCgdzbG'
     '90X2lkGA4gASgJSAZSBnNsb3RJZIgBARIeCghoZWRnZV9pZBgQIAEoBUgHUgdoZWRnZUlkiAEB'
-    'Ej4KGXByb2dyYW1fdHJhZGluZ190eXBlX2NvZGUYESABKAlICFIWcHJvZ3JhbVRyYWRpbmdUeX'
-    'BlQ29kZYgBAUIWChRfYXV0b19hbWVuZF9zdHJhdGVneUITChFfbGltaXRfcHJpY2VfdHlwZUIS'
-    'ChBfb3JkZXJfY29uZGl0aW9uQg0KC19uZWVkX2hlZGdlQh0KG19hdXRvX2FtZW5kX2luaXRpYW'
-    'xfd2FpdF9tc0IVChNfcXVpY2tfb3JkZXJfb3JpZ2luQgoKCF9zbG90X2lkQgsKCV9oZWRnZV9p'
-    'ZEIcChpfcHJvZ3JhbV90cmFkaW5nX3R5cGVfY29kZUoECA8QEFIKcGFpcl92Ml9pZA==');
+    'EkYKD3Byb2dyYW1fdHJhZGluZxgSIAEoDjIdLmtkby52MS5jb21tb24uUHJvZ3JhbVRyYWRpbm'
+    'dSDnByb2dyYW1UcmFkaW5nQhYKFF9hdXRvX2FtZW5kX3N0cmF0ZWd5QhMKEV9saW1pdF9wcmlj'
+    'ZV90eXBlQhIKEF9vcmRlcl9jb25kaXRpb25CDQoLX25lZWRfaGVkZ2VCHQobX2F1dG9fYW1lbm'
+    'RfaW5pdGlhbF93YWl0X21zQhUKE19xdWlja19vcmRlcl9vcmlnaW5CCgoIX3Nsb3RfaWRCCwoJ'
+    'X2hlZGdlX2lkSgQIDxAQSgQIERASUgpwYWlyX3YyX2lkUhlwcm9ncmFtX3RyYWRpbmdfdHlwZV'
+    '9jb2Rl');
 
 @$core.Deprecated('Use submitOrderResponseDescriptor instead')
 const SubmitOrderResponse$json = {

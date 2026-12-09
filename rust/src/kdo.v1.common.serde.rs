@@ -1054,6 +1054,107 @@ impl<'de> serde::Deserialize<'de> for ProductType {
         deserializer.deserialize_any(GeneratedVisitor)
     }
 }
+impl serde::Serialize for ProgramTrading {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        let variant = match self {
+            Self::Unspecified => "PROGRAM_TRADING_UNSPECIFIED",
+            Self::DerivArbitrage => "PROGRAM_TRADING_DERIV_ARBITRAGE",
+            Self::IndexArbitrage => "PROGRAM_TRADING_INDEX_ARBITRAGE",
+            Self::StockArbitrage => "PROGRAM_TRADING_STOCK_ARBITRAGE",
+            Self::EtfArbitrageIndexNonArbitrage => "PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE",
+            Self::EtfArbitrage => "PROGRAM_TRADING_ETF_ARBITRAGE",
+            Self::SectorIndexArbitrage => "PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE",
+            Self::DerivHedge => "PROGRAM_TRADING_DERIV_HEDGE",
+            Self::EtfLpHedge => "PROGRAM_TRADING_ETF_LP_HEDGE",
+            Self::IndexNonArbitrage => "PROGRAM_TRADING_INDEX_NON_ARBITRAGE",
+            Self::EtfCreationIndexNonArbitrage => "PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE",
+            Self::EtfCreation => "PROGRAM_TRADING_ETF_CREATION",
+        };
+        serializer.serialize_str(variant)
+    }
+}
+impl<'de> serde::Deserialize<'de> for ProgramTrading {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "PROGRAM_TRADING_UNSPECIFIED",
+            "PROGRAM_TRADING_DERIV_ARBITRAGE",
+            "PROGRAM_TRADING_INDEX_ARBITRAGE",
+            "PROGRAM_TRADING_STOCK_ARBITRAGE",
+            "PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE",
+            "PROGRAM_TRADING_ETF_ARBITRAGE",
+            "PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE",
+            "PROGRAM_TRADING_DERIV_HEDGE",
+            "PROGRAM_TRADING_ETF_LP_HEDGE",
+            "PROGRAM_TRADING_INDEX_NON_ARBITRAGE",
+            "PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE",
+            "PROGRAM_TRADING_ETF_CREATION",
+        ];
+
+        struct GeneratedVisitor;
+
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = ProgramTrading;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                write!(formatter, "expected one of: {:?}", &FIELDS)
+            }
+
+            fn visit_i64<E>(self, v: i64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Signed(v), &self)
+                    })
+            }
+
+            fn visit_u64<E>(self, v: u64) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                i32::try_from(v)
+                    .ok()
+                    .and_then(|x| x.try_into().ok())
+                    .ok_or_else(|| {
+                        serde::de::Error::invalid_value(serde::de::Unexpected::Unsigned(v), &self)
+                    })
+            }
+
+            fn visit_str<E>(self, value: &str) -> std::result::Result<Self::Value, E>
+            where
+                E: serde::de::Error,
+            {
+                match value {
+                    "PROGRAM_TRADING_UNSPECIFIED" => Ok(ProgramTrading::Unspecified),
+                    "PROGRAM_TRADING_DERIV_ARBITRAGE" => Ok(ProgramTrading::DerivArbitrage),
+                    "PROGRAM_TRADING_INDEX_ARBITRAGE" => Ok(ProgramTrading::IndexArbitrage),
+                    "PROGRAM_TRADING_STOCK_ARBITRAGE" => Ok(ProgramTrading::StockArbitrage),
+                    "PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE" => Ok(ProgramTrading::EtfArbitrageIndexNonArbitrage),
+                    "PROGRAM_TRADING_ETF_ARBITRAGE" => Ok(ProgramTrading::EtfArbitrage),
+                    "PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE" => Ok(ProgramTrading::SectorIndexArbitrage),
+                    "PROGRAM_TRADING_DERIV_HEDGE" => Ok(ProgramTrading::DerivHedge),
+                    "PROGRAM_TRADING_ETF_LP_HEDGE" => Ok(ProgramTrading::EtfLpHedge),
+                    "PROGRAM_TRADING_INDEX_NON_ARBITRAGE" => Ok(ProgramTrading::IndexNonArbitrage),
+                    "PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE" => Ok(ProgramTrading::EtfCreationIndexNonArbitrage),
+                    "PROGRAM_TRADING_ETF_CREATION" => Ok(ProgramTrading::EtfCreation),
+                    _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
+                }
+            }
+        }
+        deserializer.deserialize_any(GeneratedVisitor)
+    }
+}
 impl serde::Serialize for RelativePriceSource {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>

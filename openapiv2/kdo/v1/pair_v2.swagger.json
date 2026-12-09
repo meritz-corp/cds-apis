@@ -1106,6 +1106,25 @@
       "description": "- ORDER_SIDE_BID: 매수\n - ORDER_SIDE_ASK: 매도",
       "title": "주문 방향"
     },
+    "commonProgramTrading": {
+      "type": "string",
+      "enum": [
+        "PROGRAM_TRADING_UNSPECIFIED",
+        "PROGRAM_TRADING_DERIV_ARBITRAGE",
+        "PROGRAM_TRADING_INDEX_ARBITRAGE",
+        "PROGRAM_TRADING_STOCK_ARBITRAGE",
+        "PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE",
+        "PROGRAM_TRADING_ETF_ARBITRAGE",
+        "PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE",
+        "PROGRAM_TRADING_DERIV_HEDGE",
+        "PROGRAM_TRADING_ETF_LP_HEDGE",
+        "PROGRAM_TRADING_INDEX_NON_ARBITRAGE",
+        "PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE",
+        "PROGRAM_TRADING_ETF_CREATION"
+      ],
+      "default": "PROGRAM_TRADING_UNSPECIFIED",
+      "description": "PT구분코드(KRX 호가 25번) — 주문이 어떤 거래인지 거래소에 신고하는 값. 값 번호를 거래소 코드와 같게 둔다.\n상품·펀드에 쓸 수 없는 값은 서버가 거부한다: 현물(주식·ETF)은 10·20 을, 파생은 00·10·20 밖을 못 쓰고,\n23 은 Fund.etf_lp_hedge 펀드만, 11·12·19 는 종목 조건(지수 편입·주식선물 상장)을 갖춘 주식만 쓴다.\n15(DR차익)·16(KDR차익)·21(ELW LP 헤지)·25(ETN LP 헤지)는 당팀 미사용, 17·18(ETN 차익)·22(파생MM 헤지)·24(장외파생 헤지)는 해당 거래가 없어 두지 않는다.\n\n - PROGRAM_TRADING_UNSPECIFIED: 00 일반 — 미지정이면 일반\n - PROGRAM_TRADING_DERIV_ARBITRAGE: 10 차익거래(주식 및 주가지수) — 파생\n - PROGRAM_TRADING_INDEX_ARBITRAGE: 11 지수차익거래 — KOSPI200·KOSDAQ150 구성 주식\n - PROGRAM_TRADING_STOCK_ARBITRAGE: 12 주식차익거래 — 주식선물이 상장된 주식\n - PROGRAM_TRADING_ETF_ARBITRAGE_INDEX_NON_ARBITRAGE: 13 ETF차익거래이면서 지수비차익거래\n - PROGRAM_TRADING_ETF_ARBITRAGE: 14 ETF차익거래이면서 지수비차익거래가 아닌 경우\n - PROGRAM_TRADING_SECTOR_INDEX_ARBITRAGE: 19 섹터지수차익거래 — KOSPI200·고배당·BBIG·2차전지·바이오 구성 주식\n - PROGRAM_TRADING_DERIV_HEDGE: 20 헤지거래(주식 및 주가지수) — 파생\n - PROGRAM_TRADING_ETF_LP_HEDGE: 23 ETF LP 헤지거래 — Fund.etf_lp_hedge 펀드만\n - PROGRAM_TRADING_INDEX_NON_ARBITRAGE: 31 지수비차익거래\n - PROGRAM_TRADING_ETF_CREATION_INDEX_NON_ARBITRAGE: 41 ETF설정거래이면서 지수비차익거래\n - PROGRAM_TRADING_ETF_CREATION: 42 ETF설정거래이면서 지수비차익거래가 아닌 경우"
+    },
     "commonRelativePriceSource": {
       "type": "string",
       "enum": [
@@ -1484,9 +1503,9 @@
           "$ref": "#/definitions/hedgeOrderTpCode",
           "description": "주문 tp_code (NONE=일반, LP=유동성공급자). 정정/취소는 거래소가 원주문 tp_code 를 따른다."
         },
-        "programTradingTypeCode": {
-          "type": "string",
-          "description": "이 다리 주문의 PT구분코드(KRX 호가 25번) 2자리 — 비우면 \"00\"(일반). 받는 값·검사는 SubmitOrderRequest.program_trading_type_code 와 같다.\n자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다."
+        "programTrading": {
+          "$ref": "#/definitions/commonProgramTrading",
+          "description": "이 다리 주문의 PT구분코드. 미지정이면 00(일반). 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다."
         }
       },
       "description": "페어의 한쪽 엔트리 (단일 심볼 주문 스펙).\n\nv1 과 달리 base·counter 두 다리 모두 price_source 가 유효하다 — 스프레드를 그 가격으로\n재고 그 가격으로 발주한다(측정가 = 발주가 불변식).",

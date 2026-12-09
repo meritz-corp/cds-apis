@@ -160,11 +160,13 @@ message SubmitOrderRequest {
   // quick_order_origin 이 QUOTE_HEDGE 가 아니면 무시된다.
   optional int32 hedge_id = 16;
 
-  // PT구분코드(KRX 호가 25번) 2자리 — 이 주문이 어떤 거래인지 거래소에 신고하는 값. 비우면 "00"(일반).
-  // 현물(주식·ETF) 00·11·12·13·14·19·23·31·41·42, 파생 00·10·20 만 받는다. 15·16·21·25 는 당팀 미사용이라 거부한다.
-  // 23(ETF LP 헤지거래)은 Fund.etf_lp_hedge 펀드만, 11(KOSPI200·KOSDAQ150)·12(주식선물 상장)·19(섹터지수) 는 종목 조건을 서버가 검사해 거부한다.
+  // 17 = program_trading_type_code (1.0.569~1.0.571 에서만, 미사용) — program_trading(18) 으로 바꿨다
+  reserved 17;
+  reserved "program_trading_type_code";
+
+  // PT구분코드(KRX 호가 25번). 미지정이면 00(일반). 이 상품·펀드에 쓸 수 없는 값(선물에 23 등)은 서버가 거부한다 — common.ProgramTrading 주석.
   // 정정·취소는 원주문 값을 그대로 쓴다.
-  optional string program_trading_type_code = 17;
+  kdo.v1.common.ProgramTrading program_trading = 18;
 }
 
 message SubmitOrderResponse {

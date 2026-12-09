@@ -3268,8 +3268,10 @@ impl serde::Serialize for PairV2Entry {
                 .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", self.tp_code)))?;
             struct_ser.serialize_field("tp_code", &v)?;
         }
-        if let Some(v) = self.program_trading_type_code.as_ref() {
-            struct_ser.serialize_field("program_trading_type_code", v)?;
+        if true {
+            let v = super::common::ProgramTrading::try_from(self.program_trading)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", self.program_trading)))?;
+            struct_ser.serialize_field("program_trading", &v)?;
         }
         struct_ser.end()
     }
@@ -3290,8 +3292,8 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
             "priceSource",
             "tp_code",
             "tpCode",
-            "program_trading_type_code",
-            "programTradingTypeCode",
+            "program_trading",
+            "programTrading",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -3302,7 +3304,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
             Quantity,
             PriceSource,
             TpCode,
-            ProgramTradingTypeCode,
+            ProgramTrading,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -3331,7 +3333,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                             "quantity" => Ok(GeneratedField::Quantity),
                             "priceSource" | "price_source" => Ok(GeneratedField::PriceSource),
                             "tpCode" | "tp_code" => Ok(GeneratedField::TpCode),
-                            "programTradingTypeCode" | "program_trading_type_code" => Ok(GeneratedField::ProgramTradingTypeCode),
+                            "programTrading" | "program_trading" => Ok(GeneratedField::ProgramTrading),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -3357,7 +3359,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                 let mut quantity__ = None;
                 let mut price_source__ = None;
                 let mut tp_code__ = None;
-                let mut program_trading_type_code__ = None;
+                let mut program_trading__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Symbol => {
@@ -3398,11 +3400,11 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                             }
                             tp_code__ = Some(map_.next_value::<super::hedge::OrderTpCode>()? as i32);
                         }
-                        GeneratedField::ProgramTradingTypeCode => {
-                            if program_trading_type_code__.is_some() {
-                                return Err(serde::de::Error::duplicate_field("programTradingTypeCode"));
+                        GeneratedField::ProgramTrading => {
+                            if program_trading__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("programTrading"));
                             }
-                            program_trading_type_code__ = map_.next_value()?;
+                            program_trading__ = Some(map_.next_value::<super::common::ProgramTrading>()? as i32);
                         }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
@@ -3416,7 +3418,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                     quantity: quantity__.unwrap_or_default(),
                     price_source: price_source__.unwrap_or_default(),
                     tp_code: tp_code__.unwrap_or_default(),
-                    program_trading_type_code: program_trading_type_code__,
+                    program_trading: program_trading__.unwrap_or_default(),
                 })
             }
         }

@@ -157,10 +157,9 @@ pub struct PairV2Entry {
     /// 주문 tp_code (NONE=일반, LP=유동성공급자). 정정/취소는 거래소가 원주문 tp_code 를 따른다.
     #[prost(enumeration="super::hedge::OrderTpCode", tag="6")]
     pub tp_code: i32,
-    /// 이 다리 주문의 PT구분코드(KRX 호가 25번) 2자리 — 비우면 "00"(일반). 받는 값·검사는 SubmitOrderRequest.program_trading_type_code 와 같다.
-    /// 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
-    #[prost(string, optional, tag="7")]
-    pub program_trading_type_code: ::core::option::Option<::prost::alloc::string::String>,
+    /// 이 다리 주문의 PT구분코드. 미지정이면 00(일반). 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
+    #[prost(enumeration="super::common::ProgramTrading", tag="8")]
+    pub program_trading: i32,
 }
 // ============================================================================
 // Pricing

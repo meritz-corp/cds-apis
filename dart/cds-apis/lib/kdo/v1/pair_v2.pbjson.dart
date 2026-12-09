@@ -250,11 +250,12 @@ const PairV2Entry$json = {
     {'1': 'quantity', '3': 4, '4': 1, '5': 3, '8': {}, '10': 'quantity'},
     {'1': 'price_source', '3': 5, '4': 1, '5': 14, '6': '.kdo.v1.common.RelativePriceSource', '10': 'priceSource'},
     {'1': 'tp_code', '3': 6, '4': 1, '5': 14, '6': '.kdo.v1.hedge.OrderTpCode', '10': 'tpCode'},
-    {'1': 'program_trading_type_code', '3': 7, '4': 1, '5': 9, '9': 0, '10': 'programTradingTypeCode', '17': true},
+    {'1': 'program_trading', '3': 8, '4': 1, '5': 14, '6': '.kdo.v1.common.ProgramTrading', '10': 'programTrading'},
   ],
-  '8': [
-    {'1': '_program_trading_type_code'},
+  '9': [
+    {'1': 7, '2': 8},
   ],
+  '10': ['program_trading_type_code'],
 };
 
 /// Descriptor for `PairV2Entry`. Decode as a `google.protobuf.DescriptorProto`.
@@ -264,8 +265,9 @@ final $typed_data.Uint8List pairV2EntryDescriptor = $convert.base64Decode(
     'ZGVyU2lkZUIE4kEBAlIEc2lkZRIgCghxdWFudGl0eRgEIAEoA0IE4kEBAlIIcXVhbnRpdHkSRQ'
     'oMcHJpY2Vfc291cmNlGAUgASgOMiIua2RvLnYxLmNvbW1vbi5SZWxhdGl2ZVByaWNlU291cmNl'
     'UgtwcmljZVNvdXJjZRIyCgd0cF9jb2RlGAYgASgOMhkua2RvLnYxLmhlZGdlLk9yZGVyVHBDb2'
-    'RlUgZ0cENvZGUSPgoZcHJvZ3JhbV90cmFkaW5nX3R5cGVfY29kZRgHIAEoCUgAUhZwcm9ncmFt'
-    'VHJhZGluZ1R5cGVDb2RliAEBQhwKGl9wcm9ncmFtX3RyYWRpbmdfdHlwZV9jb2Rl');
+    'RlUgZ0cENvZGUSRgoPcHJvZ3JhbV90cmFkaW5nGAggASgOMh0ua2RvLnYxLmNvbW1vbi5Qcm9n'
+    'cmFtVHJhZGluZ1IOcHJvZ3JhbVRyYWRpbmdKBAgHEAhSGXByb2dyYW1fdHJhZGluZ190eXBlX2'
+    'NvZGU=');
 
 @$core.Deprecated('Use pairV2PricingDescriptor instead')
 const PairV2Pricing$json = {
