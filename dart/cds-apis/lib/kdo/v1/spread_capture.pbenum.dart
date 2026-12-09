@@ -142,6 +142,9 @@ class SpreadCaptureOrderPurpose extends $pb.ProtobufEnum {
   static const SpreadCaptureOrderPurpose SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT = SpreadCaptureOrderPurpose._(3, _omitEnumNames ? '' : 'SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT');
   /// 화면 퀵주문
   static const SpreadCaptureOrderPurpose SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER = SpreadCaptureOrderPurpose._(4, _omitEnumNames ? '' : 'SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER');
+  /// 얇은 상대 호가 청산 — 청산 시작선 전에 상대 1호가 잔량(우리 상주 호가 제외)이 얇아 낸 전환 구간 청산 신규·정정.
+  /// 그 주문에 보낸 취소(송신·확인·거부)는 BOUNDARY_FLATTEN
+  static const SpreadCaptureOrderPurpose SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN = SpreadCaptureOrderPurpose._(5, _omitEnumNames ? '' : 'SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN');
 
   static const $core.List<SpreadCaptureOrderPurpose> values = <SpreadCaptureOrderPurpose> [
     SPREAD_CAPTURE_ORDER_PURPOSE_UNSPECIFIED,
@@ -149,9 +152,10 @@ class SpreadCaptureOrderPurpose extends $pb.ProtobufEnum {
     SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN,
     SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT,
     SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER,
+    SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN,
   ];
 
-  static final $core.List<SpreadCaptureOrderPurpose?> _byValue = $pb.ProtobufEnum.$_initByValueList(values, 4);
+  static final $core.List<SpreadCaptureOrderPurpose?> _byValue = $pb.ProtobufEnum.$_initByValueList(values, 5);
   static SpreadCaptureOrderPurpose? valueOf($core.int value) =>  value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const SpreadCaptureOrderPurpose._(super.value, super.name);

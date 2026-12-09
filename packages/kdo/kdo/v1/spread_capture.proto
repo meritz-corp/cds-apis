@@ -344,6 +344,9 @@ enum SpreadCaptureOrderPurpose {
   SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT = 3;
   // 화면 퀵주문
   SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER = 4;
+  // 얇은 상대 호가 청산 — 청산 시작선 전에 상대 1호가 잔량(우리 상주 호가 제외)이 얇아 낸 전환 구간 청산 신규·정정.
+  // 그 주문에 보낸 취소(송신·확인·거부)는 BOUNDARY_FLATTEN
+  SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN = 5;
 }
 
 // 사이클 이벤트 — 체결·청산 주문 경과·안전 구간 변경과 그때 공정가

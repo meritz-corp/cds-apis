@@ -572,6 +572,9 @@ pub enum SpreadCaptureOrderPurpose {
     CloseOut = 3,
     /// 화면 퀵주문
     QuickOrder = 4,
+    /// 얇은 상대 호가 청산 — 청산 시작선 전에 상대 1호가 잔량(우리 상주 호가 제외)이 얇아 낸 전환 구간 청산 신규·정정.
+    /// 그 주문에 보낸 취소(송신·확인·거부)는 BOUNDARY_FLATTEN
+    ThinOppositeFlatten = 5,
 }
 impl SpreadCaptureOrderPurpose {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -585,6 +588,7 @@ impl SpreadCaptureOrderPurpose {
             SpreadCaptureOrderPurpose::BoundaryFlatten => "SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN",
             SpreadCaptureOrderPurpose::CloseOut => "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
             SpreadCaptureOrderPurpose::QuickOrder => "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
+            SpreadCaptureOrderPurpose::ThinOppositeFlatten => "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -595,6 +599,7 @@ impl SpreadCaptureOrderPurpose {
             "SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN" => Some(Self::BoundaryFlatten),
             "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT" => Some(Self::CloseOut),
             "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER" => Some(Self::QuickOrder),
+            "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN" => Some(Self::ThinOppositeFlatten),
             _ => None,
         }
     }

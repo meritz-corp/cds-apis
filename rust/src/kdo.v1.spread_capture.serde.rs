@@ -2632,6 +2632,7 @@ impl serde::Serialize for SpreadCaptureOrderPurpose {
             Self::BoundaryFlatten => "SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN",
             Self::CloseOut => "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
             Self::QuickOrder => "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
+            Self::ThinOppositeFlatten => "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
         };
         serializer.serialize_str(variant)
     }
@@ -2648,6 +2649,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCaptureOrderPurpose {
             "SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN",
             "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
             "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
+            "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
         ];
 
         struct GeneratedVisitor;
@@ -2693,6 +2695,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCaptureOrderPurpose {
                     "SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN" => Ok(SpreadCaptureOrderPurpose::BoundaryFlatten),
                     "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT" => Ok(SpreadCaptureOrderPurpose::CloseOut),
                     "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER" => Ok(SpreadCaptureOrderPurpose::QuickOrder),
+                    "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN" => Ok(SpreadCaptureOrderPurpose::ThinOppositeFlatten),
                     _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
                 }
             }
