@@ -40,6 +40,7 @@ class SubmitOrderRequest extends $pb.GeneratedMessage {
     QuickOrderOrigin? quickOrderOrigin,
     $core.String? slotId,
     $core.int? hedgeId,
+    $core.String? programTradingTypeCode,
   }) {
     final result = create();
     if (fundCode != null) result.fundCode = fundCode;
@@ -57,6 +58,7 @@ class SubmitOrderRequest extends $pb.GeneratedMessage {
     if (quickOrderOrigin != null) result.quickOrderOrigin = quickOrderOrigin;
     if (slotId != null) result.slotId = slotId;
     if (hedgeId != null) result.hedgeId = hedgeId;
+    if (programTradingTypeCode != null) result.programTradingTypeCode = programTradingTypeCode;
     return result;
   }
 
@@ -81,6 +83,7 @@ class SubmitOrderRequest extends $pb.GeneratedMessage {
     ..e<QuickOrderOrigin>(13, _omitFieldNames ? '' : 'quickOrderOrigin', $pb.PbFieldType.OE, defaultOrMaker: QuickOrderOrigin.QUICK_ORDER_ORIGIN_UNSPECIFIED, valueOf: QuickOrderOrigin.valueOf, enumValues: QuickOrderOrigin.values)
     ..aOS(14, _omitFieldNames ? '' : 'slotId')
     ..a<$core.int>(16, _omitFieldNames ? '' : 'hedgeId', $pb.PbFieldType.O3)
+    ..aOS(17, _omitFieldNames ? '' : 'programTradingTypeCode')
     ..hasRequiredFields = false
   ;
 
@@ -258,6 +261,19 @@ class SubmitOrderRequest extends $pb.GeneratedMessage {
   $core.bool hasHedgeId() => $_has(14);
   @$pb.TagNumber(16)
   void clearHedgeId() => $_clearField(16);
+
+  /// PT구분코드(KRX 호가 25번) 2자리 — 이 주문이 어떤 거래인지 거래소에 신고하는 값. 비우면 "00"(일반).
+  /// 현물(주식·ETF) 00·11·12·13·14·19·23·31·41·42, 파생 00·10·20 만 받는다. 15·16·21·25 는 당팀 미사용이라 거부한다.
+  /// 23(ETF LP 헤지거래)은 Fund.etf_lp_hedge 펀드만, 11(KOSPI200·KOSDAQ150)·12(주식선물 상장)·19(섹터지수) 는 종목 조건을 서버가 검사해 거부한다.
+  /// 정정·취소는 원주문 값을 그대로 쓴다.
+  @$pb.TagNumber(17)
+  $core.String get programTradingTypeCode => $_getSZ(15);
+  @$pb.TagNumber(17)
+  set programTradingTypeCode($core.String value) => $_setString(15, value);
+  @$pb.TagNumber(17)
+  $core.bool hasProgramTradingTypeCode() => $_has(15);
+  @$pb.TagNumber(17)
+  void clearProgramTradingTypeCode() => $_clearField(17);
 }
 
 class SubmitOrderResponse extends $pb.GeneratedMessage {

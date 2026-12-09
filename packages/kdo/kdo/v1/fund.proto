@@ -106,8 +106,10 @@ message Fund {
   string short_selling_id = 20;
   // ETF LP 여부
   bool etf_lp = 22;
-  // 프로그램매매 구분 (nullable)
-  optional ProgramTradingType program_trading_type = 23;
+  // 프로그램매매 구분 — etf_lp_hedge 로 대체됐다(ids-apis 1.0.569). 서버는 채우지 않는다.
+  optional ProgramTradingType program_trading_type = 23 [deprecated = true];
+  // ETF LP 헤지 펀드 — PT구분코드 23(ETF LP 헤지거래) 주문을 낼 수 있다. DB 로만 설정한다(원장 동기화·UpdateFund 로 바뀌지 않음).
+  bool etf_lp_hedge = 24;
 }
 
 message FundLimit {

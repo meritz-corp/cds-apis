@@ -463,6 +463,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
     $fixnum.Int64? quantity,
     $4.RelativePriceSource? priceSource,
     $5.OrderTpCode? tpCode,
+    $core.String? programTradingTypeCode,
   }) {
     final result = create();
     if (symbol != null) result.symbol = symbol;
@@ -471,6 +472,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
     if (quantity != null) result.quantity = quantity;
     if (priceSource != null) result.priceSource = priceSource;
     if (tpCode != null) result.tpCode = tpCode;
+    if (programTradingTypeCode != null) result.programTradingTypeCode = programTradingTypeCode;
     return result;
   }
 
@@ -486,6 +488,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
     ..aInt64(4, _omitFieldNames ? '' : 'quantity')
     ..e<$4.RelativePriceSource>(5, _omitFieldNames ? '' : 'priceSource', $pb.PbFieldType.OE, defaultOrMaker: $4.RelativePriceSource.RELATIVE_PRICE_SOURCE_UNSPECIFIED, valueOf: $4.RelativePriceSource.valueOf, enumValues: $4.RelativePriceSource.values)
     ..e<$5.OrderTpCode>(6, _omitFieldNames ? '' : 'tpCode', $pb.PbFieldType.OE, defaultOrMaker: $5.OrderTpCode.ORDER_TP_CODE_UNSPECIFIED, valueOf: $5.OrderTpCode.valueOf, enumValues: $5.OrderTpCode.values)
+    ..aOS(7, _omitFieldNames ? '' : 'programTradingTypeCode')
     ..hasRequiredFields = false
   ;
 
@@ -568,6 +571,17 @@ class PairV2Entry extends $pb.GeneratedMessage {
   $core.bool hasTpCode() => $_has(5);
   @$pb.TagNumber(6)
   void clearTpCode() => $_clearField(6);
+
+  /// 이 다리 주문의 PT구분코드(KRX 호가 25번) 2자리 — 비우면 "00"(일반). 받는 값·검사는 SubmitOrderRequest.program_trading_type_code 와 같다.
+  /// 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
+  @$pb.TagNumber(7)
+  $core.String get programTradingTypeCode => $_getSZ(6);
+  @$pb.TagNumber(7)
+  set programTradingTypeCode($core.String value) => $_setString(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasProgramTradingTypeCode() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearProgramTradingTypeCode() => $_clearField(7);
 }
 
 enum PairV2Pricing_Kind {

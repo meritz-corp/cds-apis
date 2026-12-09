@@ -61,9 +61,13 @@ pub struct Fund {
     /// ETF LP 여부
     #[prost(bool, tag="22")]
     pub etf_lp: bool,
-    /// 프로그램매매 구분 (nullable)
+    /// 프로그램매매 구분 — etf_lp_hedge 로 대체됐다(ids-apis 1.0.569). 서버는 채우지 않는다.
+    #[deprecated]
     #[prost(enumeration="ProgramTradingType", optional, tag="23")]
     pub program_trading_type: ::core::option::Option<i32>,
+    /// ETF LP 헤지 펀드 — PT구분코드 23(ETF LP 헤지거래) 주문을 낼 수 있다. DB 로만 설정한다(원장 동기화·UpdateFund 로 바뀌지 않음).
+    #[prost(bool, tag="24")]
+    pub etf_lp_hedge: bool,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

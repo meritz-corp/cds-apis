@@ -520,6 +520,10 @@
           "type": "integer",
           "format": "int32",
           "description": "ETF LP 헷지 퀵주문(quick_order_origin=QUOTE_HEDGE)의 귀속 — 그 ETF LP 의 Hedge.id (LookupHedge 응답의 id).\n체결이 그 ETF LP 체결 요약(GetEtfLpFillSummary/StreamEtfLpFills)의 헷지 행에 반영된다.\n미지정/0 이면 귀속되지 않는다. KRX 전문에 36진수 2자로 실려 0~1295 만 정확히 귀속된다.\nquick_order_origin 이 QUOTE_HEDGE 가 아니면 무시된다."
+        },
+        "programTradingTypeCode": {
+          "type": "string",
+          "description": "PT구분코드(KRX 호가 25번) 2자리 — 이 주문이 어떤 거래인지 거래소에 신고하는 값. 비우면 \"00\"(일반).\n현물(주식·ETF) 00·11·12·13·14·19·23·31·41·42, 파생 00·10·20 만 받는다. 15·16·21·25 는 당팀 미사용이라 거부한다.\n23(ETF LP 헤지거래)은 Fund.etf_lp_hedge 펀드만, 11(KOSPI200·KOSDAQ150)·12(주식선물 상장)·19(섹터지수) 는 종목 조건을 서버가 검사해 거부한다.\n정정·취소는 원주문 값을 그대로 쓴다."
         }
       },
       "required": [

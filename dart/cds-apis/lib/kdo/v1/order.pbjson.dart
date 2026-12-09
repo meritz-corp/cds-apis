@@ -132,6 +132,7 @@ const SubmitOrderRequest$json = {
     {'1': 'quick_order_origin', '3': 13, '4': 1, '5': 14, '6': '.kdo.v1.order.QuickOrderOrigin', '9': 5, '10': 'quickOrderOrigin', '17': true},
     {'1': 'slot_id', '3': 14, '4': 1, '5': 9, '9': 6, '10': 'slotId', '17': true},
     {'1': 'hedge_id', '3': 16, '4': 1, '5': 5, '9': 7, '10': 'hedgeId', '17': true},
+    {'1': 'program_trading_type_code', '3': 17, '4': 1, '5': 9, '9': 8, '10': 'programTradingTypeCode', '17': true},
   ],
   '8': [
     {'1': '_auto_amend_strategy'},
@@ -142,6 +143,7 @@ const SubmitOrderRequest$json = {
     {'1': '_quick_order_origin'},
     {'1': '_slot_id'},
     {'1': '_hedge_id'},
+    {'1': '_program_trading_type_code'},
   ],
   '9': [
     {'1': 15, '2': 16},
@@ -165,10 +167,11 @@ final $typed_data.Uint8List submitOrderRequestDescriptor = $convert.base64Decode
     '9BbWVuZEluaXRpYWxXYWl0TXOIAQESUQoScXVpY2tfb3JkZXJfb3JpZ2luGA0gASgOMh4ua2Rv'
     'LnYxLm9yZGVyLlF1aWNrT3JkZXJPcmlnaW5IBVIQcXVpY2tPcmRlck9yaWdpbogBARIcCgdzbG'
     '90X2lkGA4gASgJSAZSBnNsb3RJZIgBARIeCghoZWRnZV9pZBgQIAEoBUgHUgdoZWRnZUlkiAEB'
-    'QhYKFF9hdXRvX2FtZW5kX3N0cmF0ZWd5QhMKEV9saW1pdF9wcmljZV90eXBlQhIKEF9vcmRlcl'
-    '9jb25kaXRpb25CDQoLX25lZWRfaGVkZ2VCHQobX2F1dG9fYW1lbmRfaW5pdGlhbF93YWl0X21z'
-    'QhUKE19xdWlja19vcmRlcl9vcmlnaW5CCgoIX3Nsb3RfaWRCCwoJX2hlZGdlX2lkSgQIDxAQUg'
-    'pwYWlyX3YyX2lk');
+    'Ej4KGXByb2dyYW1fdHJhZGluZ190eXBlX2NvZGUYESABKAlICFIWcHJvZ3JhbVRyYWRpbmdUeX'
+    'BlQ29kZYgBAUIWChRfYXV0b19hbWVuZF9zdHJhdGVneUITChFfbGltaXRfcHJpY2VfdHlwZUIS'
+    'ChBfb3JkZXJfY29uZGl0aW9uQg0KC19uZWVkX2hlZGdlQh0KG19hdXRvX2FtZW5kX2luaXRpYW'
+    'xfd2FpdF9tc0IVChNfcXVpY2tfb3JkZXJfb3JpZ2luQgoKCF9zbG90X2lkQgsKCV9oZWRnZV9p'
+    'ZEIcChpfcHJvZ3JhbV90cmFkaW5nX3R5cGVfY29kZUoECA8QEFIKcGFpcl92Ml9pZA==');
 
 @$core.Deprecated('Use submitOrderResponseDescriptor instead')
 const SubmitOrderResponse$json = {

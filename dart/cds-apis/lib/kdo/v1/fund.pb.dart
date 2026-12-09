@@ -43,7 +43,9 @@ class Fund extends $pb.GeneratedMessage {
     $core.bool? addUpUniqueTradingUnit,
     $core.String? shortSellingId,
     $core.bool? etfLp,
+  @$core.Deprecated('This field is deprecated.')
     ProgramTradingType? programTradingType,
+    $core.bool? etfLpHedge,
   }) {
     final result = create();
     if (code != null) result.code = code;
@@ -66,6 +68,7 @@ class Fund extends $pb.GeneratedMessage {
     if (shortSellingId != null) result.shortSellingId = shortSellingId;
     if (etfLp != null) result.etfLp = etfLp;
     if (programTradingType != null) result.programTradingType = programTradingType;
+    if (etfLpHedge != null) result.etfLpHedge = etfLpHedge;
     return result;
   }
 
@@ -95,6 +98,7 @@ class Fund extends $pb.GeneratedMessage {
     ..aOS(20, _omitFieldNames ? '' : 'shortSellingId')
     ..aOB(22, _omitFieldNames ? '' : 'etfLp')
     ..e<ProgramTradingType>(23, _omitFieldNames ? '' : 'programTradingType', $pb.PbFieldType.OE, defaultOrMaker: ProgramTradingType.PROGRAM_TRADING_TYPE_UNSPECIFIED, valueOf: ProgramTradingType.valueOf, enumValues: ProgramTradingType.values)
+    ..aOB(24, _omitFieldNames ? '' : 'etfLpHedge')
     ..hasRequiredFields = false
   ;
 
@@ -305,15 +309,29 @@ class Fund extends $pb.GeneratedMessage {
   @$pb.TagNumber(22)
   void clearEtfLp() => $_clearField(22);
 
-  /// 프로그램매매 구분 (nullable)
+  /// 프로그램매매 구분 — etf_lp_hedge 로 대체됐다(ids-apis 1.0.569). 서버는 채우지 않는다.
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(23)
   ProgramTradingType get programTradingType => $_getN(19);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(23)
   set programTradingType(ProgramTradingType value) => $_setField(23, value);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(23)
   $core.bool hasProgramTradingType() => $_has(19);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(23)
   void clearProgramTradingType() => $_clearField(23);
+
+  /// ETF LP 헤지 펀드 — PT구분코드 23(ETF LP 헤지거래) 주문을 낼 수 있다. DB 로만 설정한다(원장 동기화·UpdateFund 로 바뀌지 않음).
+  @$pb.TagNumber(24)
+  $core.bool get etfLpHedge => $_getBF(20);
+  @$pb.TagNumber(24)
+  set etfLpHedge($core.bool value) => $_setBool(20, value);
+  @$pb.TagNumber(24)
+  $core.bool hasEtfLpHedge() => $_has(20);
+  @$pb.TagNumber(24)
+  void clearEtfLpHedge() => $_clearField(24);
 }
 
 class FundLimit extends $pb.GeneratedMessage {

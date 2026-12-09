@@ -2849,6 +2849,9 @@ impl serde::Serialize for SubmitOrderRequest {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.order.SubmitOrderRequest", len)?;
         if true {
             struct_ser.serialize_field("fund_code", &self.fund_code)?;
@@ -2911,6 +2914,9 @@ impl serde::Serialize for SubmitOrderRequest {
         if let Some(v) = self.hedge_id.as_ref() {
             struct_ser.serialize_field("hedge_id", v)?;
         }
+        if let Some(v) = self.program_trading_type_code.as_ref() {
+            struct_ser.serialize_field("program_trading_type_code", v)?;
+        }
         struct_ser.end()
     }
 }
@@ -2947,6 +2953,8 @@ impl<'de> serde::Deserialize<'de> for SubmitOrderRequest {
             "slotId",
             "hedge_id",
             "hedgeId",
+            "program_trading_type_code",
+            "programTradingTypeCode",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -2966,6 +2974,7 @@ impl<'de> serde::Deserialize<'de> for SubmitOrderRequest {
             QuickOrderOrigin,
             SlotId,
             HedgeId,
+            ProgramTradingTypeCode,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -3003,6 +3012,7 @@ impl<'de> serde::Deserialize<'de> for SubmitOrderRequest {
                             "quickOrderOrigin" | "quick_order_origin" => Ok(GeneratedField::QuickOrderOrigin),
                             "slotId" | "slot_id" => Ok(GeneratedField::SlotId),
                             "hedgeId" | "hedge_id" => Ok(GeneratedField::HedgeId),
+                            "programTradingTypeCode" | "program_trading_type_code" => Ok(GeneratedField::ProgramTradingTypeCode),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -3037,6 +3047,7 @@ impl<'de> serde::Deserialize<'de> for SubmitOrderRequest {
                 let mut quick_order_origin__ = None;
                 let mut slot_id__ = None;
                 let mut hedge_id__ = None;
+                let mut program_trading_type_code__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::FundCode => {
@@ -3135,6 +3146,12 @@ impl<'de> serde::Deserialize<'de> for SubmitOrderRequest {
                                 map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
                             ;
                         }
+                        GeneratedField::ProgramTradingTypeCode => {
+                            if program_trading_type_code__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("programTradingTypeCode"));
+                            }
+                            program_trading_type_code__ = map_.next_value()?;
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -3156,6 +3173,7 @@ impl<'de> serde::Deserialize<'de> for SubmitOrderRequest {
                     quick_order_origin: quick_order_origin__,
                     slot_id: slot_id__,
                     hedge_id: hedge_id__,
+                    program_trading_type_code: program_trading_type_code__,
                 })
             }
         }

@@ -67,6 +67,9 @@ impl serde::Serialize for Fund {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.fund.Fund", len)?;
         if true {
             struct_ser.serialize_field("code", &self.code)?;
@@ -132,6 +135,9 @@ impl serde::Serialize for Fund {
                 .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
             struct_ser.serialize_field("program_trading_type", &v)?;
         }
+        if true {
+            struct_ser.serialize_field("etf_lp_hedge", &self.etf_lp_hedge)?;
+        }
         struct_ser.end()
     }
 }
@@ -180,6 +186,8 @@ impl<'de> serde::Deserialize<'de> for Fund {
             "etfLp",
             "program_trading_type",
             "programTradingType",
+            "etf_lp_hedge",
+            "etfLpHedge",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -204,6 +212,7 @@ impl<'de> serde::Deserialize<'de> for Fund {
             ShortSellingId,
             EtfLp,
             ProgramTradingType,
+            EtfLpHedge,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -246,6 +255,7 @@ impl<'de> serde::Deserialize<'de> for Fund {
                             "shortSellingId" | "short_selling_id" => Ok(GeneratedField::ShortSellingId),
                             "etfLp" | "etf_lp" => Ok(GeneratedField::EtfLp),
                             "programTradingType" | "program_trading_type" => Ok(GeneratedField::ProgramTradingType),
+                            "etfLpHedge" | "etf_lp_hedge" => Ok(GeneratedField::EtfLpHedge),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -285,6 +295,7 @@ impl<'de> serde::Deserialize<'de> for Fund {
                 let mut short_selling_id__ = None;
                 let mut etf_lp__ = None;
                 let mut program_trading_type__ = None;
+                let mut etf_lp_hedge__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Code => {
@@ -409,6 +420,12 @@ impl<'de> serde::Deserialize<'de> for Fund {
                             }
                             program_trading_type__ = map_.next_value::<::std::option::Option<ProgramTradingType>>()?.map(|x| x as i32);
                         }
+                        GeneratedField::EtfLpHedge => {
+                            if etf_lp_hedge__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("etfLpHedge"));
+                            }
+                            etf_lp_hedge__ = Some(map_.next_value()?);
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -435,6 +452,7 @@ impl<'de> serde::Deserialize<'de> for Fund {
                     short_selling_id: short_selling_id__.unwrap_or_default(),
                     etf_lp: etf_lp__.unwrap_or_default(),
                     program_trading_type: program_trading_type__,
+                    etf_lp_hedge: etf_lp_hedge__.unwrap_or_default(),
                 })
             }
         }

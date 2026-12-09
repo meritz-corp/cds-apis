@@ -426,7 +426,7 @@ dependencies = [
 
 [[package]]
 name = "ids-apis"
-version = "1.0.568"
+version = "1.0.569"
 dependencies = [
  "async-trait",
  "http",

@@ -69,7 +69,18 @@ const Fund$json = {
     {'1': 'add_up_unique_trading_unit', '3': 19, '4': 1, '5': 8, '10': 'addUpUniqueTradingUnit'},
     {'1': 'short_selling_id', '3': 20, '4': 1, '5': 9, '10': 'shortSellingId'},
     {'1': 'etf_lp', '3': 22, '4': 1, '5': 8, '10': 'etfLp'},
-    {'1': 'program_trading_type', '3': 23, '4': 1, '5': 14, '6': '.kdo.v1.fund.ProgramTradingType', '9': 0, '10': 'programTradingType', '17': true},
+    {
+      '1': 'program_trading_type',
+      '3': 23,
+      '4': 1,
+      '5': 14,
+      '6': '.kdo.v1.fund.ProgramTradingType',
+      '8': {'3': true},
+      '9': 0,
+      '10': 'programTradingType',
+      '17': true,
+    },
+    {'1': 'etf_lp_hedge', '3': 24, '4': 1, '5': 8, '10': 'etfLpHedge'},
   ],
   '8': [
     {'1': '_program_trading_type'},
@@ -92,9 +103,9 @@ final $typed_data.Uint8List fundDescriptor = $convert.base64Decode(
     'xfbnVtYmVyGBIgASgDUh11bmlxdWVUcmFkaW5nVW5pdFNlcmlhbE51bWJlchI6ChphZGRfdXBf'
     'dW5pcXVlX3RyYWRpbmdfdW5pdBgTIAEoCFIWYWRkVXBVbmlxdWVUcmFkaW5nVW5pdBIoChBzaG'
     '9ydF9zZWxsaW5nX2lkGBQgASgJUg5zaG9ydFNlbGxpbmdJZBIVCgZldGZfbHAYFiABKAhSBWV0'
-    'ZkxwElYKFHByb2dyYW1fdHJhZGluZ190eXBlGBcgASgOMh8ua2RvLnYxLmZ1bmQuUHJvZ3JhbV'
-    'RyYWRpbmdUeXBlSABSEnByb2dyYW1UcmFkaW5nVHlwZYgBAUIXChVfcHJvZ3JhbV90cmFkaW5n'
-    'X3R5cGU=');
+    'ZkxwEloKFHByb2dyYW1fdHJhZGluZ190eXBlGBcgASgOMh8ua2RvLnYxLmZ1bmQuUHJvZ3JhbV'
+    'RyYWRpbmdUeXBlQgIYAUgAUhJwcm9ncmFtVHJhZGluZ1R5cGWIAQESIAoMZXRmX2xwX2hlZGdl'
+    'GBggASgIUgpldGZMcEhlZGdlQhcKFV9wcm9ncmFtX3RyYWRpbmdfdHlwZQ==');
 
 @$core.Deprecated('Use fundLimitDescriptor instead')
 const FundLimit$json = {
