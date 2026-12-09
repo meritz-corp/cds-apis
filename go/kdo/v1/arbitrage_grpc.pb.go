@@ -22,27 +22,40 @@ const _ = grpc.SupportPackageIsVersion7
 // ArbitrageServiceClient is the client API for ArbitrageService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Deprecated: Do not use.
 type ArbitrageServiceClient interface {
+	// Deprecated: Do not use.
 	// 단일 차익거래 조회
 	GetArbitrage(ctx context.Context, in *GetArbitrageRequest, opts ...grpc.CallOption) (*Arbitrage, error)
+	// Deprecated: Do not use.
 	// 차익거래 목록 조회
 	ListArbitrages(ctx context.Context, in *ListArbitragesRequest, opts ...grpc.CallOption) (*ListArbitragesResponse, error)
+	// Deprecated: Do not use.
 	// 차익거래 생성
 	CreateArbitrage(ctx context.Context, in *CreateArbitrageRequest, opts ...grpc.CallOption) (*Arbitrage, error)
+	// Deprecated: Do not use.
 	// 차익거래 수정
 	UpdateArbitrage(ctx context.Context, in *UpdateArbitrageRequest, opts ...grpc.CallOption) (*Arbitrage, error)
+	// Deprecated: Do not use.
 	// 차익거래 삭제
 	DeleteArbitrage(ctx context.Context, in *DeleteArbitrageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Deprecated: Do not use.
 	// 차익거래 시작
 	StartArbitrage(ctx context.Context, in *StartArbitrageRequest, opts ...grpc.CallOption) (*ArbitrageStatus, error)
+	// Deprecated: Do not use.
 	// 차익거래 중지
 	StopArbitrage(ctx context.Context, in *StopArbitrageRequest, opts ...grpc.CallOption) (*ArbitrageStatus, error)
+	// Deprecated: Do not use.
 	// 차익거래 상태 조회
 	GetArbitrageStatus(ctx context.Context, in *GetArbitrageStatusRequest, opts ...grpc.CallOption) (*ArbitrageStatus, error)
+	// Deprecated: Do not use.
 	// 차익거래 상태 목록 조회
 	ListArbitrageStatuses(ctx context.Context, in *ListArbitrageStatusesRequest, opts ...grpc.CallOption) (*ListArbitrageStatusesResponse, error)
+	// Deprecated: Do not use.
 	// 차익거래 상태 스트리밍
 	StreamArbitrageStatus(ctx context.Context, in *StreamArbitrageStatusRequest, opts ...grpc.CallOption) (ArbitrageService_StreamArbitrageStatusClient, error)
+	// Deprecated: Do not use.
 	// 차익거래 이벤트 스트리밍
 	StreamArbitrageEvents(ctx context.Context, in *StreamArbitrageEventsRequest, opts ...grpc.CallOption) (ArbitrageService_StreamArbitrageEventsClient, error)
 }
@@ -51,10 +64,12 @@ type arbitrageServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewArbitrageServiceClient(cc grpc.ClientConnInterface) ArbitrageServiceClient {
 	return &arbitrageServiceClient{cc}
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) GetArbitrage(ctx context.Context, in *GetArbitrageRequest, opts ...grpc.CallOption) (*Arbitrage, error) {
 	out := new(Arbitrage)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/GetArbitrage", in, out, opts...)
@@ -64,6 +79,7 @@ func (c *arbitrageServiceClient) GetArbitrage(ctx context.Context, in *GetArbitr
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) ListArbitrages(ctx context.Context, in *ListArbitragesRequest, opts ...grpc.CallOption) (*ListArbitragesResponse, error) {
 	out := new(ListArbitragesResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/ListArbitrages", in, out, opts...)
@@ -73,6 +89,7 @@ func (c *arbitrageServiceClient) ListArbitrages(ctx context.Context, in *ListArb
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) CreateArbitrage(ctx context.Context, in *CreateArbitrageRequest, opts ...grpc.CallOption) (*Arbitrage, error) {
 	out := new(Arbitrage)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/CreateArbitrage", in, out, opts...)
@@ -82,6 +99,7 @@ func (c *arbitrageServiceClient) CreateArbitrage(ctx context.Context, in *Create
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) UpdateArbitrage(ctx context.Context, in *UpdateArbitrageRequest, opts ...grpc.CallOption) (*Arbitrage, error) {
 	out := new(Arbitrage)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/UpdateArbitrage", in, out, opts...)
@@ -91,6 +109,7 @@ func (c *arbitrageServiceClient) UpdateArbitrage(ctx context.Context, in *Update
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) DeleteArbitrage(ctx context.Context, in *DeleteArbitrageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/DeleteArbitrage", in, out, opts...)
@@ -100,6 +119,7 @@ func (c *arbitrageServiceClient) DeleteArbitrage(ctx context.Context, in *Delete
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) StartArbitrage(ctx context.Context, in *StartArbitrageRequest, opts ...grpc.CallOption) (*ArbitrageStatus, error) {
 	out := new(ArbitrageStatus)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/StartArbitrage", in, out, opts...)
@@ -109,6 +129,7 @@ func (c *arbitrageServiceClient) StartArbitrage(ctx context.Context, in *StartAr
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) StopArbitrage(ctx context.Context, in *StopArbitrageRequest, opts ...grpc.CallOption) (*ArbitrageStatus, error) {
 	out := new(ArbitrageStatus)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/StopArbitrage", in, out, opts...)
@@ -118,6 +139,7 @@ func (c *arbitrageServiceClient) StopArbitrage(ctx context.Context, in *StopArbi
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) GetArbitrageStatus(ctx context.Context, in *GetArbitrageStatusRequest, opts ...grpc.CallOption) (*ArbitrageStatus, error) {
 	out := new(ArbitrageStatus)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/GetArbitrageStatus", in, out, opts...)
@@ -127,6 +149,7 @@ func (c *arbitrageServiceClient) GetArbitrageStatus(ctx context.Context, in *Get
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) ListArbitrageStatuses(ctx context.Context, in *ListArbitrageStatusesRequest, opts ...grpc.CallOption) (*ListArbitrageStatusesResponse, error) {
 	out := new(ListArbitrageStatusesResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.arbitrage.ArbitrageService/ListArbitrageStatuses", in, out, opts...)
@@ -136,6 +159,7 @@ func (c *arbitrageServiceClient) ListArbitrageStatuses(ctx context.Context, in *
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) StreamArbitrageStatus(ctx context.Context, in *StreamArbitrageStatusRequest, opts ...grpc.CallOption) (ArbitrageService_StreamArbitrageStatusClient, error) {
 	stream, err := c.cc.NewStream(ctx, &ArbitrageService_ServiceDesc.Streams[0], "/kdo.v1.arbitrage.ArbitrageService/StreamArbitrageStatus", opts...)
 	if err != nil {
@@ -168,6 +192,7 @@ func (x *arbitrageServiceStreamArbitrageStatusClient) Recv() (*ArbitrageStatusUp
 	return m, nil
 }
 
+// Deprecated: Do not use.
 func (c *arbitrageServiceClient) StreamArbitrageEvents(ctx context.Context, in *StreamArbitrageEventsRequest, opts ...grpc.CallOption) (ArbitrageService_StreamArbitrageEventsClient, error) {
 	stream, err := c.cc.NewStream(ctx, &ArbitrageService_ServiceDesc.Streams[1], "/kdo.v1.arbitrage.ArbitrageService/StreamArbitrageEvents", opts...)
 	if err != nil {
@@ -203,27 +228,40 @@ func (x *arbitrageServiceStreamArbitrageEventsClient) Recv() (*ArbitrageEvent, e
 // ArbitrageServiceServer is the server API for ArbitrageService service.
 // All implementations must embed UnimplementedArbitrageServiceServer
 // for forward compatibility
+//
+// Deprecated: Do not use.
 type ArbitrageServiceServer interface {
+	// Deprecated: Do not use.
 	// 단일 차익거래 조회
 	GetArbitrage(context.Context, *GetArbitrageRequest) (*Arbitrage, error)
+	// Deprecated: Do not use.
 	// 차익거래 목록 조회
 	ListArbitrages(context.Context, *ListArbitragesRequest) (*ListArbitragesResponse, error)
+	// Deprecated: Do not use.
 	// 차익거래 생성
 	CreateArbitrage(context.Context, *CreateArbitrageRequest) (*Arbitrage, error)
+	// Deprecated: Do not use.
 	// 차익거래 수정
 	UpdateArbitrage(context.Context, *UpdateArbitrageRequest) (*Arbitrage, error)
+	// Deprecated: Do not use.
 	// 차익거래 삭제
 	DeleteArbitrage(context.Context, *DeleteArbitrageRequest) (*emptypb.Empty, error)
+	// Deprecated: Do not use.
 	// 차익거래 시작
 	StartArbitrage(context.Context, *StartArbitrageRequest) (*ArbitrageStatus, error)
+	// Deprecated: Do not use.
 	// 차익거래 중지
 	StopArbitrage(context.Context, *StopArbitrageRequest) (*ArbitrageStatus, error)
+	// Deprecated: Do not use.
 	// 차익거래 상태 조회
 	GetArbitrageStatus(context.Context, *GetArbitrageStatusRequest) (*ArbitrageStatus, error)
+	// Deprecated: Do not use.
 	// 차익거래 상태 목록 조회
 	ListArbitrageStatuses(context.Context, *ListArbitrageStatusesRequest) (*ListArbitrageStatusesResponse, error)
+	// Deprecated: Do not use.
 	// 차익거래 상태 스트리밍
 	StreamArbitrageStatus(*StreamArbitrageStatusRequest, ArbitrageService_StreamArbitrageStatusServer) error
+	// Deprecated: Do not use.
 	// 차익거래 이벤트 스트리밍
 	StreamArbitrageEvents(*StreamArbitrageEventsRequest, ArbitrageService_StreamArbitrageEventsServer) error
 	mustEmbedUnimplementedArbitrageServiceServer()
@@ -275,6 +313,7 @@ type UnsafeArbitrageServiceServer interface {
 	mustEmbedUnimplementedArbitrageServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterArbitrageServiceServer(s grpc.ServiceRegistrar, srv ArbitrageServiceServer) {
 	s.RegisterService(&ArbitrageService_ServiceDesc, srv)
 }

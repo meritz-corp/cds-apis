@@ -22,6 +22,8 @@ import 'arbitrage.pb.dart' as $0;
 export 'arbitrage.pb.dart';
 
 /// ArbitrageService - 차익거래 관리 서비스
+/// Deprecated: kdo 서버에서 제거됨 (kdo #691, 2026-12-09) — 호출하면 UNIMPLEMENTED. 물리 삭제는 클라 참조 정리 뒤 major bump 에서.
+@$core.Deprecated('This service is deprecated')
 @$pb.GrpcServiceName('kdo.v1.arbitrage.ArbitrageService')
 class ArbitrageServiceClient extends $grpc.Client {
   /// The hostname for this service.
@@ -35,56 +37,67 @@ class ArbitrageServiceClient extends $grpc.Client {
   ArbitrageServiceClient(super.channel, {super.options, super.interceptors});
 
   /// 단일 차익거래 조회
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.Arbitrage> getArbitrage($0.GetArbitrageRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$getArbitrage, request, options: options);
   }
 
   /// 차익거래 목록 조회
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ListArbitragesResponse> listArbitrages($0.ListArbitragesRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$listArbitrages, request, options: options);
   }
 
   /// 차익거래 생성
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.Arbitrage> createArbitrage($0.CreateArbitrageRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$createArbitrage, request, options: options);
   }
 
   /// 차익거래 수정
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.Arbitrage> updateArbitrage($0.UpdateArbitrageRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$updateArbitrage, request, options: options);
   }
 
   /// 차익거래 삭제
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$1.Empty> deleteArbitrage($0.DeleteArbitrageRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$deleteArbitrage, request, options: options);
   }
 
   /// 차익거래 시작
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ArbitrageStatus> startArbitrage($0.StartArbitrageRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$startArbitrage, request, options: options);
   }
 
   /// 차익거래 중지
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ArbitrageStatus> stopArbitrage($0.StopArbitrageRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$stopArbitrage, request, options: options);
   }
 
   /// 차익거래 상태 조회
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ArbitrageStatus> getArbitrageStatus($0.GetArbitrageStatusRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$getArbitrageStatus, request, options: options);
   }
 
   /// 차익거래 상태 목록 조회
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ListArbitrageStatusesResponse> listArbitrageStatuses($0.ListArbitrageStatusesRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$listArbitrageStatuses, request, options: options);
   }
 
   /// 차익거래 상태 스트리밍
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseStream<$0.ArbitrageStatusUpdate> streamArbitrageStatus($0.StreamArbitrageStatusRequest request, {$grpc.CallOptions? options,}) {
     return $createStreamingCall(_$streamArbitrageStatus, $async.Stream.fromIterable([request]), options: options);
   }
 
   /// 차익거래 이벤트 스트리밍
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseStream<$0.ArbitrageEvent> streamArbitrageEvents($0.StreamArbitrageEventsRequest request, {$grpc.CallOptions? options,}) {
     return $createStreamingCall(_$streamArbitrageEvents, $async.Stream.fromIterable([request]), options: options);
   }

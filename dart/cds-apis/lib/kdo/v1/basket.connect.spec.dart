@@ -8,6 +8,7 @@ import "basket.pb.dart" as kdov1basket;
 import "../../google/protobuf/empty.pb.dart" as googleprotobufempty;
 
 /// BasketService - 바스켓 관리 서비스
+/// Deprecated: kdo 서버에서 제거됨 (kdo #691, 2026-12-09) — 호출하면 UNIMPLEMENTED. 물리 삭제는 클라 참조 정리 뒤 major bump 에서.
 abstract final class BasketService {
   /// Fully-qualified name of the BasketService service.
   static const name = 'kdo.v1.basket.BasketService';

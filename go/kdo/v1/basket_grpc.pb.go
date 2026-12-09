@@ -22,39 +22,56 @@ const _ = grpc.SupportPackageIsVersion7
 // BasketServiceClient is the client API for BasketService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Deprecated: Do not use.
 type BasketServiceClient interface {
+	// Deprecated: Do not use.
 	// 단일 바스켓 조회
 	GetBasket(ctx context.Context, in *GetBasketRequest, opts ...grpc.CallOption) (*Basket, error)
+	// Deprecated: Do not use.
 	// 바스켓 목록 조회
 	ListBaskets(ctx context.Context, in *ListBasketsRequest, opts ...grpc.CallOption) (*ListBasketsResponse, error)
+	// Deprecated: Do not use.
 	// 바스켓 생성
 	CreateBasket(ctx context.Context, in *CreateBasketRequest, opts ...grpc.CallOption) (*Basket, error)
+	// Deprecated: Do not use.
 	// 바스켓 수정
 	UpdateBasket(ctx context.Context, in *UpdateBasketRequest, opts ...grpc.CallOption) (*Basket, error)
+	// Deprecated: Do not use.
 	// 바스켓 삭제
 	DeleteBasket(ctx context.Context, in *DeleteBasketRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Deprecated: Do not use.
 	// 바스켓 가치 조회 (현재 시세 기준)
 	GetBasketValue(ctx context.Context, in *GetBasketValueRequest, opts ...grpc.CallOption) (*BasketValue, error)
+	// Deprecated: Do not use.
 	// 바스켓 실행 생성 - 바스켓 구성 스냅샷 기반 실행 인스턴스 생성
 	CreateBasketExecution(ctx context.Context, in *CreateBasketExecutionRequest, opts ...grpc.CallOption) (*BasketExecution, error)
+	// Deprecated: Do not use.
 	// 단일 실행 조회 (items + order_relations 포함)
 	GetBasketExecution(ctx context.Context, in *GetBasketExecutionRequest, opts ...grpc.CallOption) (*BasketExecution, error)
+	// Deprecated: Do not use.
 	// 실행 목록 조회 (items/order_relations 미포함)
 	// parent를 "baskets/-" 로 지정하면 전체 바스켓의 실행을 조회 (AIP-159)
 	ListBasketExecutions(ctx context.Context, in *ListBasketExecutionsRequest, opts ...grpc.CallOption) (*ListBasketExecutionsResponse, error)
+	// Deprecated: Do not use.
 	// 회차 발주 - 잔여 수량을 남은 회차로 분할하여 이번 회차 주문 제출
 	SubmitBasketExecutionRound(ctx context.Context, in *SubmitBasketExecutionRoundRequest, opts ...grpc.CallOption) (*SubmitBasketExecutionRoundResponse, error)
+	// Deprecated: Do not use.
 	// 미체결 잔량 취소 - 활성 주문 전량 취소 요청
 	CancelBasketExecutionResidual(ctx context.Context, in *CancelBasketExecutionResidualRequest, opts ...grpc.CallOption) (*CancelBasketExecutionResidualResponse, error)
+	// Deprecated: Do not use.
 	// 실행 수정 - 현재 pause_round_no(중지회차)만 지원
 	UpdateBasketExecution(ctx context.Context, in *UpdateBasketExecutionRequest, opts ...grpc.CallOption) (*BasketExecution, error)
+	// Deprecated: Do not use.
 	// 미체결 잔량 정정 - 현재가 대비 ±amend_pct% 공격적 가격으로 잔여 주문 일괄 정정 (mmm "미체결 1% 정정" 대응)
 	// 매도 주문: 현재가 × (1 - pct/100) 방향으로, 매수 주문: 현재가 × (1 + pct/100) 방향으로.
 	// 기존 주문가보다 공격적일 때만 정정한다.
 	AmendBasketExecutionResidual(ctx context.Context, in *AmendBasketExecutionResidualRequest, opts ...grpc.CallOption) (*AmendBasketExecutionResidualResponse, error)
+	// Deprecated: Do not use.
 	// 목표회차까지발주 - 항목별 누적 계획수량(target_round_no 기준)과 기발주(ordered) 수량의 차이만큼 보충 발주.
 	// current_round_no 는 증가하지 않는다 (발주 누락 보충 용도, 반복 호출 안전)
 	SubmitBasketExecutionUntilRound(ctx context.Context, in *SubmitBasketExecutionUntilRoundRequest, opts ...grpc.CallOption) (*SubmitBasketExecutionUntilRoundResponse, error)
+	// Deprecated: Do not use.
 	// 실행 상태 스트리밍 - 최초 1회 현재 상태 push 후 변경 시마다 push (items 포함, order_relations 미포함)
 	StreamBasketExecution(ctx context.Context, in *StreamBasketExecutionRequest, opts ...grpc.CallOption) (BasketService_StreamBasketExecutionClient, error)
 }
@@ -63,10 +80,12 @@ type basketServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
+// Deprecated: Do not use.
 func NewBasketServiceClient(cc grpc.ClientConnInterface) BasketServiceClient {
 	return &basketServiceClient{cc}
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) GetBasket(ctx context.Context, in *GetBasketRequest, opts ...grpc.CallOption) (*Basket, error) {
 	out := new(Basket)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/GetBasket", in, out, opts...)
@@ -76,6 +95,7 @@ func (c *basketServiceClient) GetBasket(ctx context.Context, in *GetBasketReques
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) ListBaskets(ctx context.Context, in *ListBasketsRequest, opts ...grpc.CallOption) (*ListBasketsResponse, error) {
 	out := new(ListBasketsResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/ListBaskets", in, out, opts...)
@@ -85,6 +105,7 @@ func (c *basketServiceClient) ListBaskets(ctx context.Context, in *ListBasketsRe
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) CreateBasket(ctx context.Context, in *CreateBasketRequest, opts ...grpc.CallOption) (*Basket, error) {
 	out := new(Basket)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/CreateBasket", in, out, opts...)
@@ -94,6 +115,7 @@ func (c *basketServiceClient) CreateBasket(ctx context.Context, in *CreateBasket
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) UpdateBasket(ctx context.Context, in *UpdateBasketRequest, opts ...grpc.CallOption) (*Basket, error) {
 	out := new(Basket)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/UpdateBasket", in, out, opts...)
@@ -103,6 +125,7 @@ func (c *basketServiceClient) UpdateBasket(ctx context.Context, in *UpdateBasket
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) DeleteBasket(ctx context.Context, in *DeleteBasketRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/DeleteBasket", in, out, opts...)
@@ -112,6 +135,7 @@ func (c *basketServiceClient) DeleteBasket(ctx context.Context, in *DeleteBasket
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) GetBasketValue(ctx context.Context, in *GetBasketValueRequest, opts ...grpc.CallOption) (*BasketValue, error) {
 	out := new(BasketValue)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/GetBasketValue", in, out, opts...)
@@ -121,6 +145,7 @@ func (c *basketServiceClient) GetBasketValue(ctx context.Context, in *GetBasketV
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) CreateBasketExecution(ctx context.Context, in *CreateBasketExecutionRequest, opts ...grpc.CallOption) (*BasketExecution, error) {
 	out := new(BasketExecution)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/CreateBasketExecution", in, out, opts...)
@@ -130,6 +155,7 @@ func (c *basketServiceClient) CreateBasketExecution(ctx context.Context, in *Cre
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) GetBasketExecution(ctx context.Context, in *GetBasketExecutionRequest, opts ...grpc.CallOption) (*BasketExecution, error) {
 	out := new(BasketExecution)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/GetBasketExecution", in, out, opts...)
@@ -139,6 +165,7 @@ func (c *basketServiceClient) GetBasketExecution(ctx context.Context, in *GetBas
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) ListBasketExecutions(ctx context.Context, in *ListBasketExecutionsRequest, opts ...grpc.CallOption) (*ListBasketExecutionsResponse, error) {
 	out := new(ListBasketExecutionsResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/ListBasketExecutions", in, out, opts...)
@@ -148,6 +175,7 @@ func (c *basketServiceClient) ListBasketExecutions(ctx context.Context, in *List
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) SubmitBasketExecutionRound(ctx context.Context, in *SubmitBasketExecutionRoundRequest, opts ...grpc.CallOption) (*SubmitBasketExecutionRoundResponse, error) {
 	out := new(SubmitBasketExecutionRoundResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/SubmitBasketExecutionRound", in, out, opts...)
@@ -157,6 +185,7 @@ func (c *basketServiceClient) SubmitBasketExecutionRound(ctx context.Context, in
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) CancelBasketExecutionResidual(ctx context.Context, in *CancelBasketExecutionResidualRequest, opts ...grpc.CallOption) (*CancelBasketExecutionResidualResponse, error) {
 	out := new(CancelBasketExecutionResidualResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/CancelBasketExecutionResidual", in, out, opts...)
@@ -166,6 +195,7 @@ func (c *basketServiceClient) CancelBasketExecutionResidual(ctx context.Context,
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) UpdateBasketExecution(ctx context.Context, in *UpdateBasketExecutionRequest, opts ...grpc.CallOption) (*BasketExecution, error) {
 	out := new(BasketExecution)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/UpdateBasketExecution", in, out, opts...)
@@ -175,6 +205,7 @@ func (c *basketServiceClient) UpdateBasketExecution(ctx context.Context, in *Upd
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) AmendBasketExecutionResidual(ctx context.Context, in *AmendBasketExecutionResidualRequest, opts ...grpc.CallOption) (*AmendBasketExecutionResidualResponse, error) {
 	out := new(AmendBasketExecutionResidualResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/AmendBasketExecutionResidual", in, out, opts...)
@@ -184,6 +215,7 @@ func (c *basketServiceClient) AmendBasketExecutionResidual(ctx context.Context, 
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) SubmitBasketExecutionUntilRound(ctx context.Context, in *SubmitBasketExecutionUntilRoundRequest, opts ...grpc.CallOption) (*SubmitBasketExecutionUntilRoundResponse, error) {
 	out := new(SubmitBasketExecutionUntilRoundResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.basket.BasketService/SubmitBasketExecutionUntilRound", in, out, opts...)
@@ -193,6 +225,7 @@ func (c *basketServiceClient) SubmitBasketExecutionUntilRound(ctx context.Contex
 	return out, nil
 }
 
+// Deprecated: Do not use.
 func (c *basketServiceClient) StreamBasketExecution(ctx context.Context, in *StreamBasketExecutionRequest, opts ...grpc.CallOption) (BasketService_StreamBasketExecutionClient, error) {
 	stream, err := c.cc.NewStream(ctx, &BasketService_ServiceDesc.Streams[0], "/kdo.v1.basket.BasketService/StreamBasketExecution", opts...)
 	if err != nil {
@@ -228,39 +261,56 @@ func (x *basketServiceStreamBasketExecutionClient) Recv() (*BasketExecution, err
 // BasketServiceServer is the server API for BasketService service.
 // All implementations must embed UnimplementedBasketServiceServer
 // for forward compatibility
+//
+// Deprecated: Do not use.
 type BasketServiceServer interface {
+	// Deprecated: Do not use.
 	// 단일 바스켓 조회
 	GetBasket(context.Context, *GetBasketRequest) (*Basket, error)
+	// Deprecated: Do not use.
 	// 바스켓 목록 조회
 	ListBaskets(context.Context, *ListBasketsRequest) (*ListBasketsResponse, error)
+	// Deprecated: Do not use.
 	// 바스켓 생성
 	CreateBasket(context.Context, *CreateBasketRequest) (*Basket, error)
+	// Deprecated: Do not use.
 	// 바스켓 수정
 	UpdateBasket(context.Context, *UpdateBasketRequest) (*Basket, error)
+	// Deprecated: Do not use.
 	// 바스켓 삭제
 	DeleteBasket(context.Context, *DeleteBasketRequest) (*emptypb.Empty, error)
+	// Deprecated: Do not use.
 	// 바스켓 가치 조회 (현재 시세 기준)
 	GetBasketValue(context.Context, *GetBasketValueRequest) (*BasketValue, error)
+	// Deprecated: Do not use.
 	// 바스켓 실행 생성 - 바스켓 구성 스냅샷 기반 실행 인스턴스 생성
 	CreateBasketExecution(context.Context, *CreateBasketExecutionRequest) (*BasketExecution, error)
+	// Deprecated: Do not use.
 	// 단일 실행 조회 (items + order_relations 포함)
 	GetBasketExecution(context.Context, *GetBasketExecutionRequest) (*BasketExecution, error)
+	// Deprecated: Do not use.
 	// 실행 목록 조회 (items/order_relations 미포함)
 	// parent를 "baskets/-" 로 지정하면 전체 바스켓의 실행을 조회 (AIP-159)
 	ListBasketExecutions(context.Context, *ListBasketExecutionsRequest) (*ListBasketExecutionsResponse, error)
+	// Deprecated: Do not use.
 	// 회차 발주 - 잔여 수량을 남은 회차로 분할하여 이번 회차 주문 제출
 	SubmitBasketExecutionRound(context.Context, *SubmitBasketExecutionRoundRequest) (*SubmitBasketExecutionRoundResponse, error)
+	// Deprecated: Do not use.
 	// 미체결 잔량 취소 - 활성 주문 전량 취소 요청
 	CancelBasketExecutionResidual(context.Context, *CancelBasketExecutionResidualRequest) (*CancelBasketExecutionResidualResponse, error)
+	// Deprecated: Do not use.
 	// 실행 수정 - 현재 pause_round_no(중지회차)만 지원
 	UpdateBasketExecution(context.Context, *UpdateBasketExecutionRequest) (*BasketExecution, error)
+	// Deprecated: Do not use.
 	// 미체결 잔량 정정 - 현재가 대비 ±amend_pct% 공격적 가격으로 잔여 주문 일괄 정정 (mmm "미체결 1% 정정" 대응)
 	// 매도 주문: 현재가 × (1 - pct/100) 방향으로, 매수 주문: 현재가 × (1 + pct/100) 방향으로.
 	// 기존 주문가보다 공격적일 때만 정정한다.
 	AmendBasketExecutionResidual(context.Context, *AmendBasketExecutionResidualRequest) (*AmendBasketExecutionResidualResponse, error)
+	// Deprecated: Do not use.
 	// 목표회차까지발주 - 항목별 누적 계획수량(target_round_no 기준)과 기발주(ordered) 수량의 차이만큼 보충 발주.
 	// current_round_no 는 증가하지 않는다 (발주 누락 보충 용도, 반복 호출 안전)
 	SubmitBasketExecutionUntilRound(context.Context, *SubmitBasketExecutionUntilRoundRequest) (*SubmitBasketExecutionUntilRoundResponse, error)
+	// Deprecated: Do not use.
 	// 실행 상태 스트리밍 - 최초 1회 현재 상태 push 후 변경 시마다 push (items 포함, order_relations 미포함)
 	StreamBasketExecution(*StreamBasketExecutionRequest, BasketService_StreamBasketExecutionServer) error
 	mustEmbedUnimplementedBasketServiceServer()
@@ -324,6 +374,7 @@ type UnsafeBasketServiceServer interface {
 	mustEmbedUnimplementedBasketServiceServer()
 }
 
+// Deprecated: Do not use.
 func RegisterBasketServiceServer(s grpc.ServiceRegistrar, srv BasketServiceServer) {
 	s.RegisterService(&BasketService_ServiceDesc, srv)
 }

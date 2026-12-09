@@ -22,6 +22,8 @@ import 'basket.pb.dart' as $0;
 export 'basket.pb.dart';
 
 /// BasketService - 바스켓 관리 서비스
+/// Deprecated: kdo 서버에서 제거됨 (kdo #691, 2026-12-09) — 호출하면 UNIMPLEMENTED. 물리 삭제는 클라 참조 정리 뒤 major bump 에서.
+@$core.Deprecated('This service is deprecated')
 @$pb.GrpcServiceName('kdo.v1.basket.BasketService')
 class BasketServiceClient extends $grpc.Client {
   /// The hostname for this service.
@@ -35,62 +37,74 @@ class BasketServiceClient extends $grpc.Client {
   BasketServiceClient(super.channel, {super.options, super.interceptors});
 
   /// 단일 바스켓 조회
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.Basket> getBasket($0.GetBasketRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$getBasket, request, options: options);
   }
 
   /// 바스켓 목록 조회
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ListBasketsResponse> listBaskets($0.ListBasketsRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$listBaskets, request, options: options);
   }
 
   /// 바스켓 생성
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.Basket> createBasket($0.CreateBasketRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$createBasket, request, options: options);
   }
 
   /// 바스켓 수정
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.Basket> updateBasket($0.UpdateBasketRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$updateBasket, request, options: options);
   }
 
   /// 바스켓 삭제
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$1.Empty> deleteBasket($0.DeleteBasketRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$deleteBasket, request, options: options);
   }
 
   /// 바스켓 가치 조회 (현재 시세 기준)
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.BasketValue> getBasketValue($0.GetBasketValueRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$getBasketValue, request, options: options);
   }
 
   /// 바스켓 실행 생성 - 바스켓 구성 스냅샷 기반 실행 인스턴스 생성
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.BasketExecution> createBasketExecution($0.CreateBasketExecutionRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$createBasketExecution, request, options: options);
   }
 
   /// 단일 실행 조회 (items + order_relations 포함)
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.BasketExecution> getBasketExecution($0.GetBasketExecutionRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$getBasketExecution, request, options: options);
   }
 
   /// 실행 목록 조회 (items/order_relations 미포함)
   /// parent를 "baskets/-" 로 지정하면 전체 바스켓의 실행을 조회 (AIP-159)
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.ListBasketExecutionsResponse> listBasketExecutions($0.ListBasketExecutionsRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$listBasketExecutions, request, options: options);
   }
 
   /// 회차 발주 - 잔여 수량을 남은 회차로 분할하여 이번 회차 주문 제출
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.SubmitBasketExecutionRoundResponse> submitBasketExecutionRound($0.SubmitBasketExecutionRoundRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$submitBasketExecutionRound, request, options: options);
   }
 
   /// 미체결 잔량 취소 - 활성 주문 전량 취소 요청
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.CancelBasketExecutionResidualResponse> cancelBasketExecutionResidual($0.CancelBasketExecutionResidualRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$cancelBasketExecutionResidual, request, options: options);
   }
 
   /// 실행 수정 - 현재 pause_round_no(중지회차)만 지원
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.BasketExecution> updateBasketExecution($0.UpdateBasketExecutionRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$updateBasketExecution, request, options: options);
   }
@@ -98,17 +112,20 @@ class BasketServiceClient extends $grpc.Client {
   /// 미체결 잔량 정정 - 현재가 대비 ±amend_pct% 공격적 가격으로 잔여 주문 일괄 정정 (mmm "미체결 1% 정정" 대응)
   /// 매도 주문: 현재가 × (1 - pct/100) 방향으로, 매수 주문: 현재가 × (1 + pct/100) 방향으로.
   /// 기존 주문가보다 공격적일 때만 정정한다.
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.AmendBasketExecutionResidualResponse> amendBasketExecutionResidual($0.AmendBasketExecutionResidualRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$amendBasketExecutionResidual, request, options: options);
   }
 
   /// 목표회차까지발주 - 항목별 누적 계획수량(target_round_no 기준)과 기발주(ordered) 수량의 차이만큼 보충 발주.
   /// current_round_no 는 증가하지 않는다 (발주 누락 보충 용도, 반복 호출 안전)
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseFuture<$0.SubmitBasketExecutionUntilRoundResponse> submitBasketExecutionUntilRound($0.SubmitBasketExecutionUntilRoundRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$submitBasketExecutionUntilRound, request, options: options);
   }
 
   /// 실행 상태 스트리밍 - 최초 1회 현재 상태 push 후 변경 시마다 push (items 포함, order_relations 미포함)
+  @$core.Deprecated('This method is deprecated')
   $grpc.ResponseStream<$0.BasketExecution> streamBasketExecution($0.StreamBasketExecutionRequest request, {$grpc.CallOptions? options,}) {
     return $createStreamingCall(_$streamBasketExecution, $async.Stream.fromIterable([request]), options: options);
   }
