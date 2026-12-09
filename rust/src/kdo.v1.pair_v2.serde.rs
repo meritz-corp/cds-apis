@@ -3268,9 +3268,9 @@ impl serde::Serialize for PairV2Entry {
                 .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", self.tp_code)))?;
             struct_ser.serialize_field("tp_code", &v)?;
         }
-        if true {
-            let v = super::common::ProgramTrading::try_from(self.program_trading)
-                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", self.program_trading)))?;
+        if let Some(v) = self.program_trading.as_ref() {
+            let v = super::common::ProgramTrading::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
             struct_ser.serialize_field("program_trading", &v)?;
         }
         struct_ser.end()
@@ -3404,7 +3404,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                             if program_trading__.is_some() {
                                 return Err(serde::de::Error::duplicate_field("programTrading"));
                             }
-                            program_trading__ = Some(map_.next_value::<super::common::ProgramTrading>()? as i32);
+                            program_trading__ = map_.next_value::<::std::option::Option<super::common::ProgramTrading>>()?.map(|x| x as i32);
                         }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
@@ -3418,7 +3418,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                     quantity: quantity__.unwrap_or_default(),
                     price_source: price_source__.unwrap_or_default(),
                     tp_code: tp_code__.unwrap_or_default(),
-                    program_trading: program_trading__.unwrap_or_default(),
+                    program_trading: program_trading__,
                 })
             }
         }

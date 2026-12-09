@@ -385,8 +385,9 @@ message PairV2Entry {
   reserved 7;
   reserved "program_trading_type_code";
 
-  // 이 다리 주문의 PT구분코드. 미지정이면 00(일반). 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
-  kdo.v1.common.ProgramTrading program_trading = 8;
+  // 이 다리 주문의 PT구분코드. 새로 만들 때 비우면 00(일반). 수정할 때 칸이 없으면 저장된 값을 그대로 둔다 —
+  // PT 를 모르는 구 클라이언트가 다리를 고쳐도 PT 가 00 으로 돌아가지 않게. 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
+  optional kdo.v1.common.ProgramTrading program_trading = 8;
 }
 
 // ============================================================================

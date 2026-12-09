@@ -157,9 +157,10 @@ pub struct PairV2Entry {
     /// 주문 tp_code (NONE=일반, LP=유동성공급자). 정정/취소는 거래소가 원주문 tp_code 를 따른다.
     #[prost(enumeration="super::hedge::OrderTpCode", tag="6")]
     pub tp_code: i32,
-    /// 이 다리 주문의 PT구분코드. 미지정이면 00(일반). 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
-    #[prost(enumeration="super::common::ProgramTrading", tag="8")]
-    pub program_trading: i32,
+    /// 이 다리 주문의 PT구분코드. 새로 만들 때 비우면 00(일반). 수정할 때 칸이 없으면 저장된 값을 그대로 둔다 —
+    /// PT 를 모르는 구 클라이언트가 다리를 고쳐도 PT 가 00 으로 돌아가지 않게. 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
+    #[prost(enumeration="super::common::ProgramTrading", optional, tag="8")]
+    pub program_trading: ::core::option::Option<i32>,
 }
 // ============================================================================
 // Pricing
