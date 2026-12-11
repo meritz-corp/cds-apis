@@ -923,6 +923,9 @@ impl serde::Serialize for SpreadCapture {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.spread_capture.SpreadCapture", len)?;
         if true {
             struct_ser.serialize_field("etf_symbol", &self.etf_symbol)?;
@@ -996,6 +999,9 @@ impl serde::Serialize for SpreadCapture {
             struct_ser.serialize_field("thin_opposite_ratio", v)?;
         }
         if true {
+            struct_ser.serialize_field("profit_lock", &self.profit_lock)?;
+        }
+        if true {
             #[allow(clippy::needless_borrow)]
             #[allow(clippy::needless_borrows_for_generic_args)]
             struct_ser.serialize_field("max_net_quantity", ToString::to_string(&self.max_net_quantity).as_str())?;
@@ -1052,6 +1058,8 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
             "thinOppositeTicks",
             "thin_opposite_ratio",
             "thinOppositeRatio",
+            "profit_lock",
+            "profitLock",
             "max_net_quantity",
             "maxNetQuantity",
             "update_time",
@@ -1081,6 +1089,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
             FlattenAmendTicks,
             ThinOppositeTicks,
             ThinOppositeRatio,
+            ProfitLock,
             MaxNetQuantity,
             UpdateTime,
             __SkipField__,
@@ -1126,6 +1135,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                             "flattenAmendTicks" | "flatten_amend_ticks" => Ok(GeneratedField::FlattenAmendTicks),
                             "thinOppositeTicks" | "thin_opposite_ticks" => Ok(GeneratedField::ThinOppositeTicks),
                             "thinOppositeRatio" | "thin_opposite_ratio" => Ok(GeneratedField::ThinOppositeRatio),
+                            "profitLock" | "profit_lock" => Ok(GeneratedField::ProfitLock),
                             "maxNetQuantity" | "max_net_quantity" => Ok(GeneratedField::MaxNetQuantity),
                             "updateTime" | "update_time" => Ok(GeneratedField::UpdateTime),
                             _ => Ok(GeneratedField::__SkipField__),
@@ -1168,6 +1178,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                 let mut flatten_amend_ticks__ = None;
                 let mut thin_opposite_ticks__ = None;
                 let mut thin_opposite_ratio__ = None;
+                let mut profit_lock__ = None;
                 let mut max_net_quantity__ = None;
                 let mut update_time__ = None;
                 while let Some(k) = map_.next_key()? {
@@ -1334,6 +1345,12 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                                 map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
                             ;
                         }
+                        GeneratedField::ProfitLock => {
+                            if profit_lock__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("profitLock"));
+                            }
+                            profit_lock__ = Some(map_.next_value()?);
+                        }
                         GeneratedField::MaxNetQuantity => {
                             if max_net_quantity__.is_some() {
                                 return Err(serde::de::Error::duplicate_field("maxNetQuantity"));
@@ -1375,6 +1392,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCapture {
                     flatten_amend_ticks: flatten_amend_ticks__.unwrap_or_default(),
                     thin_opposite_ticks: thin_opposite_ticks__,
                     thin_opposite_ratio: thin_opposite_ratio__,
+                    profit_lock: profit_lock__.unwrap_or_default(),
                     max_net_quantity: max_net_quantity__.unwrap_or_default(),
                     update_time: update_time__,
                 })
@@ -2633,6 +2651,7 @@ impl serde::Serialize for SpreadCaptureOrderPurpose {
             Self::CloseOut => "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
             Self::QuickOrder => "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
             Self::ThinOppositeFlatten => "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
+            Self::ProfitLock => "SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK",
         };
         serializer.serialize_str(variant)
     }
@@ -2650,6 +2669,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCaptureOrderPurpose {
             "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
             "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
             "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
+            "SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK",
         ];
 
         struct GeneratedVisitor;
@@ -2696,6 +2716,7 @@ impl<'de> serde::Deserialize<'de> for SpreadCaptureOrderPurpose {
                     "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT" => Ok(SpreadCaptureOrderPurpose::CloseOut),
                     "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER" => Ok(SpreadCaptureOrderPurpose::QuickOrder),
                     "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN" => Ok(SpreadCaptureOrderPurpose::ThinOppositeFlatten),
+                    "SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK" => Ok(SpreadCaptureOrderPurpose::ProfitLock),
                     _ => Err(serde::de::Error::unknown_variant(value, FIELDS)),
                 }
             }

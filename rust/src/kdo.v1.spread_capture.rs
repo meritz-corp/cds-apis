@@ -82,6 +82,13 @@ pub struct SpreadCapture {
     /// thin_opposite_ticks 와 함께 넣는다
     #[prost(double, optional, tag="24")]
     pub thin_opposite_ratio: ::core::option::Option<f64>,
+    /// 익절 주문 유지 — 켜면 순노출이 생기는 대로 그 노출을 이익으로 정리할 수 있는 가장 가까운 가격(본전 = 평균 진입가에 가장 가까운 호가보다
+    /// 한 호가 유리 — 예: 121 에 산 매수 노출이면 122 매도)에 노출 전량 청산 지정가를 걸고, 공정가가 그 가격을 넘어 유리하게 가도 거두지 않는다
+    /// (걸려 있는 한 시장이 그 가격을 넘어가려면 이 주문부터 체결된다). 그 가격 이상의 매수(매도 노출이면 이하의 매도) 상주 호가는 두지 않는다.
+    /// 공정가가 불리하게 가 청산 시작선을 지나면 전환 구간 청산 규칙(경계 가격으로 옮김·본전 이하 손절)을 따르고, 되돌아가 거둘 자리에 오면
+    /// 다시 익절 가격으로 옮긴다. 노출이 줄면 나중에 낸 주문부터 남는 만큼 거둔다. 끄면(기본) 안전 구간에선 청산하지 않는다
+    #[prost(bool, tag="25")]
+    pub profit_lock: bool,
     /// 최대 순노출 (주) — 순노출이 이 이상이면 노출을 키우는 쪽의 빈 단을 다시 채우지 않는다
     #[prost(int64, tag="16")]
     pub max_net_quantity: i64,
@@ -109,7 +116,7 @@ pub struct SpreadCaptureOrder {
     /// 정정 중이면 옮길 가격(원), 아니면 0
     #[prost(int64, tag="7")]
     pub moving_to: i64,
-    /// 전환 구간 청산 주문(일반 지정가)이면 true, 상주 호가(LP)면 false
+    /// 청산 주문(전환 구간·얇은 상대 호가·익절 — LP 지정가, 100주 미만은 일반 지정가)이면 true, 상주 호가면 false
     #[prost(bool, tag="8")]
     pub flatten: bool,
     /// 지금 가격에 놓인 거래소 접수 시각 — 신규 접수 또는 마지막 가격 정정 접수의 거래소 시각. 접수 전(송신 중)이면 없음
@@ -575,6 +582,9 @@ pub enum SpreadCaptureOrderPurpose {
     /// 얇은 상대 호가 청산 — 청산 시작선 전에 상대 1호가 잔량(우리 상주 호가 제외)이 얇아 낸 전환 구간 청산 신규·정정.
     /// 그 주문에 보낸 취소(송신·확인·거부)는 BOUNDARY_FLATTEN
     ThinOppositeFlatten = 5,
+    /// 익절 주문 — profit_lock 으로 낸 청산 신규·정정과, 노출이 줄어 남는 만큼 거둔 취소. 공정가가 불리하게 가 경계 가격으로 옮긴 뒤(본전 이하)는
+    /// BOUNDARY_FLATTEN
+    ProfitLock = 6,
 }
 impl SpreadCaptureOrderPurpose {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -589,6 +599,7 @@ impl SpreadCaptureOrderPurpose {
             SpreadCaptureOrderPurpose::CloseOut => "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
             SpreadCaptureOrderPurpose::QuickOrder => "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
             SpreadCaptureOrderPurpose::ThinOppositeFlatten => "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
+            SpreadCaptureOrderPurpose::ProfitLock => "SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
@@ -600,6 +611,7 @@ impl SpreadCaptureOrderPurpose {
             "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT" => Some(Self::CloseOut),
             "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER" => Some(Self::QuickOrder),
             "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN" => Some(Self::ThinOppositeFlatten),
+            "SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK" => Some(Self::ProfitLock),
             _ => None,
         }
     }

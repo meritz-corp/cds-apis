@@ -454,6 +454,10 @@
                       "format": "double",
                       "title": "얇은 상대 호가 배수 (소수 가능, 0 보다 큼) — 시장 상대 1호가 잔량(그 가격의 우리 상주 호가 제외)이 순노출 × 이 값보다 적으면 얇다고 본다.\nthin_opposite_ticks 와 함께 넣는다"
                     },
+                    "profitLock": {
+                      "type": "boolean",
+                      "title": "익절 주문 유지 — 켜면 순노출이 생기는 대로 그 노출을 이익으로 정리할 수 있는 가장 가까운 가격(본전 = 평균 진입가에 가장 가까운 호가보다\n한 호가 유리 — 예: 121 에 산 매수 노출이면 122 매도)에 노출 전량 청산 지정가를 걸고, 공정가가 그 가격을 넘어 유리하게 가도 거두지 않는다\n(걸려 있는 한 시장이 그 가격을 넘어가려면 이 주문부터 체결된다). 그 가격 이상의 매수(매도 노출이면 이하의 매도) 상주 호가는 두지 않는다.\n공정가가 불리하게 가 청산 시작선을 지나면 전환 구간 청산 규칙(경계 가격으로 옮김·본전 이하 손절)을 따르고, 되돌아가 거둘 자리에 오면\n다시 익절 가격으로 옮긴다. 노출이 줄면 나중에 낸 주문부터 남는 만큼 거둔다. 끄면(기본) 안전 구간에선 청산하지 않는다"
+                    },
                     "maxNetQuantity": {
                       "type": "string",
                       "format": "int64",
@@ -754,6 +758,10 @@
           "format": "double",
           "title": "얇은 상대 호가 배수 (소수 가능, 0 보다 큼) — 시장 상대 1호가 잔량(그 가격의 우리 상주 호가 제외)이 순노출 × 이 값보다 적으면 얇다고 본다.\nthin_opposite_ticks 와 함께 넣는다"
         },
+        "profitLock": {
+          "type": "boolean",
+          "title": "익절 주문 유지 — 켜면 순노출이 생기는 대로 그 노출을 이익으로 정리할 수 있는 가장 가까운 가격(본전 = 평균 진입가에 가장 가까운 호가보다\n한 호가 유리 — 예: 121 에 산 매수 노출이면 122 매도)에 노출 전량 청산 지정가를 걸고, 공정가가 그 가격을 넘어 유리하게 가도 거두지 않는다\n(걸려 있는 한 시장이 그 가격을 넘어가려면 이 주문부터 체결된다). 그 가격 이상의 매수(매도 노출이면 이하의 매도) 상주 호가는 두지 않는다.\n공정가가 불리하게 가 청산 시작선을 지나면 전환 구간 청산 규칙(경계 가격으로 옮김·본전 이하 손절)을 따르고, 되돌아가 거둘 자리에 오면\n다시 익절 가격으로 옮긴다. 노출이 줄면 나중에 낸 주문부터 남는 만큼 거둔다. 끄면(기본) 안전 구간에선 청산하지 않는다"
+        },
         "maxNetQuantity": {
           "type": "string",
           "format": "int64",
@@ -1003,7 +1011,7 @@
         },
         "flatten": {
           "type": "boolean",
-          "title": "전환 구간 청산 주문(일반 지정가)이면 true, 상주 호가(LP)면 false"
+          "title": "청산 주문(전환 구간·얇은 상대 호가·익절 — LP 지정가, 100주 미만은 일반 지정가)이면 true, 상주 호가면 false"
         },
         "placedAt": {
           "type": "string",
@@ -1026,10 +1034,11 @@
         "SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN",
         "SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT",
         "SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER",
-        "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN"
+        "SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN",
+        "SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK"
       ],
       "default": "SPREAD_CAPTURE_ORDER_PURPOSE_UNSPECIFIED",
-      "description": "- SPREAD_CAPTURE_ORDER_PURPOSE_QUOTE: 상주 호가\n - SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN: 전환 구간 청산\n - SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT: 마감 청산 IOC\n - SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER: 화면 퀵주문\n - SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN: 얇은 상대 호가 청산 — 청산 시작선 전에 상대 1호가 잔량(우리 상주 호가 제외)이 얇아 낸 전환 구간 청산 신규·정정.\n그 주문에 보낸 취소(송신·확인·거부)는 BOUNDARY_FLATTEN",
+      "description": "- SPREAD_CAPTURE_ORDER_PURPOSE_QUOTE: 상주 호가\n - SPREAD_CAPTURE_ORDER_PURPOSE_BOUNDARY_FLATTEN: 전환 구간 청산\n - SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT: 마감 청산 IOC\n - SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER: 화면 퀵주문\n - SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN: 얇은 상대 호가 청산 — 청산 시작선 전에 상대 1호가 잔량(우리 상주 호가 제외)이 얇아 낸 전환 구간 청산 신규·정정.\n그 주문에 보낸 취소(송신·확인·거부)는 BOUNDARY_FLATTEN\n - SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK: 익절 주문 — profit_lock 으로 낸 청산 신규·정정과, 노출이 줄어 남는 만큼 거둔 취소. 공정가가 불리하게 가 경계 가격으로 옮긴 뒤(본전 이하)는\nBOUNDARY_FLATTEN",
       "title": "사이클 주문의 용도"
     },
     "spread_captureSpreadCaptureOrderState": {

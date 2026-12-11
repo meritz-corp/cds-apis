@@ -109,6 +109,7 @@ const SpreadCaptureOrderPurpose$json = {
     {'1': 'SPREAD_CAPTURE_ORDER_PURPOSE_CLOSE_OUT', '2': 3},
     {'1': 'SPREAD_CAPTURE_ORDER_PURPOSE_QUICK_ORDER', '2': 4},
     {'1': 'SPREAD_CAPTURE_ORDER_PURPOSE_THIN_OPPOSITE_FLATTEN', '2': 5},
+    {'1': 'SPREAD_CAPTURE_ORDER_PURPOSE_PROFIT_LOCK', '2': 6},
   ],
 };
 
@@ -119,7 +120,8 @@ final $typed_data.Uint8List spreadCaptureOrderPurposeDescriptor = $convert.base6
     'EAESMQotU1BSRUFEX0NBUFRVUkVfT1JERVJfUFVSUE9TRV9CT1VOREFSWV9GTEFUVEVOEAISKg'
     'omU1BSRUFEX0NBUFRVUkVfT1JERVJfUFVSUE9TRV9DTE9TRV9PVVQQAxIsCihTUFJFQURfQ0FQ'
     'VFVSRV9PUkRFUl9QVVJQT1NFX1FVSUNLX09SREVSEAQSNgoyU1BSRUFEX0NBUFRVUkVfT1JERV'
-    'JfUFVSUE9TRV9USElOX09QUE9TSVRFX0ZMQVRURU4QBQ==');
+    'JfUFVSUE9TRV9USElOX09QUE9TSVRFX0ZMQVRURU4QBRIsCihTUFJFQURfQ0FQVFVSRV9PUkRF'
+    'Ul9QVVJQT1NFX1BST0ZJVF9MT0NLEAY=');
 
 @$core.Deprecated('Use spreadCaptureDescriptor instead')
 const SpreadCapture$json = {
@@ -146,6 +148,7 @@ const SpreadCapture$json = {
     {'1': 'flatten_amend_ticks', '3': 18, '4': 1, '5': 1, '10': 'flattenAmendTicks'},
     {'1': 'thin_opposite_ticks', '3': 23, '4': 1, '5': 1, '9': 2, '10': 'thinOppositeTicks', '17': true},
     {'1': 'thin_opposite_ratio', '3': 24, '4': 1, '5': 1, '9': 3, '10': 'thinOppositeRatio', '17': true},
+    {'1': 'profit_lock', '3': 25, '4': 1, '5': 8, '10': 'profitLock'},
     {'1': 'max_net_quantity', '3': 16, '4': 1, '5': 3, '10': 'maxNetQuantity'},
     {'1': 'update_time', '3': 17, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '8': {}, '10': 'updateTime'},
   ],
@@ -177,12 +180,12 @@ final $typed_data.Uint8List spreadCaptureDescriptor = $convert.base64Decode(
     'tzEjMKE2ZsYXR0ZW5fc3RhcnRfdGlja3MYEyABKAFIAVIRZmxhdHRlblN0YXJ0VGlja3OIAQES'
     'LgoTZmxhdHRlbl9hbWVuZF90aWNrcxgSIAEoAVIRZmxhdHRlbkFtZW5kVGlja3MSMwoTdGhpbl'
     '9vcHBvc2l0ZV90aWNrcxgXIAEoAUgCUhF0aGluT3Bwb3NpdGVUaWNrc4gBARIzChN0aGluX29w'
-    'cG9zaXRlX3JhdGlvGBggASgBSANSEXRoaW5PcHBvc2l0ZVJhdGlviAEBEigKEG1heF9uZXRfcX'
-    'VhbnRpdHkYECABKANSDm1heE5ldFF1YW50aXR5EkEKC3VwZGF0ZV90aW1lGBEgASgLMhouZ29v'
-    'Z2xlLnByb3RvYnVmLlRpbWVzdGFtcEIE4kEBA1IKdXBkYXRlVGltZUIZChdfdW53aW5kX3Rocm'
-    'VzaG9sZF90aWNrc0IWChRfZmxhdHRlbl9zdGFydF90aWNrc0IWChRfdGhpbl9vcHBvc2l0ZV90'
-    'aWNrc0IWChRfdGhpbl9vcHBvc2l0ZV9yYXRpb0oECA8QEFIWZmxhdHRlbl9zbGlwcGFnZV90aW'
-    'Nrcw==');
+    'cG9zaXRlX3JhdGlvGBggASgBSANSEXRoaW5PcHBvc2l0ZVJhdGlviAEBEh8KC3Byb2ZpdF9sb2'
+    'NrGBkgASgIUgpwcm9maXRMb2NrEigKEG1heF9uZXRfcXVhbnRpdHkYECABKANSDm1heE5ldFF1'
+    'YW50aXR5EkEKC3VwZGF0ZV90aW1lGBEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcE'
+    'IE4kEBA1IKdXBkYXRlVGltZUIZChdfdW53aW5kX3RocmVzaG9sZF90aWNrc0IWChRfZmxhdHRl'
+    'bl9zdGFydF90aWNrc0IWChRfdGhpbl9vcHBvc2l0ZV90aWNrc0IWChRfdGhpbl9vcHBvc2l0ZV'
+    '9yYXRpb0oECA8QEFIWZmxhdHRlbl9zbGlwcGFnZV90aWNrcw==');
 
 @$core.Deprecated('Use spreadCaptureOrderDescriptor instead')
 const SpreadCaptureOrder$json = {

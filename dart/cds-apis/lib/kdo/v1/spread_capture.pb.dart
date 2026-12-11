@@ -51,6 +51,7 @@ class SpreadCapture extends $pb.GeneratedMessage {
     $core.double? unwindThresholdTicks,
     $core.double? thinOppositeTicks,
     $core.double? thinOppositeRatio,
+    $core.bool? profitLock,
   }) {
     final result = create();
     if (etfSymbol != null) result.etfSymbol = etfSymbol;
@@ -76,6 +77,7 @@ class SpreadCapture extends $pb.GeneratedMessage {
     if (unwindThresholdTicks != null) result.unwindThresholdTicks = unwindThresholdTicks;
     if (thinOppositeTicks != null) result.thinOppositeTicks = thinOppositeTicks;
     if (thinOppositeRatio != null) result.thinOppositeRatio = thinOppositeRatio;
+    if (profitLock != null) result.profitLock = profitLock;
     return result;
   }
 
@@ -108,6 +110,7 @@ class SpreadCapture extends $pb.GeneratedMessage {
     ..a<$core.double>(22, _omitFieldNames ? '' : 'unwindThresholdTicks', $pb.PbFieldType.OD)
     ..a<$core.double>(23, _omitFieldNames ? '' : 'thinOppositeTicks', $pb.PbFieldType.OD)
     ..a<$core.double>(24, _omitFieldNames ? '' : 'thinOppositeRatio', $pb.PbFieldType.OD)
+    ..aOB(25, _omitFieldNames ? '' : 'profitLock')
     ..hasRequiredFields = false
   ;
 
@@ -373,6 +376,20 @@ class SpreadCapture extends $pb.GeneratedMessage {
   $core.bool hasThinOppositeRatio() => $_has(22);
   @$pb.TagNumber(24)
   void clearThinOppositeRatio() => $_clearField(24);
+
+  /// 익절 주문 유지 — 켜면 순노출이 생기는 대로 그 노출을 이익으로 정리할 수 있는 가장 가까운 가격(본전 = 평균 진입가에 가장 가까운 호가보다
+  /// 한 호가 유리 — 예: 121 에 산 매수 노출이면 122 매도)에 노출 전량 청산 지정가를 걸고, 공정가가 그 가격을 넘어 유리하게 가도 거두지 않는다
+  /// (걸려 있는 한 시장이 그 가격을 넘어가려면 이 주문부터 체결된다). 그 가격 이상의 매수(매도 노출이면 이하의 매도) 상주 호가는 두지 않는다.
+  /// 공정가가 불리하게 가 청산 시작선을 지나면 전환 구간 청산 규칙(경계 가격으로 옮김·본전 이하 손절)을 따르고, 되돌아가 거둘 자리에 오면
+  /// 다시 익절 가격으로 옮긴다. 노출이 줄면 나중에 낸 주문부터 남는 만큼 거둔다. 끄면(기본) 안전 구간에선 청산하지 않는다
+  @$pb.TagNumber(25)
+  $core.bool get profitLock => $_getBF(23);
+  @$pb.TagNumber(25)
+  set profitLock($core.bool value) => $_setBool(23, value);
+  @$pb.TagNumber(25)
+  $core.bool hasProfitLock() => $_has(23);
+  @$pb.TagNumber(25)
+  void clearProfitLock() => $_clearField(25);
 }
 
 /// 살아 있는 주문 1건 — 상주 호가 또는 전환 구간 청산
@@ -505,7 +522,7 @@ class SpreadCaptureOrder extends $pb.GeneratedMessage {
   @$pb.TagNumber(7)
   void clearMovingTo() => $_clearField(7);
 
-  /// 전환 구간 청산 주문(일반 지정가)이면 true, 상주 호가(LP)면 false
+  /// 청산 주문(전환 구간·얇은 상대 호가·익절 — LP 지정가, 100주 미만은 일반 지정가)이면 true, 상주 호가면 false
   @$pb.TagNumber(8)
   $core.bool get flatten => $_getBF(7);
   @$pb.TagNumber(8)
