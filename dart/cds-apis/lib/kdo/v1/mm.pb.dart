@@ -2794,7 +2794,7 @@ class MarketMakingQtyImbalance extends $pb.GeneratedMessage {
 /// F2M 평행 skew 가 [lower, upper](원)를 벗어나면 가까운 경계 값으로 cap 한다:
 ///   F2M = min(max(괴리 EMA 또는 FitToMarket 지정값, lower), upper)
 /// 괴리 EMA 자체는 계속 시장을 따라가므로, 시장이 밴드 안으로 돌아오면 F2M 도 다시 따라간다.
-/// 기준가 ±2%(기준가 미상이면 ±2000원) 안전 상한이 우선한다 — 밴드를 그 안으로 잘라 적용하고, 밴드 전체가
+/// 기준가 ±3%(기준가 미상이면 ±2000원) 안전 상한이 우선한다 — 밴드를 그 안으로 잘라 적용하고, 밴드 전체가
 /// 안전 상한 밖이면 가까운 안전 상한 경계 값이 된다.
 /// 0 을 포함하지 않아도 된다(예: lower 5, upper 20 = F2M 을 늘 +5~+20 안에). 그때는 F2M 이 0 이 되는 순간
 /// (MM 등록 직후·Reset·밴드를 켤 때)에도 가까운 경계 값이 된다. lower = upper 면 F2M 이 그 값으로 고정된다
@@ -6440,7 +6440,7 @@ class FitToMarketRequest extends $pb.GeneratedMessage {
   void clearSlotId() => $_clearField(3);
 
   /// 지정할 F2M 값 (원, 소수 허용, 부호 = 방향). 지정하면 F2M 평행 skew 를 이 값으로 바로 덮어쓴다.
-  /// 기준가의 ±2%(기준가 미상이면 ±2000원)와 f2m_band(켜져 있으면)로 clamp 된다. 괴리 EMA 는 건드리지 않으므로 주기적 refit
+  /// 기준가의 ±3%(기준가 미상이면 ±2000원)와 f2m_band(켜져 있으면)로 clamp 된다. 괴리 EMA 는 건드리지 않으므로 주기적 refit
   /// (f2m_refit_interval_ms > 0)이 켜져 있으면 다음 refit 에 덮인다 — 값을 유지하려면 f2m_refit_interval_ms = 0.
   /// 미지정 = 기존 동작(현재 시장 괴리로 즉시 재정렬).
   @$pb.TagNumber(4)
