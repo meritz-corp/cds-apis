@@ -40,6 +40,12 @@ type HedgeServiceClient interface {
 	FindValidHedge(ctx context.Context, in *FindValidHedgeRequest, opts ...grpc.CallOption) (*Hedge, error)
 	// Hedge 목록 조회
 	ListHedges(ctx context.Context, in *ListHedgesRequest, opts ...grpc.CallOption) (*ListHedgesResponse, error)
+	// Hedge 생성 — 기존 Hedge(template)를 복사해 소스 펀드·소스 종목(필요하면 헷지 비율)만 바꾼다.
+	// 포트폴리오·헷지 방식·헷지 대상(종목·기초자산·월물)·실행 설정·is_active·is_valid 는 template 과 같다.
+	// 만든 뒤 서버 헷지 런타임을 다시 올려 바로 반영한다. 반영이 실패하면 만든 행을 지우고 에러를 돌려준다.
+	// template 의 포트폴리오 헷지가 이 서버에서 돌지 않으면(그 포트폴리오에 이 서버 소유 enabled ETF LP 가 없음) FAILED_PRECONDITION,
+	// 같은 소스 펀드·종목에 활성 Hedge 가 이미 있으면 ALREADY_EXISTS.
+	CreateHedge(ctx context.Context, in *CreateHedgeRequest, opts ...grpc.CallOption) (*Hedge, error)
 	// Hedge 수정
 	// update_mask 로 지정한 필드만 갱신. hedge_method/hedge_ratio/resolve_hedge_symbol/create_time 등은 갱신 불가.
 	// 변경은 DB+서버 런타임(재로드·재resolve, 발주 경로)까지 즉시 반영.
@@ -152,6 +158,15 @@ func (c *hedgeServiceClient) ListHedges(ctx context.Context, in *ListHedgesReque
 	return out, nil
 }
 
+func (c *hedgeServiceClient) CreateHedge(ctx context.Context, in *CreateHedgeRequest, opts ...grpc.CallOption) (*Hedge, error) {
+	out := new(Hedge)
+	err := c.cc.Invoke(ctx, "/kdo.v1.hedge.HedgeService/CreateHedge", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *hedgeServiceClient) UpdateHedge(ctx context.Context, in *UpdateHedgeRequest, opts ...grpc.CallOption) (*Hedge, error) {
 	out := new(Hedge)
 	err := c.cc.Invoke(ctx, "/kdo.v1.hedge.HedgeService/UpdateHedge", in, out, opts...)
@@ -236,6 +251,12 @@ type HedgeServiceServer interface {
 	FindValidHedge(context.Context, *FindValidHedgeRequest) (*Hedge, error)
 	// Hedge 목록 조회
 	ListHedges(context.Context, *ListHedgesRequest) (*ListHedgesResponse, error)
+	// Hedge 생성 — 기존 Hedge(template)를 복사해 소스 펀드·소스 종목(필요하면 헷지 비율)만 바꾼다.
+	// 포트폴리오·헷지 방식·헷지 대상(종목·기초자산·월물)·실행 설정·is_active·is_valid 는 template 과 같다.
+	// 만든 뒤 서버 헷지 런타임을 다시 올려 바로 반영한다. 반영이 실패하면 만든 행을 지우고 에러를 돌려준다.
+	// template 의 포트폴리오 헷지가 이 서버에서 돌지 않으면(그 포트폴리오에 이 서버 소유 enabled ETF LP 가 없음) FAILED_PRECONDITION,
+	// 같은 소스 펀드·종목에 활성 Hedge 가 이미 있으면 ALREADY_EXISTS.
+	CreateHedge(context.Context, *CreateHedgeRequest) (*Hedge, error)
 	// Hedge 수정
 	// update_mask 로 지정한 필드만 갱신. hedge_method/hedge_ratio/resolve_hedge_symbol/create_time 등은 갱신 불가.
 	// 변경은 DB+서버 런타임(재로드·재resolve, 발주 경로)까지 즉시 반영.
@@ -279,6 +300,9 @@ func (UnimplementedHedgeServiceServer) FindValidHedge(context.Context, *FindVali
 }
 func (UnimplementedHedgeServiceServer) ListHedges(context.Context, *ListHedgesRequest) (*ListHedgesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListHedges not implemented")
+}
+func (UnimplementedHedgeServiceServer) CreateHedge(context.Context, *CreateHedgeRequest) (*Hedge, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateHedge not implemented")
 }
 func (UnimplementedHedgeServiceServer) UpdateHedge(context.Context, *UpdateHedgeRequest) (*Hedge, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateHedge not implemented")
@@ -443,6 +467,24 @@ func _HedgeService_ListHedges_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _HedgeService_CreateHedge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateHedgeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HedgeServiceServer).CreateHedge(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.hedge.HedgeService/CreateHedge",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HedgeServiceServer).CreateHedge(ctx, req.(*CreateHedgeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _HedgeService_UpdateHedge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateHedgeRequest)
 	if err := dec(in); err != nil {
@@ -599,6 +641,10 @@ var HedgeService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListHedges",
 			Handler:    _HedgeService_ListHedges_Handler,
+		},
+		{
+			MethodName: "CreateHedge",
+			Handler:    _HedgeService_CreateHedge_Handler,
 		},
 		{
 			MethodName: "UpdateHedge",

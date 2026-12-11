@@ -249,6 +249,38 @@
         "tags": [
           "HedgeService"
         ]
+      },
+      "post": {
+        "summary": "Hedge 생성 — 기존 Hedge(template)를 복사해 소스 펀드·소스 종목(필요하면 헷지 비율)만 바꾼다.\n포트폴리오·헷지 방식·헷지 대상(종목·기초자산·월물)·실행 설정·is_active·is_valid 는 template 과 같다.\n만든 뒤 서버 헷지 런타임을 다시 올려 바로 반영한다. 반영이 실패하면 만든 행을 지우고 에러를 돌려준다.\ntemplate 의 포트폴리오 헷지가 이 서버에서 돌지 않으면(그 포트폴리오에 이 서버 소유 enabled ETF LP 가 없음) FAILED_PRECONDITION,\n같은 소스 펀드·종목에 활성 Hedge 가 이미 있으면 ALREADY_EXISTS.",
+        "operationId": "HedgeService_CreateHedge",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/hedgeHedge"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": "CreateHedge 요청 — 기존 Hedge 를 복사해 만든다.",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/hedgeCreateHedgeRequest"
+            }
+          }
+        ],
+        "tags": [
+          "HedgeService"
+        ]
       }
     },
     "/v1/hedges:findValid": {
@@ -746,6 +778,34 @@
         "threshold",
         "hedgeInstrument",
         "ratio"
+      ]
+    },
+    "hedgeCreateHedgeRequest": {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string",
+          "title": "복사할 헷지 리소스 이름 (예: hedges/1)"
+        },
+        "sourceFundCode": {
+          "type": "string",
+          "description": "새 헷지의 소스(원주문) 펀드 코드 — template 의 포트폴리오에 등록된 펀드여야 한다."
+        },
+        "sourceSymbol": {
+          "type": "string",
+          "title": "새 헷지의 소스 종목 심볼 (체결 감시 대상)"
+        },
+        "hedgeRatio": {
+          "type": "number",
+          "format": "double",
+          "description": "헷지 비율 (소스 1주당 헷지 수량, 부호가 헷지 방향 — 예: 0.0004 = 2500주당 1계약). 0 이 아닌 유한한 값.\ntemplate 이 고정 비율 방식(DIRECT·DIRECT_FUTURE_RESOLVE)일 때만 쓰이고, 미지정이면 template 의 비율을 쓴다.\n자동 비율 방식(UNIT_DELTA_AUTO_RATIO·ETF 분해)은 새 소스 종목 기준으로 다시 계산하므로 쓰이지 않는다."
+        }
+      },
+      "description": "CreateHedge 요청 — 기존 Hedge 를 복사해 만든다.",
+      "required": [
+        "template",
+        "sourceFundCode",
+        "sourceSymbol"
       ]
     },
     "hedgeDirectHedge": {

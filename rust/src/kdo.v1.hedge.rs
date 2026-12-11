@@ -304,6 +304,25 @@ pub struct ListHedgesResponse {
     #[prost(string, tag="2")]
     pub next_page_token: ::prost::alloc::string::String,
 }
+/// CreateHedge 요청 — 기존 Hedge 를 복사해 만든다.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CreateHedgeRequest {
+    /// 복사할 헷지 리소스 이름 (예: hedges/1)
+    #[prost(string, tag="2")]
+    pub template: ::prost::alloc::string::String,
+    /// 새 헷지의 소스(원주문) 펀드 코드 — template 의 포트폴리오에 등록된 펀드여야 한다.
+    #[prost(string, tag="3")]
+    pub source_fund_code: ::prost::alloc::string::String,
+    /// 새 헷지의 소스 종목 심볼 (체결 감시 대상)
+    #[prost(string, tag="4")]
+    pub source_symbol: ::prost::alloc::string::String,
+    /// 헷지 비율 (소스 1주당 헷지 수량, 부호가 헷지 방향 — 예: 0.0004 = 2500주당 1계약). 0 이 아닌 유한한 값.
+    /// template 이 고정 비율 방식(DIRECT·DIRECT_FUTURE_RESOLVE)일 때만 쓰이고, 미지정이면 template 의 비율을 쓴다.
+    /// 자동 비율 방식(UNIT_DELTA_AUTO_RATIO·ETF 분해)은 새 소스 종목 기준으로 다시 계산하므로 쓰이지 않는다.
+    #[prost(double, optional, tag="5")]
+    pub hedge_ratio: ::core::option::Option<f64>,
+}
 /// UpdateHedge 요청
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

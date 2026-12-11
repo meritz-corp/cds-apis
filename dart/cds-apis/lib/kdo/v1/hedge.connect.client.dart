@@ -141,6 +141,28 @@ extension type HedgeServiceClient (connect.Transport _transport) {
     );
   }
 
+  /// Hedge 생성 — 기존 Hedge(template)를 복사해 소스 펀드·소스 종목(필요하면 헷지 비율)만 바꾼다.
+  /// 포트폴리오·헷지 방식·헷지 대상(종목·기초자산·월물)·실행 설정·is_active·is_valid 는 template 과 같다.
+  /// 만든 뒤 서버 헷지 런타임을 다시 올려 바로 반영한다. 반영이 실패하면 만든 행을 지우고 에러를 돌려준다.
+  /// template 의 포트폴리오 헷지가 이 서버에서 돌지 않으면(그 포트폴리오에 이 서버 소유 enabled ETF LP 가 없음) FAILED_PRECONDITION,
+  /// 같은 소스 펀드·종목에 활성 Hedge 가 이미 있으면 ALREADY_EXISTS.
+  Future<kdov1hedge.Hedge> createHedge(
+    kdov1hedge.CreateHedgeRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.HedgeService.createHedge,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
   /// Hedge 수정
   /// update_mask 로 지정한 필드만 갱신. hedge_method/hedge_ratio/resolve_hedge_symbol/create_time 등은 갱신 불가.
   /// 변경은 DB+서버 런타임(재로드·재resolve, 발주 경로)까지 즉시 반영.

@@ -231,6 +231,157 @@ impl<'de> serde::Deserialize<'de> for CreateHedgeGroupRequest {
         deserializer.deserialize_struct("kdo.v1.hedge.CreateHedgeGroupRequest", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for CreateHedgeRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.hedge.CreateHedgeRequest", len)?;
+        if true {
+            struct_ser.serialize_field("template", &self.template)?;
+        }
+        if true {
+            struct_ser.serialize_field("source_fund_code", &self.source_fund_code)?;
+        }
+        if true {
+            struct_ser.serialize_field("source_symbol", &self.source_symbol)?;
+        }
+        if let Some(v) = self.hedge_ratio.as_ref() {
+            struct_ser.serialize_field("hedge_ratio", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for CreateHedgeRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "template",
+            "source_fund_code",
+            "sourceFundCode",
+            "source_symbol",
+            "sourceSymbol",
+            "hedge_ratio",
+            "hedgeRatio",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Template,
+            SourceFundCode,
+            SourceSymbol,
+            HedgeRatio,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "template" => Ok(GeneratedField::Template),
+                            "sourceFundCode" | "source_fund_code" => Ok(GeneratedField::SourceFundCode),
+                            "sourceSymbol" | "source_symbol" => Ok(GeneratedField::SourceSymbol),
+                            "hedgeRatio" | "hedge_ratio" => Ok(GeneratedField::HedgeRatio),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = CreateHedgeRequest;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.hedge.CreateHedgeRequest")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<CreateHedgeRequest, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut template__ = None;
+                let mut source_fund_code__ = None;
+                let mut source_symbol__ = None;
+                let mut hedge_ratio__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Template => {
+                            if template__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("template"));
+                            }
+                            template__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::SourceFundCode => {
+                            if source_fund_code__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sourceFundCode"));
+                            }
+                            source_fund_code__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::SourceSymbol => {
+                            if source_symbol__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sourceSymbol"));
+                            }
+                            source_symbol__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::HedgeRatio => {
+                            if hedge_ratio__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("hedgeRatio"));
+                            }
+                            hedge_ratio__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(CreateHedgeRequest {
+                    template: template__.unwrap_or_default(),
+                    source_fund_code: source_fund_code__.unwrap_or_default(),
+                    source_symbol: source_symbol__.unwrap_or_default(),
+                    hedge_ratio: hedge_ratio__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.hedge.CreateHedgeRequest", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for DeleteHedgeGroupRequest {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>

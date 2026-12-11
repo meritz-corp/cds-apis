@@ -1370,6 +1370,95 @@ class ListHedgesResponse extends $pb.GeneratedMessage {
   void clearNextPageToken() => $_clearField(2);
 }
 
+/// CreateHedge 요청 — 기존 Hedge 를 복사해 만든다.
+class CreateHedgeRequest extends $pb.GeneratedMessage {
+  factory CreateHedgeRequest({
+    $core.String? template,
+    $core.String? sourceFundCode,
+    $core.String? sourceSymbol,
+    $core.double? hedgeRatio,
+  }) {
+    final result = create();
+    if (template != null) result.template = template;
+    if (sourceFundCode != null) result.sourceFundCode = sourceFundCode;
+    if (sourceSymbol != null) result.sourceSymbol = sourceSymbol;
+    if (hedgeRatio != null) result.hedgeRatio = hedgeRatio;
+    return result;
+  }
+
+  CreateHedgeRequest._();
+
+  factory CreateHedgeRequest.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory CreateHedgeRequest.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'CreateHedgeRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.hedge'), createEmptyInstance: create)
+    ..aOS(2, _omitFieldNames ? '' : 'template')
+    ..aOS(3, _omitFieldNames ? '' : 'sourceFundCode')
+    ..aOS(4, _omitFieldNames ? '' : 'sourceSymbol')
+    ..a<$core.double>(5, _omitFieldNames ? '' : 'hedgeRatio', $pb.PbFieldType.OD)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateHedgeRequest clone() => CreateHedgeRequest()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  CreateHedgeRequest copyWith(void Function(CreateHedgeRequest) updates) => super.copyWith((message) => updates(message as CreateHedgeRequest)) as CreateHedgeRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static CreateHedgeRequest create() => CreateHedgeRequest._();
+  @$core.override
+  CreateHedgeRequest createEmptyInstance() => create();
+  static $pb.PbList<CreateHedgeRequest> createRepeated() => $pb.PbList<CreateHedgeRequest>();
+  @$core.pragma('dart2js:noInline')
+  static CreateHedgeRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<CreateHedgeRequest>(create);
+  static CreateHedgeRequest? _defaultInstance;
+
+  /// 복사할 헷지 리소스 이름 (예: hedges/1)
+  @$pb.TagNumber(2)
+  $core.String get template => $_getSZ(0);
+  @$pb.TagNumber(2)
+  set template($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTemplate() => $_has(0);
+  @$pb.TagNumber(2)
+  void clearTemplate() => $_clearField(2);
+
+  /// 새 헷지의 소스(원주문) 펀드 코드 — template 의 포트폴리오에 등록된 펀드여야 한다.
+  @$pb.TagNumber(3)
+  $core.String get sourceFundCode => $_getSZ(1);
+  @$pb.TagNumber(3)
+  set sourceFundCode($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSourceFundCode() => $_has(1);
+  @$pb.TagNumber(3)
+  void clearSourceFundCode() => $_clearField(3);
+
+  /// 새 헷지의 소스 종목 심볼 (체결 감시 대상)
+  @$pb.TagNumber(4)
+  $core.String get sourceSymbol => $_getSZ(2);
+  @$pb.TagNumber(4)
+  set sourceSymbol($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(4)
+  $core.bool hasSourceSymbol() => $_has(2);
+  @$pb.TagNumber(4)
+  void clearSourceSymbol() => $_clearField(4);
+
+  /// 헷지 비율 (소스 1주당 헷지 수량, 부호가 헷지 방향 — 예: 0.0004 = 2500주당 1계약). 0 이 아닌 유한한 값.
+  /// template 이 고정 비율 방식(DIRECT·DIRECT_FUTURE_RESOLVE)일 때만 쓰이고, 미지정이면 template 의 비율을 쓴다.
+  /// 자동 비율 방식(UNIT_DELTA_AUTO_RATIO·ETF 분해)은 새 소스 종목 기준으로 다시 계산하므로 쓰이지 않는다.
+  @$pb.TagNumber(5)
+  $core.double get hedgeRatio => $_getN(3);
+  @$pb.TagNumber(5)
+  set hedgeRatio($core.double value) => $_setDouble(3, value);
+  @$pb.TagNumber(5)
+  $core.bool hasHedgeRatio() => $_has(3);
+  @$pb.TagNumber(5)
+  void clearHedgeRatio() => $_clearField(5);
+}
+
 /// UpdateHedge 요청
 class UpdateHedgeRequest extends $pb.GeneratedMessage {
   factory UpdateHedgeRequest({

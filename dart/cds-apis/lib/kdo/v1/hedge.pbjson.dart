@@ -413,6 +413,32 @@ final $typed_data.Uint8List listHedgesResponseDescriptor = $convert.base64Decode
     'ChJMaXN0SGVkZ2VzUmVzcG9uc2USKwoGaGVkZ2VzGAEgAygLMhMua2RvLnYxLmhlZGdlLkhlZG'
     'dlUgZoZWRnZXMSJgoPbmV4dF9wYWdlX3Rva2VuGAIgASgJUg1uZXh0UGFnZVRva2Vu');
 
+@$core.Deprecated('Use createHedgeRequestDescriptor instead')
+const CreateHedgeRequest$json = {
+  '1': 'CreateHedgeRequest',
+  '2': [
+    {'1': 'template', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'template'},
+    {'1': 'source_fund_code', '3': 3, '4': 1, '5': 9, '8': {}, '10': 'sourceFundCode'},
+    {'1': 'source_symbol', '3': 4, '4': 1, '5': 9, '8': {}, '10': 'sourceSymbol'},
+    {'1': 'hedge_ratio', '3': 5, '4': 1, '5': 1, '9': 0, '10': 'hedgeRatio', '17': true},
+  ],
+  '8': [
+    {'1': '_hedge_ratio'},
+  ],
+  '9': [
+    {'1': 1, '2': 2},
+  ],
+  '10': ['hedge'],
+};
+
+/// Descriptor for `CreateHedgeRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List createHedgeRequestDescriptor = $convert.base64Decode(
+    'ChJDcmVhdGVIZWRnZVJlcXVlc3QSOgoIdGVtcGxhdGUYAiABKAlCHuJBAQL6QRcKFWtkby5jZH'
+    'NhcGlzLnh5ei9IZWRnZVIIdGVtcGxhdGUSLgoQc291cmNlX2Z1bmRfY29kZRgDIAEoCUIE4kEB'
+    'AlIOc291cmNlRnVuZENvZGUSKQoNc291cmNlX3N5bWJvbBgEIAEoCUIE4kEBAlIMc291cmNlU3'
+    'ltYm9sEiQKC2hlZGdlX3JhdGlvGAUgASgBSABSCmhlZGdlUmF0aW+IAQFCDgoMX2hlZGdlX3Jh'
+    'dGlvSgQIARACUgVoZWRnZQ==');
+
 @$core.Deprecated('Use updateHedgeRequestDescriptor instead')
 const UpdateHedgeRequest$json = {
   '1': 'UpdateHedgeRequest',
