@@ -251,6 +251,7 @@ const PairV2Entry$json = {
     {'1': 'price_source', '3': 5, '4': 1, '5': 14, '6': '.kdo.v1.common.RelativePriceSource', '10': 'priceSource'},
     {'1': 'tp_code', '3': 6, '4': 1, '5': 14, '6': '.kdo.v1.hedge.OrderTpCode', '10': 'tpCode'},
     {'1': 'program_trading', '3': 8, '4': 1, '5': 14, '6': '.kdo.v1.common.ProgramTrading', '9': 0, '10': 'programTrading', '17': true},
+    {'1': 'basket', '3': 9, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2Basket', '10': 'basket'},
   ],
   '8': [
     {'1': '_program_trading'},
@@ -269,8 +270,85 @@ final $typed_data.Uint8List pairV2EntryDescriptor = $convert.base64Decode(
     'oMcHJpY2Vfc291cmNlGAUgASgOMiIua2RvLnYxLmNvbW1vbi5SZWxhdGl2ZVByaWNlU291cmNl'
     'UgtwcmljZVNvdXJjZRIyCgd0cF9jb2RlGAYgASgOMhkua2RvLnYxLmhlZGdlLk9yZGVyVHBDb2'
     'RlUgZ0cENvZGUSSwoPcHJvZ3JhbV90cmFkaW5nGAggASgOMh0ua2RvLnYxLmNvbW1vbi5Qcm9n'
-    'cmFtVHJhZGluZ0gAUg5wcm9ncmFtVHJhZGluZ4gBAUISChBfcHJvZ3JhbV90cmFkaW5nSgQIBx'
-    'AIUhlwcm9ncmFtX3RyYWRpbmdfdHlwZV9jb2Rl');
+    'cmFtVHJhZGluZ0gAUg5wcm9ncmFtVHJhZGluZ4gBARI0CgZiYXNrZXQYCSABKAsyHC5rZG8udj'
+    'EucGFpcl92Mi5QYWlyVjJCYXNrZXRSBmJhc2tldEISChBfcHJvZ3JhbV90cmFkaW5nSgQIBxAI'
+    'Uhlwcm9ncmFtX3RyYWRpbmdfdHlwZV9jb2Rl');
+
+@$core.Deprecated('Use pairV2BasketDescriptor instead')
+const PairV2Basket$json = {
+  '1': 'PairV2Basket',
+  '2': [
+    {'1': 'source_etf', '3': 1, '4': 1, '5': 9, '10': 'sourceEtf'},
+    {'1': 'items', '3': 2, '4': 3, '5': 11, '6': '.kdo.v1.pair_v2.PairV2BasketItem', '10': 'items'},
+    {'1': 'loaded_at', '3': 3, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'loadedAt'},
+  ],
+};
+
+/// Descriptor for `PairV2Basket`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2BasketDescriptor = $convert.base64Decode(
+    'CgxQYWlyVjJCYXNrZXQSHQoKc291cmNlX2V0ZhgBIAEoCVIJc291cmNlRXRmEjYKBWl0ZW1zGA'
+    'IgAygLMiAua2RvLnYxLnBhaXJfdjIuUGFpclYyQmFza2V0SXRlbVIFaXRlbXMSNwoJbG9hZGVk'
+    'X2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIIbG9hZGVkQXQ=');
+
+@$core.Deprecated('Use pairV2BasketItemDescriptor instead')
+const PairV2BasketItem$json = {
+  '1': 'PairV2BasketItem',
+  '2': [
+    {'1': 'symbol', '3': 1, '4': 1, '5': 9, '10': 'symbol'},
+    {'1': 'unit_quantity', '3': 2, '4': 1, '5': 1, '10': 'unitQuantity'},
+    {'1': 'held', '3': 3, '4': 1, '5': 8, '10': 'held'},
+  ],
+};
+
+/// Descriptor for `PairV2BasketItem`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2BasketItemDescriptor = $convert.base64Decode(
+    'ChBQYWlyVjJCYXNrZXRJdGVtEhYKBnN5bWJvbBgBIAEoCVIGc3ltYm9sEiMKDXVuaXRfcXVhbn'
+    'RpdHkYAiABKAFSDHVuaXRRdWFudGl0eRISCgRoZWxkGAMgASgIUgRoZWxk');
+
+@$core.Deprecated('Use pairV2BasketExcludedItemDescriptor instead')
+const PairV2BasketExcludedItem$json = {
+  '1': 'PairV2BasketExcludedItem',
+  '2': [
+    {'1': 'symbol', '3': 1, '4': 1, '5': 9, '10': 'symbol'},
+    {'1': 'reason', '3': 2, '4': 1, '5': 9, '10': 'reason'},
+  ],
+};
+
+/// Descriptor for `PairV2BasketExcludedItem`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2BasketExcludedItemDescriptor = $convert.base64Decode(
+    'ChhQYWlyVjJCYXNrZXRFeGNsdWRlZEl0ZW0SFgoGc3ltYm9sGAEgASgJUgZzeW1ib2wSFgoGcm'
+    'Vhc29uGAIgASgJUgZyZWFzb24=');
+
+@$core.Deprecated('Use pairV2BasketItemStateDescriptor instead')
+const PairV2BasketItemState$json = {
+  '1': 'PairV2BasketItemState',
+  '2': [
+    {'1': 'symbol', '3': 1, '4': 1, '5': 9, '10': 'symbol'},
+    {'1': 'unit_quantity', '3': 2, '4': 1, '5': 1, '10': 'unitQuantity'},
+    {'1': 'held', '3': 3, '4': 1, '5': 8, '10': 'held'},
+    {'1': 'continuous', '3': 4, '4': 1, '5': 8, '10': 'continuous'},
+    {'1': 'session', '3': 5, '4': 1, '5': 9, '10': 'session'},
+    {'1': 'target_quantity', '3': 6, '4': 1, '5': 3, '10': 'targetQuantity'},
+    {'1': 'filled_quantity', '3': 7, '4': 1, '5': 3, '10': 'filledQuantity'},
+    {'1': 'live_quantity', '3': 8, '4': 1, '5': 3, '10': 'liveQuantity'},
+    {'1': 'next_round_quantity', '3': 9, '4': 1, '5': 3, '9': 0, '10': 'nextRoundQuantity', '17': true},
+    {'1': 'last_rejection', '3': 10, '4': 1, '5': 9, '10': 'lastRejection'},
+  ],
+  '8': [
+    {'1': '_next_round_quantity'},
+  ],
+};
+
+/// Descriptor for `PairV2BasketItemState`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2BasketItemStateDescriptor = $convert.base64Decode(
+    'ChVQYWlyVjJCYXNrZXRJdGVtU3RhdGUSFgoGc3ltYm9sGAEgASgJUgZzeW1ib2wSIwoNdW5pdF'
+    '9xdWFudGl0eRgCIAEoAVIMdW5pdFF1YW50aXR5EhIKBGhlbGQYAyABKAhSBGhlbGQSHgoKY29u'
+    'dGludW91cxgEIAEoCFIKY29udGludW91cxIYCgdzZXNzaW9uGAUgASgJUgdzZXNzaW9uEicKD3'
+    'RhcmdldF9xdWFudGl0eRgGIAEoA1IOdGFyZ2V0UXVhbnRpdHkSJwoPZmlsbGVkX3F1YW50aXR5'
+    'GAcgASgDUg5maWxsZWRRdWFudGl0eRIjCg1saXZlX3F1YW50aXR5GAggASgDUgxsaXZlUXVhbn'
+    'RpdHkSMwoTbmV4dF9yb3VuZF9xdWFudGl0eRgJIAEoA0gAUhFuZXh0Um91bmRRdWFudGl0eYgB'
+    'ARIlCg5sYXN0X3JlamVjdGlvbhgKIAEoCVINbGFzdFJlamVjdGlvbkIWChRfbmV4dF9yb3VuZF'
+    '9xdWFudGl0eQ==');
 
 @$core.Deprecated('Use pairV2PricingDescriptor instead')
 const PairV2Pricing$json = {
@@ -280,6 +358,7 @@ const PairV2Pricing$json = {
     {'1': 'index_tracking', '3': 2, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2IndexTrackingPricing', '9': 0, '10': 'indexTracking'},
     {'1': 'leverage_future', '3': 3, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2LeverageFuturePricing', '9': 0, '10': 'leverageFuture'},
     {'1': 'pdf_decompose', '3': 4, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2PdfDecomposePricing', '9': 0, '10': 'pdfDecompose'},
+    {'1': 'future_spot', '3': 5, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2FutureSpotPricing', '9': 0, '10': 'futureSpot'},
   ],
   '8': [
     {'1': 'kind'},
@@ -294,7 +373,8 @@ final $typed_data.Uint8List pairV2PricingDescriptor = $convert.base64Decode(
     '9sZXZlcmFnZV9mdXR1cmUYAyABKAsyKy5rZG8udjEucGFpcl92Mi5QYWlyVjJMZXZlcmFnZUZ1'
     'dHVyZVByaWNpbmdIAFIObGV2ZXJhZ2VGdXR1cmUSUAoNcGRmX2RlY29tcG9zZRgEIAEoCzIpLm'
     'tkby52MS5wYWlyX3YyLlBhaXJWMlBkZkRlY29tcG9zZVByaWNpbmdIAFIMcGRmRGVjb21wb3Nl'
-    'QgYKBGtpbmQ=');
+    'EkoKC2Z1dHVyZV9zcG90GAUgASgLMicua2RvLnYxLnBhaXJfdjIuUGFpclYyRnV0dXJlU3BvdF'
+    'ByaWNpbmdIAFIKZnV0dXJlU3BvdEIGCgRraW5k');
 
 @$core.Deprecated('Use pairV2LinearPricingDescriptor instead')
 const PairV2LinearPricing$json = {
@@ -345,6 +425,15 @@ const PairV2PdfDecomposePricing$json = {
 /// Descriptor for `PairV2PdfDecomposePricing`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List pairV2PdfDecomposePricingDescriptor = $convert.base64Decode(
     'ChlQYWlyVjJQZGZEZWNvbXBvc2VQcmljaW5n');
+
+@$core.Deprecated('Use pairV2FutureSpotPricingDescriptor instead')
+const PairV2FutureSpotPricing$json = {
+  '1': 'PairV2FutureSpotPricing',
+};
+
+/// Descriptor for `PairV2FutureSpotPricing`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2FutureSpotPricingDescriptor = $convert.base64Decode(
+    'ChdQYWlyVjJGdXR1cmVTcG90UHJpY2luZw==');
 
 @$core.Deprecated('Use pairV2SpreadTypeDescriptor instead')
 const PairV2SpreadType$json = {
@@ -556,6 +645,9 @@ const PairV2ExecutionLog$json = {
     {'1': 'trigger_to_counter_submit_us', '3': 12, '4': 1, '5': 3, '10': 'triggerToCounterSubmitUs'},
     {'1': 'dispatched_at', '3': 13, '4': 1, '5': 11, '6': '.google.protobuf.Timestamp', '10': 'dispatchedAt'},
     {'1': 'detail', '3': 14, '4': 1, '5': 9, '9': 4, '10': 'detail', '17': true},
+    {'1': 'basket_order_count', '3': 21, '4': 1, '5': 13, '10': 'basketOrderCount'},
+    {'1': 'basket_amount', '3': 22, '4': 1, '5': 1, '10': 'basketAmount'},
+    {'1': 'basket_skipped_count', '3': 23, '4': 1, '5': 13, '10': 'basketSkippedCount'},
   ],
   '8': [
     {'1': '_base_order_id'},
@@ -584,9 +676,11 @@ final $typed_data.Uint8List pairV2ExecutionLogDescriptor = $convert.base64Decode
     '1pdF91cxgLIAEoA1IVdHJpZ2dlclRvQmFzZVN1Ym1pdFVzEj4KHHRyaWdnZXJfdG9fY291bnRl'
     'cl9zdWJtaXRfdXMYDCABKANSGHRyaWdnZXJUb0NvdW50ZXJTdWJtaXRVcxI/Cg1kaXNwYXRjaG'
     'VkX2F0GA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcFIMZGlzcGF0Y2hlZEF0EhsK'
-    'BmRldGFpbBgOIAEoCUgEUgZkZXRhaWyIAQFCEAoOX2Jhc2Vfb3JkZXJfaWRCEwoRX2NvdW50ZX'
-    'Jfb3JkZXJfaWRCGgoYX2Jhc2VfYXZlcmFnZV9maWxsX3ByaWNlQh0KG19jb3VudGVyX2F2ZXJh'
-    'Z2VfZmlsbF9wcmljZUIJCgdfZGV0YWls');
+    'BmRldGFpbBgOIAEoCUgEUgZkZXRhaWyIAQESLAoSYmFza2V0X29yZGVyX2NvdW50GBUgASgNUh'
+    'BiYXNrZXRPcmRlckNvdW50EiMKDWJhc2tldF9hbW91bnQYFiABKAFSDGJhc2tldEFtb3VudBIw'
+    'ChRiYXNrZXRfc2tpcHBlZF9jb3VudBgXIAEoDVISYmFza2V0U2tpcHBlZENvdW50QhAKDl9iYX'
+    'NlX29yZGVyX2lkQhMKEV9jb3VudGVyX29yZGVyX2lkQhoKGF9iYXNlX2F2ZXJhZ2VfZmlsbF9w'
+    'cmljZUIdChtfY291bnRlcl9hdmVyYWdlX2ZpbGxfcHJpY2VCCQoHX2RldGFpbA==');
 
 @$core.Deprecated('Use listPairV2ExecutionLogsRequestDescriptor instead')
 const ListPairV2ExecutionLogsRequest$json = {
@@ -876,6 +970,10 @@ const PairV2StatusUpdate$json = {
     {'1': 'last_launch_error', '3': 11, '4': 1, '5': 9, '9': 4, '10': 'lastLaunchError', '17': true},
     {'1': 'base_next_round_quantity', '3': 12, '4': 1, '5': 3, '9': 5, '10': 'baseNextRoundQuantity', '17': true},
     {'1': 'counter_next_round_quantity', '3': 13, '4': 1, '5': 3, '9': 6, '10': 'counterNextRoundQuantity', '17': true},
+    {'1': 'non_continuous_symbols', '3': 14, '4': 3, '5': 9, '10': 'nonContinuousSymbols'},
+    {'1': 'held_count', '3': 15, '4': 1, '5': 13, '10': 'heldCount'},
+    {'1': 'held_amount_pct', '3': 16, '4': 1, '5': 1, '9': 7, '10': 'heldAmountPct', '17': true},
+    {'1': 'basket_index', '3': 17, '4': 1, '5': 1, '9': 8, '10': 'basketIndex', '17': true},
   ],
   '8': [
     {'1': '_current_spread'},
@@ -885,6 +983,8 @@ const PairV2StatusUpdate$json = {
     {'1': '_last_launch_error'},
     {'1': '_base_next_round_quantity'},
     {'1': '_counter_next_round_quantity'},
+    {'1': '_held_amount_pct'},
+    {'1': '_basket_index'},
   ],
 };
 
@@ -902,10 +1002,14 @@ final $typed_data.Uint8List pairV2StatusUpdateDescriptor = $convert.base64Decode
     'ogASgIUhNtYW51YWxMYXVuY2hQZW5kaW5nEi8KEWxhc3RfbGF1bmNoX2Vycm9yGAsgASgJSARS'
     'D2xhc3RMYXVuY2hFcnJvcogBARI8ChhiYXNlX25leHRfcm91bmRfcXVhbnRpdHkYDCABKANIBV'
     'IVYmFzZU5leHRSb3VuZFF1YW50aXR5iAEBEkIKG2NvdW50ZXJfbmV4dF9yb3VuZF9xdWFudGl0'
-    'eRgNIAEoA0gGUhhjb3VudGVyTmV4dFJvdW5kUXVhbnRpdHmIAQFCEQoPX2N1cnJlbnRfc3ByZW'
-    'FkQhQKEl9iYXNlX3RvcF9xdWFudGl0eUIXChVfY291bnRlcl90b3BfcXVhbnRpdHlCGQoXX3By'
-    'ZXZpb3VzX2ZpbGxfcmF0ZV9wY3RCFAoSX2xhc3RfbGF1bmNoX2Vycm9yQhsKGV9iYXNlX25leH'
-    'Rfcm91bmRfcXVhbnRpdHlCHgocX2NvdW50ZXJfbmV4dF9yb3VuZF9xdWFudGl0eQ==');
+    'eRgNIAEoA0gGUhhjb3VudGVyTmV4dFJvdW5kUXVhbnRpdHmIAQESNAoWbm9uX2NvbnRpbnVvdX'
+    'Nfc3ltYm9scxgOIAMoCVIUbm9uQ29udGludW91c1N5bWJvbHMSHQoKaGVsZF9jb3VudBgPIAEo'
+    'DVIJaGVsZENvdW50EisKD2hlbGRfYW1vdW50X3BjdBgQIAEoAUgHUg1oZWxkQW1vdW50UGN0iA'
+    'EBEiYKDGJhc2tldF9pbmRleBgRIAEoAUgIUgtiYXNrZXRJbmRleIgBAUIRCg9fY3VycmVudF9z'
+    'cHJlYWRCFAoSX2Jhc2VfdG9wX3F1YW50aXR5QhcKFV9jb3VudGVyX3RvcF9xdWFudGl0eUIZCh'
+    'dfcHJldmlvdXNfZmlsbF9yYXRlX3BjdEIUChJfbGFzdF9sYXVuY2hfZXJyb3JCGwoZX2Jhc2Vf'
+    'bmV4dF9yb3VuZF9xdWFudGl0eUIeChxfY291bnRlcl9uZXh0X3JvdW5kX3F1YW50aXR5QhIKEF'
+    '9oZWxkX2Ftb3VudF9wY3RCDwoNX2Jhc2tldF9pbmRleA==');
 
 @$core.Deprecated('Use pairV2OrderDescriptor instead')
 const PairV2Order$json = {
@@ -1003,6 +1107,7 @@ const PairV2LegSummary$json = {
     {'1': 'filled_amount', '3': 7, '4': 1, '5': 3, '10': 'filledAmount'},
     {'1': 'remaining_amount', '3': 9, '4': 1, '5': 3, '10': 'remainingAmount'},
     {'1': 'auto_cancelled_quantity', '3': 10, '4': 1, '5': 3, '10': 'autoCancelledQuantity'},
+    {'1': 'ordered_amount', '3': 11, '4': 1, '5': 3, '10': 'orderedAmount'},
   ],
   '9': [
     {'1': 8, '2': 9},
@@ -1019,7 +1124,8 @@ final $typed_data.Uint8List pairV2LegSummaryDescriptor = $convert.base64Decode(
     'LAoSYXZlcmFnZV9maWxsX3ByaWNlGAYgASgJUhBhdmVyYWdlRmlsbFByaWNlEiMKDWZpbGxlZF'
     '9hbW91bnQYByABKANSDGZpbGxlZEFtb3VudBIpChByZW1haW5pbmdfYW1vdW50GAkgASgDUg9y'
     'ZW1haW5pbmdBbW91bnQSNgoXYXV0b19jYW5jZWxsZWRfcXVhbnRpdHkYCiABKANSFWF1dG9DYW'
-    '5jZWxsZWRRdWFudGl0eUoECAgQCVIPcmVmZXJlbmNlX3ByaWNl');
+    '5jZWxsZWRRdWFudGl0eRIlCg5vcmRlcmVkX2Ftb3VudBgLIAEoA1INb3JkZXJlZEFtb3VudEoE'
+    'CAgQCVIPcmVmZXJlbmNlX3ByaWNl');
 
 @$core.Deprecated('Use getPairV2OrderSummaryRequestDescriptor instead')
 const GetPairV2OrderSummaryRequest$json = {
@@ -1058,4 +1164,79 @@ final $typed_data.Uint8List getPairV2OrderSummaryResponseDescriptor = $convert.b
     'BhaXJfdjIuUGFpclYyTGVnU3VtbWFyeVIEbGVncxIhCgxsYXVuY2hfY291bnQYAiABKA1SC2xh'
     'dW5jaENvdW50EigKDWZpbGxlZF9zcHJlYWQYAyABKAFIAFIMZmlsbGVkU3ByZWFkiAEBQhAKDl'
     '9maWxsZWRfc3ByZWFk');
+
+@$core.Deprecated('Use previewPairV2BasketRequestDescriptor instead')
+const PreviewPairV2BasketRequest$json = {
+  '1': 'PreviewPairV2BasketRequest',
+  '2': [
+    {'1': 'source_etf', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'sourceEtf'},
+    {'1': 'future', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'future'},
+  ],
+};
+
+/// Descriptor for `PreviewPairV2BasketRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List previewPairV2BasketRequestDescriptor = $convert.base64Decode(
+    'ChpQcmV2aWV3UGFpclYyQmFza2V0UmVxdWVzdBIjCgpzb3VyY2VfZXRmGAEgASgJQgTiQQECUg'
+    'lzb3VyY2VFdGYSHAoGZnV0dXJlGAIgASgJQgTiQQECUgZmdXR1cmU=');
+
+@$core.Deprecated('Use previewPairV2BasketResponseDescriptor instead')
+const PreviewPairV2BasketResponse$json = {
+  '1': 'PreviewPairV2BasketResponse',
+  '2': [
+    {'1': 'basket', '3': 1, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2Basket', '10': 'basket'},
+    {'1': 'basket_amount_per_unit', '3': 2, '4': 1, '5': 1, '10': 'basketAmountPerUnit'},
+    {'1': 'future_amount_per_unit', '3': 3, '4': 1, '5': 1, '10': 'futureAmountPerUnit'},
+    {'1': 'excluded', '3': 4, '4': 3, '5': 11, '6': '.kdo.v1.pair_v2.PairV2BasketExcludedItem', '10': 'excluded'},
+  ],
+};
+
+/// Descriptor for `PreviewPairV2BasketResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List previewPairV2BasketResponseDescriptor = $convert.base64Decode(
+    'ChtQcmV2aWV3UGFpclYyQmFza2V0UmVzcG9uc2USNAoGYmFza2V0GAEgASgLMhwua2RvLnYxLn'
+    'BhaXJfdjIuUGFpclYyQmFza2V0UgZiYXNrZXQSMwoWYmFza2V0X2Ftb3VudF9wZXJfdW5pdBgC'
+    'IAEoAVITYmFza2V0QW1vdW50UGVyVW5pdBIzChZmdXR1cmVfYW1vdW50X3Blcl91bml0GAMgAS'
+    'gBUhNmdXR1cmVBbW91bnRQZXJVbml0EkQKCGV4Y2x1ZGVkGAQgAygLMigua2RvLnYxLnBhaXJf'
+    'djIuUGFpclYyQmFza2V0RXhjbHVkZWRJdGVtUghleGNsdWRlZA==');
+
+@$core.Deprecated('Use setPairV2BasketHoldRequestDescriptor instead')
+const SetPairV2BasketHoldRequest$json = {
+  '1': 'SetPairV2BasketHoldRequest',
+  '2': [
+    {'1': 'pair_v2', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'pairV2'},
+    {'1': 'symbols', '3': 2, '4': 3, '5': 9, '10': 'symbols'},
+    {'1': 'held', '3': 3, '4': 1, '5': 8, '10': 'held'},
+  ],
+};
+
+/// Descriptor for `SetPairV2BasketHoldRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List setPairV2BasketHoldRequestDescriptor = $convert.base64Decode(
+    'ChpTZXRQYWlyVjJCYXNrZXRIb2xkUmVxdWVzdBI4CgdwYWlyX3YyGAEgASgJQh/iQQEC+kEYCh'
+    'ZrZG8uY2RzYXBpcy54eXovUGFpclYyUgZwYWlyVjISGAoHc3ltYm9scxgCIAMoCVIHc3ltYm9s'
+    'cxISCgRoZWxkGAMgASgIUgRoZWxk');
+
+@$core.Deprecated('Use listPairV2BasketItemsRequestDescriptor instead')
+const ListPairV2BasketItemsRequest$json = {
+  '1': 'ListPairV2BasketItemsRequest',
+  '2': [
+    {'1': 'pair_v2', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'pairV2'},
+  ],
+};
+
+/// Descriptor for `ListPairV2BasketItemsRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listPairV2BasketItemsRequestDescriptor = $convert.base64Decode(
+    'ChxMaXN0UGFpclYyQmFza2V0SXRlbXNSZXF1ZXN0EjgKB3BhaXJfdjIYASABKAlCH+JBAQL6QR'
+    'gKFmtkby5jZHNhcGlzLnh5ei9QYWlyVjJSBnBhaXJWMg==');
+
+@$core.Deprecated('Use listPairV2BasketItemsResponseDescriptor instead')
+const ListPairV2BasketItemsResponse$json = {
+  '1': 'ListPairV2BasketItemsResponse',
+  '2': [
+    {'1': 'items', '3': 1, '4': 3, '5': 11, '6': '.kdo.v1.pair_v2.PairV2BasketItemState', '10': 'items'},
+  ],
+};
+
+/// Descriptor for `ListPairV2BasketItemsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List listPairV2BasketItemsResponseDescriptor = $convert.base64Decode(
+    'Ch1MaXN0UGFpclYyQmFza2V0SXRlbXNSZXNwb25zZRI7CgVpdGVtcxgBIAMoCzIlLmtkby52MS'
+    '5wYWlyX3YyLlBhaXJWMkJhc2tldEl0ZW1TdGF0ZVIFaXRlbXM=');
 

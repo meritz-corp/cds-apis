@@ -1283,6 +1283,197 @@ impl<'de> serde::Deserialize<'de> for LaunchPairV2OnceResponse {
         deserializer.deserialize_struct("kdo.v1.pair_v2.LaunchPairV2OnceResponse", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for ListPairV2BasketItemsRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.ListPairV2BasketItemsRequest", len)?;
+        if true {
+            struct_ser.serialize_field("pair_v2", &self.pair_v2)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for ListPairV2BasketItemsRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "pair_v2",
+            "pairV2",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            PairV2,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "pairV2" | "pair_v2" => Ok(GeneratedField::PairV2),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = ListPairV2BasketItemsRequest;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.ListPairV2BasketItemsRequest")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<ListPairV2BasketItemsRequest, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut pair_v2__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::PairV2 => {
+                            if pair_v2__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("pairV2"));
+                            }
+                            pair_v2__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(ListPairV2BasketItemsRequest {
+                    pair_v2: pair_v2__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.ListPairV2BasketItemsRequest", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for ListPairV2BasketItemsResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.ListPairV2BasketItemsResponse", len)?;
+        if true {
+            struct_ser.serialize_field("items", &self.items)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for ListPairV2BasketItemsResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "items",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Items,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "items" => Ok(GeneratedField::Items),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = ListPairV2BasketItemsResponse;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.ListPairV2BasketItemsResponse")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<ListPairV2BasketItemsResponse, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut items__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Items => {
+                            if items__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("items"));
+                            }
+                            items__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(ListPairV2BasketItemsResponse {
+                    items: items__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.ListPairV2BasketItemsResponse", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for ListPairV2ExecutionLogsRequest {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -3096,6 +3287,653 @@ impl<'de> serde::Deserialize<'de> for PairV2AmendedOrder {
         deserializer.deserialize_struct("kdo.v1.pair_v2.PairV2AmendedOrder", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for PairV2Basket {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2Basket", len)?;
+        if true {
+            struct_ser.serialize_field("source_etf", &self.source_etf)?;
+        }
+        if true {
+            struct_ser.serialize_field("items", &self.items)?;
+        }
+        if let Some(v) = self.loaded_at.as_ref() {
+            struct_ser.serialize_field("loaded_at", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PairV2Basket {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "source_etf",
+            "sourceEtf",
+            "items",
+            "loaded_at",
+            "loadedAt",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            SourceEtf,
+            Items,
+            LoadedAt,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "sourceEtf" | "source_etf" => Ok(GeneratedField::SourceEtf),
+                            "items" => Ok(GeneratedField::Items),
+                            "loadedAt" | "loaded_at" => Ok(GeneratedField::LoadedAt),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PairV2Basket;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PairV2Basket")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PairV2Basket, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut source_etf__ = None;
+                let mut items__ = None;
+                let mut loaded_at__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::SourceEtf => {
+                            if source_etf__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sourceEtf"));
+                            }
+                            source_etf__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Items => {
+                            if items__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("items"));
+                            }
+                            items__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::LoadedAt => {
+                            if loaded_at__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("loadedAt"));
+                            }
+                            loaded_at__ = map_.next_value()?;
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(PairV2Basket {
+                    source_etf: source_etf__.unwrap_or_default(),
+                    items: items__.unwrap_or_default(),
+                    loaded_at: loaded_at__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PairV2Basket", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for PairV2BasketExcludedItem {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2BasketExcludedItem", len)?;
+        if true {
+            struct_ser.serialize_field("symbol", &self.symbol)?;
+        }
+        if true {
+            struct_ser.serialize_field("reason", &self.reason)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PairV2BasketExcludedItem {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "symbol",
+            "reason",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Symbol,
+            Reason,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "symbol" => Ok(GeneratedField::Symbol),
+                            "reason" => Ok(GeneratedField::Reason),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PairV2BasketExcludedItem;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PairV2BasketExcludedItem")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PairV2BasketExcludedItem, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut symbol__ = None;
+                let mut reason__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Symbol => {
+                            if symbol__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbol"));
+                            }
+                            symbol__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Reason => {
+                            if reason__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("reason"));
+                            }
+                            reason__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(PairV2BasketExcludedItem {
+                    symbol: symbol__.unwrap_or_default(),
+                    reason: reason__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PairV2BasketExcludedItem", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for PairV2BasketItem {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2BasketItem", len)?;
+        if true {
+            struct_ser.serialize_field("symbol", &self.symbol)?;
+        }
+        if true {
+            struct_ser.serialize_field("unit_quantity", &self.unit_quantity)?;
+        }
+        if true {
+            struct_ser.serialize_field("held", &self.held)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "symbol",
+            "unit_quantity",
+            "unitQuantity",
+            "held",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Symbol,
+            UnitQuantity,
+            Held,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "symbol" => Ok(GeneratedField::Symbol),
+                            "unitQuantity" | "unit_quantity" => Ok(GeneratedField::UnitQuantity),
+                            "held" => Ok(GeneratedField::Held),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PairV2BasketItem;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PairV2BasketItem")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PairV2BasketItem, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut symbol__ = None;
+                let mut unit_quantity__ = None;
+                let mut held__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Symbol => {
+                            if symbol__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbol"));
+                            }
+                            symbol__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::UnitQuantity => {
+                            if unit_quantity__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("unitQuantity"));
+                            }
+                            unit_quantity__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Held => {
+                            if held__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("held"));
+                            }
+                            held__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(PairV2BasketItem {
+                    symbol: symbol__.unwrap_or_default(),
+                    unit_quantity: unit_quantity__.unwrap_or_default(),
+                    held: held__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PairV2BasketItem", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for PairV2BasketItemState {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2BasketItemState", len)?;
+        if true {
+            struct_ser.serialize_field("symbol", &self.symbol)?;
+        }
+        if true {
+            struct_ser.serialize_field("unit_quantity", &self.unit_quantity)?;
+        }
+        if true {
+            struct_ser.serialize_field("held", &self.held)?;
+        }
+        if true {
+            struct_ser.serialize_field("continuous", &self.continuous)?;
+        }
+        if true {
+            struct_ser.serialize_field("session", &self.session)?;
+        }
+        if true {
+            #[allow(clippy::needless_borrow)]
+            #[allow(clippy::needless_borrows_for_generic_args)]
+            struct_ser.serialize_field("target_quantity", ToString::to_string(&self.target_quantity).as_str())?;
+        }
+        if true {
+            #[allow(clippy::needless_borrow)]
+            #[allow(clippy::needless_borrows_for_generic_args)]
+            struct_ser.serialize_field("filled_quantity", ToString::to_string(&self.filled_quantity).as_str())?;
+        }
+        if true {
+            #[allow(clippy::needless_borrow)]
+            #[allow(clippy::needless_borrows_for_generic_args)]
+            struct_ser.serialize_field("live_quantity", ToString::to_string(&self.live_quantity).as_str())?;
+        }
+        if let Some(v) = self.next_round_quantity.as_ref() {
+            #[allow(clippy::needless_borrow)]
+            #[allow(clippy::needless_borrows_for_generic_args)]
+            struct_ser.serialize_field("next_round_quantity", ToString::to_string(&v).as_str())?;
+        }
+        if true {
+            struct_ser.serialize_field("last_rejection", &self.last_rejection)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PairV2BasketItemState {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "symbol",
+            "unit_quantity",
+            "unitQuantity",
+            "held",
+            "continuous",
+            "session",
+            "target_quantity",
+            "targetQuantity",
+            "filled_quantity",
+            "filledQuantity",
+            "live_quantity",
+            "liveQuantity",
+            "next_round_quantity",
+            "nextRoundQuantity",
+            "last_rejection",
+            "lastRejection",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Symbol,
+            UnitQuantity,
+            Held,
+            Continuous,
+            Session,
+            TargetQuantity,
+            FilledQuantity,
+            LiveQuantity,
+            NextRoundQuantity,
+            LastRejection,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "symbol" => Ok(GeneratedField::Symbol),
+                            "unitQuantity" | "unit_quantity" => Ok(GeneratedField::UnitQuantity),
+                            "held" => Ok(GeneratedField::Held),
+                            "continuous" => Ok(GeneratedField::Continuous),
+                            "session" => Ok(GeneratedField::Session),
+                            "targetQuantity" | "target_quantity" => Ok(GeneratedField::TargetQuantity),
+                            "filledQuantity" | "filled_quantity" => Ok(GeneratedField::FilledQuantity),
+                            "liveQuantity" | "live_quantity" => Ok(GeneratedField::LiveQuantity),
+                            "nextRoundQuantity" | "next_round_quantity" => Ok(GeneratedField::NextRoundQuantity),
+                            "lastRejection" | "last_rejection" => Ok(GeneratedField::LastRejection),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PairV2BasketItemState;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PairV2BasketItemState")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PairV2BasketItemState, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut symbol__ = None;
+                let mut unit_quantity__ = None;
+                let mut held__ = None;
+                let mut continuous__ = None;
+                let mut session__ = None;
+                let mut target_quantity__ = None;
+                let mut filled_quantity__ = None;
+                let mut live_quantity__ = None;
+                let mut next_round_quantity__ = None;
+                let mut last_rejection__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Symbol => {
+                            if symbol__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbol"));
+                            }
+                            symbol__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::UnitQuantity => {
+                            if unit_quantity__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("unitQuantity"));
+                            }
+                            unit_quantity__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Held => {
+                            if held__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("held"));
+                            }
+                            held__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Continuous => {
+                            if continuous__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("continuous"));
+                            }
+                            continuous__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Session => {
+                            if session__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("session"));
+                            }
+                            session__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::TargetQuantity => {
+                            if target_quantity__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("targetQuantity"));
+                            }
+                            target_quantity__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::FilledQuantity => {
+                            if filled_quantity__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("filledQuantity"));
+                            }
+                            filled_quantity__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::LiveQuantity => {
+                            if live_quantity__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("liveQuantity"));
+                            }
+                            live_quantity__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::NextRoundQuantity => {
+                            if next_round_quantity__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("nextRoundQuantity"));
+                            }
+                            next_round_quantity__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::LastRejection => {
+                            if last_rejection__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("lastRejection"));
+                            }
+                            last_rejection__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(PairV2BasketItemState {
+                    symbol: symbol__.unwrap_or_default(),
+                    unit_quantity: unit_quantity__.unwrap_or_default(),
+                    held: held__.unwrap_or_default(),
+                    continuous: continuous__.unwrap_or_default(),
+                    session: session__.unwrap_or_default(),
+                    target_quantity: target_quantity__.unwrap_or_default(),
+                    filled_quantity: filled_quantity__.unwrap_or_default(),
+                    live_quantity: live_quantity__.unwrap_or_default(),
+                    next_round_quantity: next_round_quantity__,
+                    last_rejection: last_rejection__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PairV2BasketItemState", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for PairV2BlockReason {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -3241,6 +4079,9 @@ impl serde::Serialize for PairV2Entry {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2Entry", len)?;
         if true {
             struct_ser.serialize_field("symbol", &self.symbol)?;
@@ -3273,6 +4114,9 @@ impl serde::Serialize for PairV2Entry {
                 .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
             struct_ser.serialize_field("program_trading", &v)?;
         }
+        if let Some(v) = self.basket.as_ref() {
+            struct_ser.serialize_field("basket", v)?;
+        }
         struct_ser.end()
     }
 }
@@ -3294,6 +4138,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
             "tpCode",
             "program_trading",
             "programTrading",
+            "basket",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -3305,6 +4150,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
             PriceSource,
             TpCode,
             ProgramTrading,
+            Basket,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -3334,6 +4180,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                             "priceSource" | "price_source" => Ok(GeneratedField::PriceSource),
                             "tpCode" | "tp_code" => Ok(GeneratedField::TpCode),
                             "programTrading" | "program_trading" => Ok(GeneratedField::ProgramTrading),
+                            "basket" => Ok(GeneratedField::Basket),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -3360,6 +4207,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                 let mut price_source__ = None;
                 let mut tp_code__ = None;
                 let mut program_trading__ = None;
+                let mut basket__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Symbol => {
@@ -3406,6 +4254,12 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                             }
                             program_trading__ = map_.next_value::<::std::option::Option<super::common::ProgramTrading>>()?.map(|x| x as i32);
                         }
+                        GeneratedField::Basket => {
+                            if basket__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basket"));
+                            }
+                            basket__ = map_.next_value()?;
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -3419,6 +4273,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Entry {
                     price_source: price_source__.unwrap_or_default(),
                     tp_code: tp_code__.unwrap_or_default(),
                     program_trading: program_trading__,
+                    basket: basket__,
                 })
             }
         }
@@ -3433,6 +4288,15 @@ impl serde::Serialize for PairV2ExecutionLog {
     {
         use serde::ser::SerializeStruct;
         let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
         if true {
             len += 1;
         }
@@ -3576,6 +4440,15 @@ impl serde::Serialize for PairV2ExecutionLog {
         if let Some(v) = self.detail.as_ref() {
             struct_ser.serialize_field("detail", v)?;
         }
+        if true {
+            struct_ser.serialize_field("basket_order_count", &self.basket_order_count)?;
+        }
+        if true {
+            struct_ser.serialize_field("basket_amount", &self.basket_amount)?;
+        }
+        if true {
+            struct_ser.serialize_field("basket_skipped_count", &self.basket_skipped_count)?;
+        }
         struct_ser.end()
     }
 }
@@ -3623,6 +4496,12 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionLog {
             "dispatched_at",
             "dispatchedAt",
             "detail",
+            "basket_order_count",
+            "basketOrderCount",
+            "basket_amount",
+            "basketAmount",
+            "basket_skipped_count",
+            "basketSkippedCount",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -3647,6 +4526,9 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionLog {
             TriggerToCounterSubmitUs,
             DispatchedAt,
             Detail,
+            BasketOrderCount,
+            BasketAmount,
+            BasketSkippedCount,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -3689,6 +4571,9 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionLog {
                             "triggerToCounterSubmitUs" | "trigger_to_counter_submit_us" => Ok(GeneratedField::TriggerToCounterSubmitUs),
                             "dispatchedAt" | "dispatched_at" => Ok(GeneratedField::DispatchedAt),
                             "detail" => Ok(GeneratedField::Detail),
+                            "basketOrderCount" | "basket_order_count" => Ok(GeneratedField::BasketOrderCount),
+                            "basketAmount" | "basket_amount" => Ok(GeneratedField::BasketAmount),
+                            "basketSkippedCount" | "basket_skipped_count" => Ok(GeneratedField::BasketSkippedCount),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -3728,6 +4613,9 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionLog {
                 let mut trigger_to_counter_submit_us__ = None;
                 let mut dispatched_at__ = None;
                 let mut detail__ = None;
+                let mut basket_order_count__ = None;
+                let mut basket_amount__ = None;
+                let mut basket_skipped_count__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::PairId => {
@@ -3884,6 +4772,30 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionLog {
                             }
                             detail__ = map_.next_value()?;
                         }
+                        GeneratedField::BasketOrderCount => {
+                            if basket_order_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basketOrderCount"));
+                            }
+                            basket_order_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::BasketAmount => {
+                            if basket_amount__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basketAmount"));
+                            }
+                            basket_amount__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::BasketSkippedCount => {
+                            if basket_skipped_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basketSkippedCount"));
+                            }
+                            basket_skipped_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -3910,6 +4822,9 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionLog {
                     trigger_to_counter_submit_us: trigger_to_counter_submit_us__.unwrap_or_default(),
                     dispatched_at: dispatched_at__,
                     detail: detail__,
+                    basket_order_count: basket_order_count__.unwrap_or_default(),
+                    basket_amount: basket_amount__.unwrap_or_default(),
+                    basket_skipped_count: basket_skipped_count__.unwrap_or_default(),
                 })
             }
         }
@@ -4000,6 +4915,78 @@ impl<'de> serde::Deserialize<'de> for PairV2ExecutionOutcome {
             }
         }
         deserializer.deserialize_any(GeneratedVisitor)
+    }
+}
+impl serde::Serialize for PairV2FutureSpotPricing {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let len = 0;
+        let struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2FutureSpotPricing", len)?;
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PairV2FutureSpotPricing {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                            Ok(GeneratedField::__SkipField__)
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PairV2FutureSpotPricing;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PairV2FutureSpotPricing")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PairV2FutureSpotPricing, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                while map_.next_key::<GeneratedField>()?.is_some() {
+                    let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                }
+                Ok(PairV2FutureSpotPricing {
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PairV2FutureSpotPricing", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for PairV2IndexTrackingPricing {
@@ -4109,6 +5096,9 @@ impl serde::Serialize for PairV2LegSummary {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2LegSummary", len)?;
         if true {
             let v = PairV2Slot::try_from(self.slot)
@@ -4151,6 +5141,11 @@ impl serde::Serialize for PairV2LegSummary {
             #[allow(clippy::needless_borrows_for_generic_args)]
             struct_ser.serialize_field("auto_cancelled_quantity", ToString::to_string(&self.auto_cancelled_quantity).as_str())?;
         }
+        if true {
+            #[allow(clippy::needless_borrow)]
+            #[allow(clippy::needless_borrows_for_generic_args)]
+            struct_ser.serialize_field("ordered_amount", ToString::to_string(&self.ordered_amount).as_str())?;
+        }
         struct_ser.end()
     }
 }
@@ -4177,6 +5172,8 @@ impl<'de> serde::Deserialize<'de> for PairV2LegSummary {
             "remainingAmount",
             "auto_cancelled_quantity",
             "autoCancelledQuantity",
+            "ordered_amount",
+            "orderedAmount",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -4190,6 +5187,7 @@ impl<'de> serde::Deserialize<'de> for PairV2LegSummary {
             FilledAmount,
             RemainingAmount,
             AutoCancelledQuantity,
+            OrderedAmount,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -4221,6 +5219,7 @@ impl<'de> serde::Deserialize<'de> for PairV2LegSummary {
                             "filledAmount" | "filled_amount" => Ok(GeneratedField::FilledAmount),
                             "remainingAmount" | "remaining_amount" => Ok(GeneratedField::RemainingAmount),
                             "autoCancelledQuantity" | "auto_cancelled_quantity" => Ok(GeneratedField::AutoCancelledQuantity),
+                            "orderedAmount" | "ordered_amount" => Ok(GeneratedField::OrderedAmount),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -4249,6 +5248,7 @@ impl<'de> serde::Deserialize<'de> for PairV2LegSummary {
                 let mut filled_amount__ = None;
                 let mut remaining_amount__ = None;
                 let mut auto_cancelled_quantity__ = None;
+                let mut ordered_amount__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Slot => {
@@ -4317,6 +5317,14 @@ impl<'de> serde::Deserialize<'de> for PairV2LegSummary {
                                 Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
                             ;
                         }
+                        GeneratedField::OrderedAmount => {
+                            if ordered_amount__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("orderedAmount"));
+                            }
+                            ordered_amount__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -4332,6 +5340,7 @@ impl<'de> serde::Deserialize<'de> for PairV2LegSummary {
                     filled_amount: filled_amount__.unwrap_or_default(),
                     remaining_amount: remaining_amount__.unwrap_or_default(),
                     auto_cancelled_quantity: auto_cancelled_quantity__.unwrap_or_default(),
+                    ordered_amount: ordered_amount__.unwrap_or_default(),
                 })
             }
         }
@@ -5327,6 +6336,9 @@ impl serde::Serialize for PairV2Pricing {
                 pair_v2_pricing::Kind::PdfDecompose(v) => {
                     struct_ser.serialize_field("pdf_decompose", v)?;
                 }
+                pair_v2_pricing::Kind::FutureSpot(v) => {
+                    struct_ser.serialize_field("future_spot", v)?;
+                }
             }
         }
         struct_ser.end()
@@ -5346,6 +6358,8 @@ impl<'de> serde::Deserialize<'de> for PairV2Pricing {
             "leverageFuture",
             "pdf_decompose",
             "pdfDecompose",
+            "future_spot",
+            "futureSpot",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -5354,6 +6368,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Pricing {
             IndexTracking,
             LeverageFuture,
             PdfDecompose,
+            FutureSpot,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -5380,6 +6395,7 @@ impl<'de> serde::Deserialize<'de> for PairV2Pricing {
                             "indexTracking" | "index_tracking" => Ok(GeneratedField::IndexTracking),
                             "leverageFuture" | "leverage_future" => Ok(GeneratedField::LeverageFuture),
                             "pdfDecompose" | "pdf_decompose" => Ok(GeneratedField::PdfDecompose),
+                            "futureSpot" | "future_spot" => Ok(GeneratedField::FutureSpot),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -5428,6 +6444,13 @@ impl<'de> serde::Deserialize<'de> for PairV2Pricing {
                                 return Err(serde::de::Error::duplicate_field("pdfDecompose"));
                             }
                             kind__ = map_.next_value::<::std::option::Option<_>>()?.map(pair_v2_pricing::Kind::PdfDecompose)
+;
+                        }
+                        GeneratedField::FutureSpot => {
+                            if kind__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("futureSpot"));
+                            }
+                            kind__ = map_.next_value::<::std::option::Option<_>>()?.map(pair_v2_pricing::Kind::FutureSpot)
 ;
                         }
                         GeneratedField::__SkipField__ => {
@@ -6045,6 +7068,18 @@ impl serde::Serialize for PairV2StatusUpdate {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2StatusUpdate", len)?;
         if true {
             struct_ser.serialize_field("pair_v2", &self.pair_v2)?;
@@ -6097,6 +7132,18 @@ impl serde::Serialize for PairV2StatusUpdate {
             #[allow(clippy::needless_borrows_for_generic_args)]
             struct_ser.serialize_field("counter_next_round_quantity", ToString::to_string(&v).as_str())?;
         }
+        if true {
+            struct_ser.serialize_field("non_continuous_symbols", &self.non_continuous_symbols)?;
+        }
+        if true {
+            struct_ser.serialize_field("held_count", &self.held_count)?;
+        }
+        if let Some(v) = self.held_amount_pct.as_ref() {
+            struct_ser.serialize_field("held_amount_pct", v)?;
+        }
+        if let Some(v) = self.basket_index.as_ref() {
+            struct_ser.serialize_field("basket_index", v)?;
+        }
         struct_ser.end()
     }
 }
@@ -6132,6 +7179,14 @@ impl<'de> serde::Deserialize<'de> for PairV2StatusUpdate {
             "baseNextRoundQuantity",
             "counter_next_round_quantity",
             "counterNextRoundQuantity",
+            "non_continuous_symbols",
+            "nonContinuousSymbols",
+            "held_count",
+            "heldCount",
+            "held_amount_pct",
+            "heldAmountPct",
+            "basket_index",
+            "basketIndex",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -6149,6 +7204,10 @@ impl<'de> serde::Deserialize<'de> for PairV2StatusUpdate {
             LastLaunchError,
             BaseNextRoundQuantity,
             CounterNextRoundQuantity,
+            NonContinuousSymbols,
+            HeldCount,
+            HeldAmountPct,
+            BasketIndex,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -6184,6 +7243,10 @@ impl<'de> serde::Deserialize<'de> for PairV2StatusUpdate {
                             "lastLaunchError" | "last_launch_error" => Ok(GeneratedField::LastLaunchError),
                             "baseNextRoundQuantity" | "base_next_round_quantity" => Ok(GeneratedField::BaseNextRoundQuantity),
                             "counterNextRoundQuantity" | "counter_next_round_quantity" => Ok(GeneratedField::CounterNextRoundQuantity),
+                            "nonContinuousSymbols" | "non_continuous_symbols" => Ok(GeneratedField::NonContinuousSymbols),
+                            "heldCount" | "held_count" => Ok(GeneratedField::HeldCount),
+                            "heldAmountPct" | "held_amount_pct" => Ok(GeneratedField::HeldAmountPct),
+                            "basketIndex" | "basket_index" => Ok(GeneratedField::BasketIndex),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -6216,6 +7279,10 @@ impl<'de> serde::Deserialize<'de> for PairV2StatusUpdate {
                 let mut last_launch_error__ = None;
                 let mut base_next_round_quantity__ = None;
                 let mut counter_next_round_quantity__ = None;
+                let mut non_continuous_symbols__ = None;
+                let mut held_count__ = None;
+                let mut held_amount_pct__ = None;
+                let mut basket_index__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::PairV2 => {
@@ -6310,6 +7377,36 @@ impl<'de> serde::Deserialize<'de> for PairV2StatusUpdate {
                                 map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
                             ;
                         }
+                        GeneratedField::NonContinuousSymbols => {
+                            if non_continuous_symbols__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("nonContinuousSymbols"));
+                            }
+                            non_continuous_symbols__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::HeldCount => {
+                            if held_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("heldCount"));
+                            }
+                            held_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::HeldAmountPct => {
+                            if held_amount_pct__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("heldAmountPct"));
+                            }
+                            held_amount_pct__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::BasketIndex => {
+                            if basket_index__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basketIndex"));
+                            }
+                            basket_index__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -6329,6 +7426,10 @@ impl<'de> serde::Deserialize<'de> for PairV2StatusUpdate {
                     last_launch_error: last_launch_error__,
                     base_next_round_quantity: base_next_round_quantity__,
                     counter_next_round_quantity: counter_next_round_quantity__,
+                    non_continuous_symbols: non_continuous_symbols__.unwrap_or_default(),
+                    held_count: held_count__.unwrap_or_default(),
+                    held_amount_pct: held_amount_pct__,
+                    basket_index: basket_index__,
                 })
             }
         }
@@ -6431,6 +7532,271 @@ impl<'de> serde::Deserialize<'de> for PausePairV2Request {
         deserializer.deserialize_struct("kdo.v1.pair_v2.PausePairV2Request", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for PreviewPairV2BasketRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PreviewPairV2BasketRequest", len)?;
+        if true {
+            struct_ser.serialize_field("source_etf", &self.source_etf)?;
+        }
+        if true {
+            struct_ser.serialize_field("future", &self.future)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PreviewPairV2BasketRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "source_etf",
+            "sourceEtf",
+            "future",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            SourceEtf,
+            Future,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "sourceEtf" | "source_etf" => Ok(GeneratedField::SourceEtf),
+                            "future" => Ok(GeneratedField::Future),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PreviewPairV2BasketRequest;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PreviewPairV2BasketRequest")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PreviewPairV2BasketRequest, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut source_etf__ = None;
+                let mut future__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::SourceEtf => {
+                            if source_etf__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sourceEtf"));
+                            }
+                            source_etf__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Future => {
+                            if future__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("future"));
+                            }
+                            future__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(PreviewPairV2BasketRequest {
+                    source_etf: source_etf__.unwrap_or_default(),
+                    future: future__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PreviewPairV2BasketRequest", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for PreviewPairV2BasketResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PreviewPairV2BasketResponse", len)?;
+        if let Some(v) = self.basket.as_ref() {
+            struct_ser.serialize_field("basket", v)?;
+        }
+        if true {
+            struct_ser.serialize_field("basket_amount_per_unit", &self.basket_amount_per_unit)?;
+        }
+        if true {
+            struct_ser.serialize_field("future_amount_per_unit", &self.future_amount_per_unit)?;
+        }
+        if true {
+            struct_ser.serialize_field("excluded", &self.excluded)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PreviewPairV2BasketResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "basket",
+            "basket_amount_per_unit",
+            "basketAmountPerUnit",
+            "future_amount_per_unit",
+            "futureAmountPerUnit",
+            "excluded",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Basket,
+            BasketAmountPerUnit,
+            FutureAmountPerUnit,
+            Excluded,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "basket" => Ok(GeneratedField::Basket),
+                            "basketAmountPerUnit" | "basket_amount_per_unit" => Ok(GeneratedField::BasketAmountPerUnit),
+                            "futureAmountPerUnit" | "future_amount_per_unit" => Ok(GeneratedField::FutureAmountPerUnit),
+                            "excluded" => Ok(GeneratedField::Excluded),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = PreviewPairV2BasketResponse;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.PreviewPairV2BasketResponse")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PreviewPairV2BasketResponse, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut basket__ = None;
+                let mut basket_amount_per_unit__ = None;
+                let mut future_amount_per_unit__ = None;
+                let mut excluded__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Basket => {
+                            if basket__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basket"));
+                            }
+                            basket__ = map_.next_value()?;
+                        }
+                        GeneratedField::BasketAmountPerUnit => {
+                            if basket_amount_per_unit__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("basketAmountPerUnit"));
+                            }
+                            basket_amount_per_unit__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::FutureAmountPerUnit => {
+                            if future_amount_per_unit__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("futureAmountPerUnit"));
+                            }
+                            future_amount_per_unit__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Excluded => {
+                            if excluded__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("excluded"));
+                            }
+                            excluded__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(PreviewPairV2BasketResponse {
+                    basket: basket__,
+                    basket_amount_per_unit: basket_amount_per_unit__.unwrap_or_default(),
+                    future_amount_per_unit: future_amount_per_unit__.unwrap_or_default(),
+                    excluded: excluded__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.PreviewPairV2BasketResponse", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for ResetPairV2SessionRequest {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -6525,6 +7891,136 @@ impl<'de> serde::Deserialize<'de> for ResetPairV2SessionRequest {
             }
         }
         deserializer.deserialize_struct("kdo.v1.pair_v2.ResetPairV2SessionRequest", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for SetPairV2BasketHoldRequest {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.SetPairV2BasketHoldRequest", len)?;
+        if true {
+            struct_ser.serialize_field("pair_v2", &self.pair_v2)?;
+        }
+        if true {
+            struct_ser.serialize_field("symbols", &self.symbols)?;
+        }
+        if true {
+            struct_ser.serialize_field("held", &self.held)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for SetPairV2BasketHoldRequest {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "pair_v2",
+            "pairV2",
+            "symbols",
+            "held",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            PairV2,
+            Symbols,
+            Held,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "pairV2" | "pair_v2" => Ok(GeneratedField::PairV2),
+                            "symbols" => Ok(GeneratedField::Symbols),
+                            "held" => Ok(GeneratedField::Held),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = SetPairV2BasketHoldRequest;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.pair_v2.SetPairV2BasketHoldRequest")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<SetPairV2BasketHoldRequest, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut pair_v2__ = None;
+                let mut symbols__ = None;
+                let mut held__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::PairV2 => {
+                            if pair_v2__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("pairV2"));
+                            }
+                            pair_v2__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Symbols => {
+                            if symbols__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbols"));
+                            }
+                            symbols__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Held => {
+                            if held__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("held"));
+                            }
+                            held__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(SetPairV2BasketHoldRequest {
+                    pair_v2: pair_v2__.unwrap_or_default(),
+                    symbols: symbols__.unwrap_or_default(),
+                    held: held__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.pair_v2.SetPairV2BasketHoldRequest", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for StreamPairV2StatusRequest {

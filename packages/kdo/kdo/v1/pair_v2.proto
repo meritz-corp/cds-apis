@@ -199,6 +199,31 @@ service PairV2Service {
     };
     option (google.api.method_signature) = "pair_v2";
   }
+
+  // 바스켓 구성 미리보기 — ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산해 돌려준다(저장하지 않는다).
+  // 클라는 결과를 PairV2Entry.basket 에 그대로 실어 CreatePairV2·UpdatePairV2 한다.
+  rpc PreviewPairV2Basket(PreviewPairV2BasketRequest) returns (PreviewPairV2BasketResponse) {
+    option (google.api.http) = {
+      post: "/v1/pair_v2s:previewBasket"
+      body: "*"
+    };
+  }
+
+  // 바스켓 종목 보류 켜기·끄기 — 실행 중이면 재시작 없이 바로 반영한다. 페어 펀드가 배정된 서버에서만 받는다.
+  rpc SetPairV2BasketHold(SetPairV2BasketHoldRequest) returns (PairV2) {
+    option (google.api.http) = {
+      post: "/v1/{pair_v2=pair_v2s/*}:setBasketHold"
+      body: "*"
+    };
+  }
+
+  // 바스켓 종목별 상태 — 구성·보류·세션·회차 목표·체결·미체결·다음 회차 수량·최근 거부 사유.
+  rpc ListPairV2BasketItems(ListPairV2BasketItemsRequest) returns (ListPairV2BasketItemsResponse) {
+    option (google.api.http) = {
+      get: "/v1/{pair_v2=pair_v2s/*}/basketItems"
+    };
+    option (google.api.method_signature) = "pair_v2";
+  }
 }
 
 // ============================================================================
@@ -352,7 +377,7 @@ message PairV2 {
 // v1 과 달리 base·counter 두 다리 모두 price_source 가 유효하다 — 스프레드를 그 가격으로
 // 재고 그 가격으로 발주한다(측정가 = 발주가 불변식).
 message PairV2Entry {
-  // 종목 심볼
+  // 종목 심볼. 바스켓 다리면 비운다
   string symbol = 1 [
     (google.api.field_behavior) = REQUIRED
   ];
@@ -370,6 +395,7 @@ message PairV2Entry {
 
   // 1회 발주량 (base/counter 모두 명시). 회차 발주량은 누적 목표 − 세션 발주수량이라
   // 취소·거부분을 되메우는 회차에서는 이보다 클 수 있다 (PairV2.total_rounds 참조).
+  // 바스켓 다리면 1회 바스켓 단위 수다 (1단위 = 선물 1계약 상당, PairV2BasketItem.unit_quantity).
   int64 quantity = 4 [
     (google.api.field_behavior) = REQUIRED
   ];
@@ -388,6 +414,80 @@ message PairV2Entry {
   // 이 다리 주문의 PT구분코드. 새로 만들 때 비우면 00(일반). 수정할 때 칸이 없으면 저장된 값을 그대로 둔다 —
   // PT 를 모르는 구 클라이언트가 다리를 고쳐도 PT 가 00 으로 돌아가지 않게. 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
   optional kdo.v1.common.ProgramTrading program_trading = 8;
+
+  // 바스켓 다리 — 있으면 이 다리는 주식 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot 일 때만 쓸 수 있고,
+  // 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
+  // 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
+  // SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
+  PairV2Basket basket = 9;
+}
+
+// ============================================================================
+// Basket Leg (바스켓 다리)
+// ============================================================================
+
+// 바스켓 다리 구성 — 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은 방식).
+message PairV2Basket {
+  // 구성을 불러온 ETF 심볼 (PDF 출처)
+  string source_etf = 1;
+
+  // 구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded).
+  repeated PairV2BasketItem items = 2;
+
+  // 구성을 불러온 시각 — 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+  google.protobuf.Timestamp loaded_at = 3;
+}
+
+// 바스켓 구성종목 하나.
+message PairV2BasketItem {
+  // 종목 심볼(주식)
+  string symbol = 1;
+
+  // 1단위(선물 1계약 상당)당 주식 수 = PDF 1CU 수량 × 선물승수 ÷ (ETF CU × ETF 추종배수). 소수다 — k회차까지 누적 목표는
+  // round(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음).
+  double unit_quantity = 2;
+
+  // 보류 — 켜면 이 종목은 주문을 내지 않는다. 회차 목표는 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
+  // 합성지수(스프레드)에는 그대로 남는다.
+  bool held = 3;
+}
+
+// 바스켓 구성에 넣지 않은 PDF 항목.
+message PairV2BasketExcludedItem {
+  string symbol = 1;
+
+  // 넣지 않은 이유 (예: "현금", "선물", "ETF", "해외")
+  string reason = 2;
+}
+
+// 바스켓 종목별 상태.
+message PairV2BasketItemState {
+  string symbol = 1;
+
+  double unit_quantity = 2;
+
+  bool held = 3;
+
+  // 최근 호가가 연속매매(접속) 세션인지 — 아니면 VI·단일가·거래정지 등. 시세를 아직 못 받았으면 false.
+  bool continuous = 4;
+
+  // 최근 호가 세션 이름(예: "VI장중단일가"). 시세가 없으면 빈 문자열.
+  string session = 5;
+
+  // 완료회차까지 누적 목표 수량
+  int64 target_quantity = 6;
+
+  // 실행 세션 체결 수량
+  int64 filled_quantity = 7;
+
+  // 미체결 수량(거래소에 살아 있는 주문)
+  int64 live_quantity = 8;
+
+  // 다음 회차에 낼 수량(보류면 0). 실행 루프가 없으면 미설정.
+  optional int64 next_round_quantity = 9;
+
+  // 최근 거부·발주 전 검사 실패 사유 — 그 뒤 주문이 나가면 지운다. 없으면 빈 문자열.
+  string last_rejection = 10;
 }
 
 // ============================================================================
@@ -414,6 +514,13 @@ message PairV2Pricing {
     PairV2LeverageFuturePricing leverage_future = 3;
     // PDF flatten(단일 선물 + Cash) 기반 선형 환산. flattened 구성 필수.
     PairV2PdfDecomposePricing pdf_decompose = 4;
+    // 현선물 — 바스켓 다리(주식)가 내재한 지수와 지수선물의 시장 basis(mmm FutureSpot 과 같은 식, 캐리·배당 보정 없음).
+    // 스프레드 = 선물 발주가 − 합성지수, 합성지수 = 지수 전일종가 × Σ(단위수량 × 종목 가격) ÷ Σ(단위수량 × 종목 기준가).
+    // 종목 가격은 그 다리 price_source 호가(= 발주가)이고, 보류 종목은 주문에서만 빠져 같은 쪽 호가로 지수에 남는다. 주문할
+    // 가격이 없는 종목(그 쪽 호가가 빔)은 그 회차에 내지 않고 알리며, 지수에는 마지막 체결가(없으면 기준가)로 넣는다.
+    // 단위 = 선물 가격 단위(포인트). 부등호는 선물 다리 방향 — 선물 매도(주식 매수)는 "초과", 선물 매수(주식 매도)는 "미만".
+    // 바스켓 다리가 있는 페어 전용.
+    PairV2FutureSpotPricing future_spot = 5;
   }
 }
 
@@ -435,6 +542,10 @@ message PairV2LeverageFuturePricing {
 
 // PDF 분해 NAV — flatten 후 단일 선물 구성 전제. 파라미터 없음(basis 미적용).
 message PairV2PdfDecomposePricing {
+}
+
+// 현선물 pricing — 파라미터 없음.
+message PairV2FutureSpotPricing {
 }
 
 // ============================================================================
@@ -628,10 +739,10 @@ message PairV2ExecutionLog {
   // 그 시점의 목표 스프레드 (설정 변경 이력 추적용)
   double target_spread = 4;
 
-  // Base 측 주문 ID (발주 성공 시)
+  // Base 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다
   optional uint64 base_order_id = 5;
 
-  // Counter 측 주문 ID (발주 성공 시)
+  // Counter 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다
   optional uint64 counter_order_id = 6;
 
   // [DEPRECATED] base 발주가의 정수 원 절삭값(선물 900.75 → 900). base_order_price 를 쓴다.
@@ -642,16 +753,18 @@ message PairV2ExecutionLog {
   // 구 클라이언트 호환용으로 서버가 계속 채운다.
   int64 counter_price = 8 [deprecated = true];
 
-  // base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)
+  // base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
+  // 바스켓 다리면 합성지수(포인트)
   double base_order_price = 15;
 
-  // counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)
+  // counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
+  // 바스켓 다리면 합성지수(포인트)
   double counter_order_price = 16;
 
-  // base 발주 수량
+  // base 발주 수량. 바스켓 다리면 바스켓 단위 수
   int64 base_qty = 9;
 
-  // counter 발주 수량
+  // counter 발주 수량. 바스켓 다리면 바스켓 단위 수
   int64 counter_qty = 10;
 
   // base 체결 수량 — 이 발사 회차 주문(정정 주문 포함)의 체결 합, 조회 시점 기준
@@ -677,6 +790,15 @@ message PairV2ExecutionLog {
 
   // 상세 내용 (오류 메시지 등, optional)
   optional string detail = 14;
+
+  // 바스켓 다리 — 낸 종목 주문 건수
+  uint32 basket_order_count = 21;
+
+  // 바스켓 다리 — 낸 주문 금액 합(발주가 × 수량, 원)
+  double basket_amount = 22;
+
+  // 바스켓 다리 — 이번 회차에 내지 않은 종목 수(보류·발주 전 검사 실패·주문 가격 없음)
+  uint32 basket_skipped_count = 23;
 }
 
 // 페어 실행 결과
@@ -787,7 +909,7 @@ message OrderPairV2UntilRoundResponse {
   // 큐잉 성공 여부 (실제 발주는 핫루프 다음 tick 에서 실행)
   bool accepted = 1;
 
-  // 요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다)
+  // 요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다). 바스켓 다리면 종목 수량 합
   int64 base_quantity = 2;
   int64 counter_quantity = 3;
 }
@@ -803,12 +925,13 @@ message SubmitPairV2LegOrderRequest {
     (google.api.field_behavior) = REQUIRED
   ];
 
-  // 수량 (> 0)
+  // 수량 (> 0). 바스켓 다리면 단위 수 — 보류 안 된 종목마다 round(unit_quantity × 단위 수)
   int64 quantity = 3 [
     (google.api.field_behavior) = REQUIRED
   ];
 
-  // 지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다)
+  // 지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다).
+  // 바스켓 다리면 무시하고 limit_price_type(없으면 그 다리 price_source) 호가로 종목마다 낸다
   string price = 4;
 
   // 지정가 가격 결정 방식 (미지정 시 price 를 쓴다)
@@ -935,6 +1058,18 @@ message PairV2StatusUpdate {
   // 실행 루프가 떠 있을 때만 채운다 (총회차를 모두 완료했거나 정지 중이면 미설정).
   optional int64 base_next_round_quantity = 12;
   optional int64 counter_next_round_quantity = 13;
+
+  // 바스켓 다리 — 보류 안 된 종목 중 연속매매가 아닌(VI·단일가·거래정지 등) 종목. 알림만 보내고 발사는 막지 않는다.
+  repeated string non_continuous_symbols = 14;
+
+  // 바스켓 다리 — 보류 종목 수
+  uint32 held_count = 15;
+
+  // 바스켓 다리 — 보류 종목의 금액 비중 %(단위수량 × 기준가)
+  optional double held_amount_pct = 16;
+
+  // 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가)
+  optional double basket_index = 17;
 }
 
 enum PairV2BlockReason {
@@ -1034,6 +1169,7 @@ message ListPairV2OrdersResponse {
 // leg별 집계 — 발주/체결/자동취소는 GetPairV2OrderSummaryRequest.trading_day 영업일 기준, 미체결은 날짜 무관
 message PairV2LegSummary {
   PairV2Slot slot = 1;
+  // 종목 심볼. 바스켓 다리면 비운다
   string symbol = 2;
   // 기준 영업일 발주 수량 (신규 주문만 — 정정은 잔량 이동이라 제외)
   int64 ordered_quantity = 3;
@@ -1041,7 +1177,7 @@ message PairV2LegSummary {
   int64 filled_quantity = 4;
   // 살아있는 주문의 미체결(호가에 남아 있는 수량) 합 — 기준 영업일과 무관하게 전체
   int64 remaining_quantity = 5;
-  // 기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열)
+  // 기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열). 바스켓 다리면 체결 합성지수(포인트)
   string average_fill_price = 6;
   // 기준 영업일 체결금액 (원 — 선물은 계약승수 반영)
   int64 filled_amount = 7;
@@ -1051,6 +1187,8 @@ message PairV2LegSummary {
   int64 remaining_amount = 9;
   // 기준 영업일 자동취소 수량 (명시적 취소 제외)
   int64 auto_cancelled_quantity = 10;
+  // 기준 영업일 발주 금액(원) — 신규 주문만(정정은 잔량 이동이라 제외). 바스켓 다리는 이 금액·체결금액으로 본다.
+  int64 ordered_amount = 11;
 }
 
 message GetPairV2OrderSummaryRequest {
@@ -1073,4 +1211,64 @@ message GetPairV2OrderSummaryResponse {
   // 당일 조회(trading_day 미지정 또는 오늘)에서만 채운다 — 환산에 쓰는 전일 NAV·전일 종가가 오늘 것이라 과거 영업일 체결에는 맞지 않는다.
   // 어느 한 다리라도 당일 체결이 없거나 스프레드를 잴 수 없으면(상품 조회·NAV 환산 준비 실패) 미설정.
   optional double filled_spread = 3;
+}
+
+// ============================================================================
+// Request / Response Messages — Basket Leg
+// ============================================================================
+
+message PreviewPairV2BasketRequest {
+  // 구성을 불러올 ETF 심볼(예: KODEX 200 A069500, KODEX 코스닥150 A229200)
+  string source_etf = 1 [
+    (google.api.field_behavior) = REQUIRED
+  ];
+
+  // 상대 다리 지수선물 심볼 — 승수로 1단위(선물 1계약) 크기를 정한다
+  string future = 2 [
+    (google.api.field_behavior) = REQUIRED
+  ];
+}
+
+message PreviewPairV2BasketResponse {
+  // 불러온 구성(held 는 모두 false)
+  PairV2Basket basket = 1;
+
+  // 1단위 바스켓 금액 = Σ(단위수량 × 기준가), 원
+  double basket_amount_per_unit = 2;
+
+  // 선물 1계약 금액 = 선물 전일종가 × 승수, 원 — basket_amount_per_unit 과 비교용
+  double future_amount_per_unit = 3;
+
+  // 구성에 넣지 않은 PDF 항목
+  repeated PairV2BasketExcludedItem excluded = 4;
+}
+
+message SetPairV2BasketHoldRequest {
+  // 리소스 이름 (pair_v2s/{id})
+  string pair_v2 = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {
+      type: "kdo.cdsapis.xyz/PairV2"
+    }
+  ];
+
+  // 바꿀 종목 심볼(바스켓 구성에 있어야 한다)
+  repeated string symbols = 2;
+
+  // true = 보류, false = 보류 해제
+  bool held = 3;
+}
+
+message ListPairV2BasketItemsRequest {
+  // 리소스 이름 (pair_v2s/{id})
+  string pair_v2 = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {
+      type: "kdo.cdsapis.xyz/PairV2"
+    }
+  ];
+}
+
+message ListPairV2BasketItemsResponse {
+  repeated PairV2BasketItemState items = 1;
 }

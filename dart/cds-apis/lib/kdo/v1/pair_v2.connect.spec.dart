@@ -191,4 +191,29 @@ abstract final class PairV2Service {
     kdov1pair_v2.ResetPairV2SessionRequest.new,
     kdov1pair_v2.PairV2.new,
   );
+
+  /// 바스켓 구성 미리보기 — ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산해 돌려준다(저장하지 않는다).
+  /// 클라는 결과를 PairV2Entry.basket 에 그대로 실어 CreatePairV2·UpdatePairV2 한다.
+  static const previewPairV2Basket = connect.Spec(
+    '/$name/PreviewPairV2Basket',
+    connect.StreamType.unary,
+    kdov1pair_v2.PreviewPairV2BasketRequest.new,
+    kdov1pair_v2.PreviewPairV2BasketResponse.new,
+  );
+
+  /// 바스켓 종목 보류 켜기·끄기 — 실행 중이면 재시작 없이 바로 반영한다. 페어 펀드가 배정된 서버에서만 받는다.
+  static const setPairV2BasketHold = connect.Spec(
+    '/$name/SetPairV2BasketHold',
+    connect.StreamType.unary,
+    kdov1pair_v2.SetPairV2BasketHoldRequest.new,
+    kdov1pair_v2.PairV2.new,
+  );
+
+  /// 바스켓 종목별 상태 — 구성·보류·세션·회차 목표·체결·미체결·다음 회차 수량·최근 거부 사유.
+  static const listPairV2BasketItems = connect.Spec(
+    '/$name/ListPairV2BasketItems',
+    connect.StreamType.unary,
+    kdov1pair_v2.ListPairV2BasketItemsRequest.new,
+    kdov1pair_v2.ListPairV2BasketItemsResponse.new,
+  );
 }

@@ -82,6 +82,13 @@ type PairV2ServiceClient interface {
 	// 명시적인 새 실행 시작 준비. PAUSED이고 미체결이 없을 때만 회차(완료회차·회차별 누적 목표)와 누적 실행 상태를 초기화한다 (저장된 세션도 삭제).
 	// 설정 수정, 일시정지, 재활성화는 실행 상태를 유지한다. 초기화 자체는 자동발주를 켜지 않는다.
 	ResetPairV2Session(ctx context.Context, in *ResetPairV2SessionRequest, opts ...grpc.CallOption) (*PairV2, error)
+	// 바스켓 구성 미리보기 — ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산해 돌려준다(저장하지 않는다).
+	// 클라는 결과를 PairV2Entry.basket 에 그대로 실어 CreatePairV2·UpdatePairV2 한다.
+	PreviewPairV2Basket(ctx context.Context, in *PreviewPairV2BasketRequest, opts ...grpc.CallOption) (*PreviewPairV2BasketResponse, error)
+	// 바스켓 종목 보류 켜기·끄기 — 실행 중이면 재시작 없이 바로 반영한다. 페어 펀드가 배정된 서버에서만 받는다.
+	SetPairV2BasketHold(ctx context.Context, in *SetPairV2BasketHoldRequest, opts ...grpc.CallOption) (*PairV2, error)
+	// 바스켓 종목별 상태 — 구성·보류·세션·회차 목표·체결·미체결·다음 회차 수량·최근 거부 사유.
+	ListPairV2BasketItems(ctx context.Context, in *ListPairV2BasketItemsRequest, opts ...grpc.CallOption) (*ListPairV2BasketItemsResponse, error)
 }
 
 type pairV2ServiceClient struct {
@@ -332,6 +339,33 @@ func (c *pairV2ServiceClient) ResetPairV2Session(ctx context.Context, in *ResetP
 	return out, nil
 }
 
+func (c *pairV2ServiceClient) PreviewPairV2Basket(ctx context.Context, in *PreviewPairV2BasketRequest, opts ...grpc.CallOption) (*PreviewPairV2BasketResponse, error) {
+	out := new(PreviewPairV2BasketResponse)
+	err := c.cc.Invoke(ctx, "/kdo.v1.pair_v2.PairV2Service/PreviewPairV2Basket", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pairV2ServiceClient) SetPairV2BasketHold(ctx context.Context, in *SetPairV2BasketHoldRequest, opts ...grpc.CallOption) (*PairV2, error) {
+	out := new(PairV2)
+	err := c.cc.Invoke(ctx, "/kdo.v1.pair_v2.PairV2Service/SetPairV2BasketHold", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pairV2ServiceClient) ListPairV2BasketItems(ctx context.Context, in *ListPairV2BasketItemsRequest, opts ...grpc.CallOption) (*ListPairV2BasketItemsResponse, error) {
+	out := new(ListPairV2BasketItemsResponse)
+	err := c.cc.Invoke(ctx, "/kdo.v1.pair_v2.PairV2Service/ListPairV2BasketItems", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PairV2ServiceServer is the server API for PairV2Service service.
 // All implementations must embed UnimplementedPairV2ServiceServer
 // for forward compatibility
@@ -395,6 +429,13 @@ type PairV2ServiceServer interface {
 	// 명시적인 새 실행 시작 준비. PAUSED이고 미체결이 없을 때만 회차(완료회차·회차별 누적 목표)와 누적 실행 상태를 초기화한다 (저장된 세션도 삭제).
 	// 설정 수정, 일시정지, 재활성화는 실행 상태를 유지한다. 초기화 자체는 자동발주를 켜지 않는다.
 	ResetPairV2Session(context.Context, *ResetPairV2SessionRequest) (*PairV2, error)
+	// 바스켓 구성 미리보기 — ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산해 돌려준다(저장하지 않는다).
+	// 클라는 결과를 PairV2Entry.basket 에 그대로 실어 CreatePairV2·UpdatePairV2 한다.
+	PreviewPairV2Basket(context.Context, *PreviewPairV2BasketRequest) (*PreviewPairV2BasketResponse, error)
+	// 바스켓 종목 보류 켜기·끄기 — 실행 중이면 재시작 없이 바로 반영한다. 페어 펀드가 배정된 서버에서만 받는다.
+	SetPairV2BasketHold(context.Context, *SetPairV2BasketHoldRequest) (*PairV2, error)
+	// 바스켓 종목별 상태 — 구성·보류·세션·회차 목표·체결·미체결·다음 회차 수량·최근 거부 사유.
+	ListPairV2BasketItems(context.Context, *ListPairV2BasketItemsRequest) (*ListPairV2BasketItemsResponse, error)
 	mustEmbedUnimplementedPairV2ServiceServer()
 }
 
@@ -458,6 +499,15 @@ func (UnimplementedPairV2ServiceServer) StreamPairV2OrderSummary(*GetPairV2Order
 }
 func (UnimplementedPairV2ServiceServer) ResetPairV2Session(context.Context, *ResetPairV2SessionRequest) (*PairV2, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ResetPairV2Session not implemented")
+}
+func (UnimplementedPairV2ServiceServer) PreviewPairV2Basket(context.Context, *PreviewPairV2BasketRequest) (*PreviewPairV2BasketResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PreviewPairV2Basket not implemented")
+}
+func (UnimplementedPairV2ServiceServer) SetPairV2BasketHold(context.Context, *SetPairV2BasketHoldRequest) (*PairV2, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetPairV2BasketHold not implemented")
+}
+func (UnimplementedPairV2ServiceServer) ListPairV2BasketItems(context.Context, *ListPairV2BasketItemsRequest) (*ListPairV2BasketItemsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListPairV2BasketItems not implemented")
 }
 func (UnimplementedPairV2ServiceServer) mustEmbedUnimplementedPairV2ServiceServer() {}
 
@@ -823,6 +873,60 @@ func _PairV2Service_ResetPairV2Session_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PairV2Service_PreviewPairV2Basket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewPairV2BasketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PairV2ServiceServer).PreviewPairV2Basket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.pair_v2.PairV2Service/PreviewPairV2Basket",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PairV2ServiceServer).PreviewPairV2Basket(ctx, req.(*PreviewPairV2BasketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PairV2Service_SetPairV2BasketHold_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetPairV2BasketHoldRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PairV2ServiceServer).SetPairV2BasketHold(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.pair_v2.PairV2Service/SetPairV2BasketHold",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PairV2ServiceServer).SetPairV2BasketHold(ctx, req.(*SetPairV2BasketHoldRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PairV2Service_ListPairV2BasketItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPairV2BasketItemsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PairV2ServiceServer).ListPairV2BasketItems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.pair_v2.PairV2Service/ListPairV2BasketItems",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PairV2ServiceServer).ListPairV2BasketItems(ctx, req.(*ListPairV2BasketItemsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PairV2Service_ServiceDesc is the grpc.ServiceDesc for PairV2Service service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -893,6 +997,18 @@ var PairV2Service_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResetPairV2Session",
 			Handler:    _PairV2Service_ResetPairV2Session_Handler,
+		},
+		{
+			MethodName: "PreviewPairV2Basket",
+			Handler:    _PairV2Service_PreviewPairV2Basket_Handler,
+		},
+		{
+			MethodName: "SetPairV2BasketHold",
+			Handler:    _PairV2Service_SetPairV2BasketHold_Handler,
+		},
+		{
+			MethodName: "ListPairV2BasketItems",
+			Handler:    _PairV2Service_ListPairV2BasketItems_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

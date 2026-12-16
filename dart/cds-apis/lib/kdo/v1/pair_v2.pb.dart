@@ -464,6 +464,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
     $4.RelativePriceSource? priceSource,
     $5.OrderTpCode? tpCode,
     $4.ProgramTrading? programTrading,
+    PairV2Basket? basket,
   }) {
     final result = create();
     if (symbol != null) result.symbol = symbol;
@@ -473,6 +474,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
     if (priceSource != null) result.priceSource = priceSource;
     if (tpCode != null) result.tpCode = tpCode;
     if (programTrading != null) result.programTrading = programTrading;
+    if (basket != null) result.basket = basket;
     return result;
   }
 
@@ -489,6 +491,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
     ..e<$4.RelativePriceSource>(5, _omitFieldNames ? '' : 'priceSource', $pb.PbFieldType.OE, defaultOrMaker: $4.RelativePriceSource.RELATIVE_PRICE_SOURCE_UNSPECIFIED, valueOf: $4.RelativePriceSource.valueOf, enumValues: $4.RelativePriceSource.values)
     ..e<$5.OrderTpCode>(6, _omitFieldNames ? '' : 'tpCode', $pb.PbFieldType.OE, defaultOrMaker: $5.OrderTpCode.ORDER_TP_CODE_UNSPECIFIED, valueOf: $5.OrderTpCode.valueOf, enumValues: $5.OrderTpCode.values)
     ..e<$4.ProgramTrading>(8, _omitFieldNames ? '' : 'programTrading', $pb.PbFieldType.OE, defaultOrMaker: $4.ProgramTrading.PROGRAM_TRADING_UNSPECIFIED, valueOf: $4.ProgramTrading.valueOf, enumValues: $4.ProgramTrading.values)
+    ..aOM<PairV2Basket>(9, _omitFieldNames ? '' : 'basket', subBuilder: PairV2Basket.create)
     ..hasRequiredFields = false
   ;
 
@@ -509,7 +512,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
   static PairV2Entry getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2Entry>(create);
   static PairV2Entry? _defaultInstance;
 
-  /// 종목 심볼
+  /// 종목 심볼. 바스켓 다리면 비운다
   @$pb.TagNumber(1)
   $core.String get symbol => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -542,6 +545,7 @@ class PairV2Entry extends $pb.GeneratedMessage {
 
   /// 1회 발주량 (base/counter 모두 명시). 회차 발주량은 누적 목표 − 세션 발주수량이라
   /// 취소·거부분을 되메우는 회차에서는 이보다 클 수 있다 (PairV2.total_rounds 참조).
+  /// 바스켓 다리면 1회 바스켓 단위 수다 (1단위 = 선물 1계약 상당, PairV2BasketItem.unit_quantity).
   @$pb.TagNumber(4)
   $fixnum.Int64 get quantity => $_getI64(3);
   @$pb.TagNumber(4)
@@ -582,6 +586,389 @@ class PairV2Entry extends $pb.GeneratedMessage {
   $core.bool hasProgramTrading() => $_has(6);
   @$pb.TagNumber(8)
   void clearProgramTrading() => $_clearField(8);
+
+  /// 바스켓 다리 — 있으면 이 다리는 주식 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot 일 때만 쓸 수 있고,
+  /// 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
+  /// 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
+  /// SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
+  @$pb.TagNumber(9)
+  PairV2Basket get basket => $_getN(7);
+  @$pb.TagNumber(9)
+  set basket(PairV2Basket value) => $_setField(9, value);
+  @$pb.TagNumber(9)
+  $core.bool hasBasket() => $_has(7);
+  @$pb.TagNumber(9)
+  void clearBasket() => $_clearField(9);
+  @$pb.TagNumber(9)
+  PairV2Basket ensureBasket() => $_ensure(7);
+}
+
+/// 바스켓 다리 구성 — 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은 방식).
+class PairV2Basket extends $pb.GeneratedMessage {
+  factory PairV2Basket({
+    $core.String? sourceEtf,
+    $core.Iterable<PairV2BasketItem>? items,
+    $2.Timestamp? loadedAt,
+  }) {
+    final result = create();
+    if (sourceEtf != null) result.sourceEtf = sourceEtf;
+    if (items != null) result.items.addAll(items);
+    if (loadedAt != null) result.loadedAt = loadedAt;
+    return result;
+  }
+
+  PairV2Basket._();
+
+  factory PairV2Basket.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2Basket.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2Basket', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceEtf')
+    ..pc<PairV2BasketItem>(2, _omitFieldNames ? '' : 'items', $pb.PbFieldType.PM, subBuilder: PairV2BasketItem.create)
+    ..aOM<$2.Timestamp>(3, _omitFieldNames ? '' : 'loadedAt', subBuilder: $2.Timestamp.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2Basket clone() => PairV2Basket()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2Basket copyWith(void Function(PairV2Basket) updates) => super.copyWith((message) => updates(message as PairV2Basket)) as PairV2Basket;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2Basket create() => PairV2Basket._();
+  @$core.override
+  PairV2Basket createEmptyInstance() => create();
+  static $pb.PbList<PairV2Basket> createRepeated() => $pb.PbList<PairV2Basket>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2Basket getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2Basket>(create);
+  static PairV2Basket? _defaultInstance;
+
+  /// 구성을 불러온 ETF 심볼 (PDF 출처)
+  @$pb.TagNumber(1)
+  $core.String get sourceEtf => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceEtf($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceEtf() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceEtf() => $_clearField(1);
+
+  /// 구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded).
+  @$pb.TagNumber(2)
+  $pb.PbList<PairV2BasketItem> get items => $_getList(1);
+
+  /// 구성을 불러온 시각 — 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+  @$pb.TagNumber(3)
+  $2.Timestamp get loadedAt => $_getN(2);
+  @$pb.TagNumber(3)
+  set loadedAt($2.Timestamp value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasLoadedAt() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearLoadedAt() => $_clearField(3);
+  @$pb.TagNumber(3)
+  $2.Timestamp ensureLoadedAt() => $_ensure(2);
+}
+
+/// 바스켓 구성종목 하나.
+class PairV2BasketItem extends $pb.GeneratedMessage {
+  factory PairV2BasketItem({
+    $core.String? symbol,
+    $core.double? unitQuantity,
+    $core.bool? held,
+  }) {
+    final result = create();
+    if (symbol != null) result.symbol = symbol;
+    if (unitQuantity != null) result.unitQuantity = unitQuantity;
+    if (held != null) result.held = held;
+    return result;
+  }
+
+  PairV2BasketItem._();
+
+  factory PairV2BasketItem.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2BasketItem.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2BasketItem', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'symbol')
+    ..a<$core.double>(2, _omitFieldNames ? '' : 'unitQuantity', $pb.PbFieldType.OD)
+    ..aOB(3, _omitFieldNames ? '' : 'held')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2BasketItem clone() => PairV2BasketItem()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2BasketItem copyWith(void Function(PairV2BasketItem) updates) => super.copyWith((message) => updates(message as PairV2BasketItem)) as PairV2BasketItem;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2BasketItem create() => PairV2BasketItem._();
+  @$core.override
+  PairV2BasketItem createEmptyInstance() => create();
+  static $pb.PbList<PairV2BasketItem> createRepeated() => $pb.PbList<PairV2BasketItem>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2BasketItem getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2BasketItem>(create);
+  static PairV2BasketItem? _defaultInstance;
+
+  /// 종목 심볼(주식)
+  @$pb.TagNumber(1)
+  $core.String get symbol => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set symbol($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSymbol() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSymbol() => $_clearField(1);
+
+  /// 1단위(선물 1계약 상당)당 주식 수 = PDF 1CU 수량 × 선물승수 ÷ (ETF CU × ETF 추종배수). 소수다 — k회차까지 누적 목표는
+  /// round(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음).
+  @$pb.TagNumber(2)
+  $core.double get unitQuantity => $_getN(1);
+  @$pb.TagNumber(2)
+  set unitQuantity($core.double value) => $_setDouble(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUnitQuantity() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUnitQuantity() => $_clearField(2);
+
+  /// 보류 — 켜면 이 종목은 주문을 내지 않는다. 회차 목표는 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
+  /// 합성지수(스프레드)에는 그대로 남는다.
+  @$pb.TagNumber(3)
+  $core.bool get held => $_getBF(2);
+  @$pb.TagNumber(3)
+  set held($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHeld() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHeld() => $_clearField(3);
+}
+
+/// 바스켓 구성에 넣지 않은 PDF 항목.
+class PairV2BasketExcludedItem extends $pb.GeneratedMessage {
+  factory PairV2BasketExcludedItem({
+    $core.String? symbol,
+    $core.String? reason,
+  }) {
+    final result = create();
+    if (symbol != null) result.symbol = symbol;
+    if (reason != null) result.reason = reason;
+    return result;
+  }
+
+  PairV2BasketExcludedItem._();
+
+  factory PairV2BasketExcludedItem.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2BasketExcludedItem.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2BasketExcludedItem', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'symbol')
+    ..aOS(2, _omitFieldNames ? '' : 'reason')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2BasketExcludedItem clone() => PairV2BasketExcludedItem()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2BasketExcludedItem copyWith(void Function(PairV2BasketExcludedItem) updates) => super.copyWith((message) => updates(message as PairV2BasketExcludedItem)) as PairV2BasketExcludedItem;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2BasketExcludedItem create() => PairV2BasketExcludedItem._();
+  @$core.override
+  PairV2BasketExcludedItem createEmptyInstance() => create();
+  static $pb.PbList<PairV2BasketExcludedItem> createRepeated() => $pb.PbList<PairV2BasketExcludedItem>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2BasketExcludedItem getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2BasketExcludedItem>(create);
+  static PairV2BasketExcludedItem? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get symbol => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set symbol($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSymbol() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSymbol() => $_clearField(1);
+
+  /// 넣지 않은 이유 (예: "현금", "선물", "ETF", "해외")
+  @$pb.TagNumber(2)
+  $core.String get reason => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set reason($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasReason() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearReason() => $_clearField(2);
+}
+
+/// 바스켓 종목별 상태.
+class PairV2BasketItemState extends $pb.GeneratedMessage {
+  factory PairV2BasketItemState({
+    $core.String? symbol,
+    $core.double? unitQuantity,
+    $core.bool? held,
+    $core.bool? continuous,
+    $core.String? session,
+    $fixnum.Int64? targetQuantity,
+    $fixnum.Int64? filledQuantity,
+    $fixnum.Int64? liveQuantity,
+    $fixnum.Int64? nextRoundQuantity,
+    $core.String? lastRejection,
+  }) {
+    final result = create();
+    if (symbol != null) result.symbol = symbol;
+    if (unitQuantity != null) result.unitQuantity = unitQuantity;
+    if (held != null) result.held = held;
+    if (continuous != null) result.continuous = continuous;
+    if (session != null) result.session = session;
+    if (targetQuantity != null) result.targetQuantity = targetQuantity;
+    if (filledQuantity != null) result.filledQuantity = filledQuantity;
+    if (liveQuantity != null) result.liveQuantity = liveQuantity;
+    if (nextRoundQuantity != null) result.nextRoundQuantity = nextRoundQuantity;
+    if (lastRejection != null) result.lastRejection = lastRejection;
+    return result;
+  }
+
+  PairV2BasketItemState._();
+
+  factory PairV2BasketItemState.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2BasketItemState.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2BasketItemState', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'symbol')
+    ..a<$core.double>(2, _omitFieldNames ? '' : 'unitQuantity', $pb.PbFieldType.OD)
+    ..aOB(3, _omitFieldNames ? '' : 'held')
+    ..aOB(4, _omitFieldNames ? '' : 'continuous')
+    ..aOS(5, _omitFieldNames ? '' : 'session')
+    ..aInt64(6, _omitFieldNames ? '' : 'targetQuantity')
+    ..aInt64(7, _omitFieldNames ? '' : 'filledQuantity')
+    ..aInt64(8, _omitFieldNames ? '' : 'liveQuantity')
+    ..aInt64(9, _omitFieldNames ? '' : 'nextRoundQuantity')
+    ..aOS(10, _omitFieldNames ? '' : 'lastRejection')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2BasketItemState clone() => PairV2BasketItemState()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2BasketItemState copyWith(void Function(PairV2BasketItemState) updates) => super.copyWith((message) => updates(message as PairV2BasketItemState)) as PairV2BasketItemState;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2BasketItemState create() => PairV2BasketItemState._();
+  @$core.override
+  PairV2BasketItemState createEmptyInstance() => create();
+  static $pb.PbList<PairV2BasketItemState> createRepeated() => $pb.PbList<PairV2BasketItemState>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2BasketItemState getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2BasketItemState>(create);
+  static PairV2BasketItemState? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get symbol => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set symbol($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSymbol() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSymbol() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.double get unitQuantity => $_getN(1);
+  @$pb.TagNumber(2)
+  set unitQuantity($core.double value) => $_setDouble(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasUnitQuantity() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearUnitQuantity() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.bool get held => $_getBF(2);
+  @$pb.TagNumber(3)
+  set held($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHeld() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHeld() => $_clearField(3);
+
+  /// 최근 호가가 연속매매(접속) 세션인지 — 아니면 VI·단일가·거래정지 등. 시세를 아직 못 받았으면 false.
+  @$pb.TagNumber(4)
+  $core.bool get continuous => $_getBF(3);
+  @$pb.TagNumber(4)
+  set continuous($core.bool value) => $_setBool(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasContinuous() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearContinuous() => $_clearField(4);
+
+  /// 최근 호가 세션 이름(예: "VI장중단일가"). 시세가 없으면 빈 문자열.
+  @$pb.TagNumber(5)
+  $core.String get session => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set session($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasSession() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearSession() => $_clearField(5);
+
+  /// 완료회차까지 누적 목표 수량
+  @$pb.TagNumber(6)
+  $fixnum.Int64 get targetQuantity => $_getI64(5);
+  @$pb.TagNumber(6)
+  set targetQuantity($fixnum.Int64 value) => $_setInt64(5, value);
+  @$pb.TagNumber(6)
+  $core.bool hasTargetQuantity() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearTargetQuantity() => $_clearField(6);
+
+  /// 실행 세션 체결 수량
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get filledQuantity => $_getI64(6);
+  @$pb.TagNumber(7)
+  set filledQuantity($fixnum.Int64 value) => $_setInt64(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasFilledQuantity() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearFilledQuantity() => $_clearField(7);
+
+  /// 미체결 수량(거래소에 살아 있는 주문)
+  @$pb.TagNumber(8)
+  $fixnum.Int64 get liveQuantity => $_getI64(7);
+  @$pb.TagNumber(8)
+  set liveQuantity($fixnum.Int64 value) => $_setInt64(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasLiveQuantity() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearLiveQuantity() => $_clearField(8);
+
+  /// 다음 회차에 낼 수량(보류면 0). 실행 루프가 없으면 미설정.
+  @$pb.TagNumber(9)
+  $fixnum.Int64 get nextRoundQuantity => $_getI64(8);
+  @$pb.TagNumber(9)
+  set nextRoundQuantity($fixnum.Int64 value) => $_setInt64(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasNextRoundQuantity() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearNextRoundQuantity() => $_clearField(9);
+
+  /// 최근 거부·발주 전 검사 실패 사유 — 그 뒤 주문이 나가면 지운다. 없으면 빈 문자열.
+  @$pb.TagNumber(10)
+  $core.String get lastRejection => $_getSZ(9);
+  @$pb.TagNumber(10)
+  set lastRejection($core.String value) => $_setString(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasLastRejection() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearLastRejection() => $_clearField(10);
 }
 
 enum PairV2Pricing_Kind {
@@ -589,6 +976,7 @@ enum PairV2Pricing_Kind {
   indexTracking, 
   leverageFuture, 
   pdfDecompose, 
+  futureSpot, 
   notSet
 }
 
@@ -605,12 +993,14 @@ class PairV2Pricing extends $pb.GeneratedMessage {
     PairV2IndexTrackingPricing? indexTracking,
     PairV2LeverageFuturePricing? leverageFuture,
     PairV2PdfDecomposePricing? pdfDecompose,
+    PairV2FutureSpotPricing? futureSpot,
   }) {
     final result = create();
     if (linear != null) result.linear = linear;
     if (indexTracking != null) result.indexTracking = indexTracking;
     if (leverageFuture != null) result.leverageFuture = leverageFuture;
     if (pdfDecompose != null) result.pdfDecompose = pdfDecompose;
+    if (futureSpot != null) result.futureSpot = futureSpot;
     return result;
   }
 
@@ -624,14 +1014,16 @@ class PairV2Pricing extends $pb.GeneratedMessage {
     2 : PairV2Pricing_Kind.indexTracking,
     3 : PairV2Pricing_Kind.leverageFuture,
     4 : PairV2Pricing_Kind.pdfDecompose,
+    5 : PairV2Pricing_Kind.futureSpot,
     0 : PairV2Pricing_Kind.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2Pricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
-    ..oo(0, [1, 2, 3, 4])
+    ..oo(0, [1, 2, 3, 4, 5])
     ..aOM<PairV2LinearPricing>(1, _omitFieldNames ? '' : 'linear', subBuilder: PairV2LinearPricing.create)
     ..aOM<PairV2IndexTrackingPricing>(2, _omitFieldNames ? '' : 'indexTracking', subBuilder: PairV2IndexTrackingPricing.create)
     ..aOM<PairV2LeverageFuturePricing>(3, _omitFieldNames ? '' : 'leverageFuture', subBuilder: PairV2LeverageFuturePricing.create)
     ..aOM<PairV2PdfDecomposePricing>(4, _omitFieldNames ? '' : 'pdfDecompose', subBuilder: PairV2PdfDecomposePricing.create)
+    ..aOM<PairV2FutureSpotPricing>(5, _omitFieldNames ? '' : 'futureSpot', subBuilder: PairV2FutureSpotPricing.create)
     ..hasRequiredFields = false
   ;
 
@@ -705,6 +1097,23 @@ class PairV2Pricing extends $pb.GeneratedMessage {
   void clearPdfDecompose() => $_clearField(4);
   @$pb.TagNumber(4)
   PairV2PdfDecomposePricing ensurePdfDecompose() => $_ensure(3);
+
+  /// 현선물 — 바스켓 다리(주식)가 내재한 지수와 지수선물의 시장 basis(mmm FutureSpot 과 같은 식, 캐리·배당 보정 없음).
+  /// 스프레드 = 선물 발주가 − 합성지수, 합성지수 = 지수 전일종가 × Σ(단위수량 × 종목 가격) ÷ Σ(단위수량 × 종목 기준가).
+  /// 종목 가격은 그 다리 price_source 호가(= 발주가)이고, 보류 종목은 주문에서만 빠져 같은 쪽 호가로 지수에 남는다. 주문할
+  /// 가격이 없는 종목(그 쪽 호가가 빔)은 그 회차에 내지 않고 알리며, 지수에는 마지막 체결가(없으면 기준가)로 넣는다.
+  /// 단위 = 선물 가격 단위(포인트). 부등호는 선물 다리 방향 — 선물 매도(주식 매수)는 "초과", 선물 매수(주식 매도)는 "미만".
+  /// 바스켓 다리가 있는 페어 전용.
+  @$pb.TagNumber(5)
+  PairV2FutureSpotPricing get futureSpot => $_getN(4);
+  @$pb.TagNumber(5)
+  set futureSpot(PairV2FutureSpotPricing value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasFutureSpot() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearFutureSpot() => $_clearField(5);
+  @$pb.TagNumber(5)
+  PairV2FutureSpotPricing ensureFutureSpot() => $_ensure(4);
 }
 
 /// counter 가격 × k 선형 환산
@@ -868,6 +1277,37 @@ class PairV2PdfDecomposePricing extends $pb.GeneratedMessage {
   @$core.pragma('dart2js:noInline')
   static PairV2PdfDecomposePricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2PdfDecomposePricing>(create);
   static PairV2PdfDecomposePricing? _defaultInstance;
+}
+
+/// 현선물 pricing — 파라미터 없음.
+class PairV2FutureSpotPricing extends $pb.GeneratedMessage {
+  factory PairV2FutureSpotPricing() => create();
+
+  PairV2FutureSpotPricing._();
+
+  factory PairV2FutureSpotPricing.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2FutureSpotPricing.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2FutureSpotPricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2FutureSpotPricing clone() => PairV2FutureSpotPricing()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2FutureSpotPricing copyWith(void Function(PairV2FutureSpotPricing) updates) => super.copyWith((message) => updates(message as PairV2FutureSpotPricing)) as PairV2FutureSpotPricing;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2FutureSpotPricing create() => PairV2FutureSpotPricing._();
+  @$core.override
+  PairV2FutureSpotPricing createEmptyInstance() => create();
+  static $pb.PbList<PairV2FutureSpotPricing> createRepeated() => $pb.PbList<PairV2FutureSpotPricing>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2FutureSpotPricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2FutureSpotPricing>(create);
+  static PairV2FutureSpotPricing? _defaultInstance;
 }
 
 enum PairV2SpreadType_Kind {
@@ -1573,6 +2013,9 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
     $core.double? baseAverageFillPrice,
     $fixnum.Int64? counterFilledQty,
     $core.double? counterAverageFillPrice,
+    $core.int? basketOrderCount,
+    $core.double? basketAmount,
+    $core.int? basketSkippedCount,
   }) {
     final result = create();
     if (pairId != null) result.pairId = pairId;
@@ -1595,6 +2038,9 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
     if (baseAverageFillPrice != null) result.baseAverageFillPrice = baseAverageFillPrice;
     if (counterFilledQty != null) result.counterFilledQty = counterFilledQty;
     if (counterAverageFillPrice != null) result.counterAverageFillPrice = counterAverageFillPrice;
+    if (basketOrderCount != null) result.basketOrderCount = basketOrderCount;
+    if (basketAmount != null) result.basketAmount = basketAmount;
+    if (basketSkippedCount != null) result.basketSkippedCount = basketSkippedCount;
     return result;
   }
 
@@ -1624,6 +2070,9 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
     ..a<$core.double>(18, _omitFieldNames ? '' : 'baseAverageFillPrice', $pb.PbFieldType.OD)
     ..aInt64(19, _omitFieldNames ? '' : 'counterFilledQty')
     ..a<$core.double>(20, _omitFieldNames ? '' : 'counterAverageFillPrice', $pb.PbFieldType.OD)
+    ..a<$core.int>(21, _omitFieldNames ? '' : 'basketOrderCount', $pb.PbFieldType.OU3)
+    ..a<$core.double>(22, _omitFieldNames ? '' : 'basketAmount', $pb.PbFieldType.OD)
+    ..a<$core.int>(23, _omitFieldNames ? '' : 'basketSkippedCount', $pb.PbFieldType.OU3)
     ..hasRequiredFields = false
   ;
 
@@ -1685,7 +2134,7 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   @$pb.TagNumber(4)
   void clearTargetSpread() => $_clearField(4);
 
-  /// Base 측 주문 ID (발주 성공 시)
+  /// Base 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다
   @$pb.TagNumber(5)
   $fixnum.Int64 get baseOrderId => $_getI64(4);
   @$pb.TagNumber(5)
@@ -1695,7 +2144,7 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearBaseOrderId() => $_clearField(5);
 
-  /// Counter 측 주문 ID (발주 성공 시)
+  /// Counter 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다
   @$pb.TagNumber(6)
   $fixnum.Int64 get counterOrderId => $_getI64(5);
   @$pb.TagNumber(6)
@@ -1735,7 +2184,7 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   @$pb.TagNumber(8)
   void clearCounterPrice() => $_clearField(8);
 
-  /// base 발주 수량
+  /// base 발주 수량. 바스켓 다리면 바스켓 단위 수
   @$pb.TagNumber(9)
   $fixnum.Int64 get baseQty => $_getI64(8);
   @$pb.TagNumber(9)
@@ -1745,7 +2194,7 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   @$pb.TagNumber(9)
   void clearBaseQty() => $_clearField(9);
 
-  /// counter 발주 수량
+  /// counter 발주 수량. 바스켓 다리면 바스켓 단위 수
   @$pb.TagNumber(10)
   $fixnum.Int64 get counterQty => $_getI64(9);
   @$pb.TagNumber(10)
@@ -1797,7 +2246,8 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   @$pb.TagNumber(14)
   void clearDetail() => $_clearField(14);
 
-  /// base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)
+  /// base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
+  /// 바스켓 다리면 합성지수(포인트)
   @$pb.TagNumber(15)
   $core.double get baseOrderPrice => $_getN(14);
   @$pb.TagNumber(15)
@@ -1807,7 +2257,8 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   @$pb.TagNumber(15)
   void clearBaseOrderPrice() => $_clearField(15);
 
-  /// counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)
+  /// counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
+  /// 바스켓 다리면 합성지수(포인트)
   @$pb.TagNumber(16)
   $core.double get counterOrderPrice => $_getN(15);
   @$pb.TagNumber(16)
@@ -1856,6 +2307,36 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   $core.bool hasCounterAverageFillPrice() => $_has(19);
   @$pb.TagNumber(20)
   void clearCounterAverageFillPrice() => $_clearField(20);
+
+  /// 바스켓 다리 — 낸 종목 주문 건수
+  @$pb.TagNumber(21)
+  $core.int get basketOrderCount => $_getIZ(20);
+  @$pb.TagNumber(21)
+  set basketOrderCount($core.int value) => $_setUnsignedInt32(20, value);
+  @$pb.TagNumber(21)
+  $core.bool hasBasketOrderCount() => $_has(20);
+  @$pb.TagNumber(21)
+  void clearBasketOrderCount() => $_clearField(21);
+
+  /// 바스켓 다리 — 낸 주문 금액 합(발주가 × 수량, 원)
+  @$pb.TagNumber(22)
+  $core.double get basketAmount => $_getN(21);
+  @$pb.TagNumber(22)
+  set basketAmount($core.double value) => $_setDouble(21, value);
+  @$pb.TagNumber(22)
+  $core.bool hasBasketAmount() => $_has(21);
+  @$pb.TagNumber(22)
+  void clearBasketAmount() => $_clearField(22);
+
+  /// 바스켓 다리 — 이번 회차에 내지 않은 종목 수(보류·발주 전 검사 실패·주문 가격 없음)
+  @$pb.TagNumber(23)
+  $core.int get basketSkippedCount => $_getIZ(22);
+  @$pb.TagNumber(23)
+  set basketSkippedCount($core.int value) => $_setUnsignedInt32(22, value);
+  @$pb.TagNumber(23)
+  $core.bool hasBasketSkippedCount() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearBasketSkippedCount() => $_clearField(23);
 }
 
 class ListPairV2ExecutionLogsRequest extends $pb.GeneratedMessage {
@@ -2323,7 +2804,7 @@ class OrderPairV2UntilRoundResponse extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearAccepted() => $_clearField(1);
 
-  /// 요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다)
+  /// 요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다). 바스켓 다리면 종목 수량 합
   @$pb.TagNumber(2)
   $fixnum.Int64 get baseQuantity => $_getI64(1);
   @$pb.TagNumber(2)
@@ -2423,7 +2904,7 @@ class SubmitPairV2LegOrderRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearSlot() => $_clearField(2);
 
-  /// 수량 (> 0)
+  /// 수량 (> 0). 바스켓 다리면 단위 수 — 보류 안 된 종목마다 round(unit_quantity × 단위 수)
   @$pb.TagNumber(3)
   $fixnum.Int64 get quantity => $_getI64(2);
   @$pb.TagNumber(3)
@@ -2433,7 +2914,8 @@ class SubmitPairV2LegOrderRequest extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearQuantity() => $_clearField(3);
 
-  /// 지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다)
+  /// 지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다).
+  /// 바스켓 다리면 무시하고 limit_price_type(없으면 그 다리 price_source) 호가로 종목마다 낸다
   @$pb.TagNumber(4)
   $core.String get price => $_getSZ(3);
   @$pb.TagNumber(4)
@@ -2937,6 +3419,10 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
     $core.String? lastLaunchError,
     $fixnum.Int64? baseNextRoundQuantity,
     $fixnum.Int64? counterNextRoundQuantity,
+    $core.Iterable<$core.String>? nonContinuousSymbols,
+    $core.int? heldCount,
+    $core.double? heldAmountPct,
+    $core.double? basketIndex,
   }) {
     final result = create();
     if (pairV2 != null) result.pairV2 = pairV2;
@@ -2952,6 +3438,10 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
     if (lastLaunchError != null) result.lastLaunchError = lastLaunchError;
     if (baseNextRoundQuantity != null) result.baseNextRoundQuantity = baseNextRoundQuantity;
     if (counterNextRoundQuantity != null) result.counterNextRoundQuantity = counterNextRoundQuantity;
+    if (nonContinuousSymbols != null) result.nonContinuousSymbols.addAll(nonContinuousSymbols);
+    if (heldCount != null) result.heldCount = heldCount;
+    if (heldAmountPct != null) result.heldAmountPct = heldAmountPct;
+    if (basketIndex != null) result.basketIndex = basketIndex;
     return result;
   }
 
@@ -2974,6 +3464,10 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
     ..aOS(11, _omitFieldNames ? '' : 'lastLaunchError')
     ..aInt64(12, _omitFieldNames ? '' : 'baseNextRoundQuantity')
     ..aInt64(13, _omitFieldNames ? '' : 'counterNextRoundQuantity')
+    ..pPS(14, _omitFieldNames ? '' : 'nonContinuousSymbols')
+    ..a<$core.int>(15, _omitFieldNames ? '' : 'heldCount', $pb.PbFieldType.OU3)
+    ..a<$core.double>(16, _omitFieldNames ? '' : 'heldAmountPct', $pb.PbFieldType.OD)
+    ..a<$core.double>(17, _omitFieldNames ? '' : 'basketIndex', $pb.PbFieldType.OD)
     ..hasRequiredFields = false
   ;
 
@@ -3127,6 +3621,40 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
   $core.bool hasCounterNextRoundQuantity() => $_has(12);
   @$pb.TagNumber(13)
   void clearCounterNextRoundQuantity() => $_clearField(13);
+
+  /// 바스켓 다리 — 보류 안 된 종목 중 연속매매가 아닌(VI·단일가·거래정지 등) 종목. 알림만 보내고 발사는 막지 않는다.
+  @$pb.TagNumber(14)
+  $pb.PbList<$core.String> get nonContinuousSymbols => $_getList(13);
+
+  /// 바스켓 다리 — 보류 종목 수
+  @$pb.TagNumber(15)
+  $core.int get heldCount => $_getIZ(14);
+  @$pb.TagNumber(15)
+  set heldCount($core.int value) => $_setUnsignedInt32(14, value);
+  @$pb.TagNumber(15)
+  $core.bool hasHeldCount() => $_has(14);
+  @$pb.TagNumber(15)
+  void clearHeldCount() => $_clearField(15);
+
+  /// 바스켓 다리 — 보류 종목의 금액 비중 %(단위수량 × 기준가)
+  @$pb.TagNumber(16)
+  $core.double get heldAmountPct => $_getN(15);
+  @$pb.TagNumber(16)
+  set heldAmountPct($core.double value) => $_setDouble(15, value);
+  @$pb.TagNumber(16)
+  $core.bool hasHeldAmountPct() => $_has(15);
+  @$pb.TagNumber(16)
+  void clearHeldAmountPct() => $_clearField(16);
+
+  /// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가)
+  @$pb.TagNumber(17)
+  $core.double get basketIndex => $_getN(16);
+  @$pb.TagNumber(17)
+  set basketIndex($core.double value) => $_setDouble(16, value);
+  @$pb.TagNumber(17)
+  $core.bool hasBasketIndex() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearBasketIndex() => $_clearField(17);
 }
 
 /// 페어 주문 추적 행
@@ -3527,6 +4055,7 @@ class PairV2LegSummary extends $pb.GeneratedMessage {
     $fixnum.Int64? filledAmount,
     $fixnum.Int64? remainingAmount,
     $fixnum.Int64? autoCancelledQuantity,
+    $fixnum.Int64? orderedAmount,
   }) {
     final result = create();
     if (slot != null) result.slot = slot;
@@ -3538,6 +4067,7 @@ class PairV2LegSummary extends $pb.GeneratedMessage {
     if (filledAmount != null) result.filledAmount = filledAmount;
     if (remainingAmount != null) result.remainingAmount = remainingAmount;
     if (autoCancelledQuantity != null) result.autoCancelledQuantity = autoCancelledQuantity;
+    if (orderedAmount != null) result.orderedAmount = orderedAmount;
     return result;
   }
 
@@ -3556,6 +4086,7 @@ class PairV2LegSummary extends $pb.GeneratedMessage {
     ..aInt64(7, _omitFieldNames ? '' : 'filledAmount')
     ..aInt64(9, _omitFieldNames ? '' : 'remainingAmount')
     ..aInt64(10, _omitFieldNames ? '' : 'autoCancelledQuantity')
+    ..aInt64(11, _omitFieldNames ? '' : 'orderedAmount')
     ..hasRequiredFields = false
   ;
 
@@ -3585,6 +4116,7 @@ class PairV2LegSummary extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearSlot() => $_clearField(1);
 
+  /// 종목 심볼. 바스켓 다리면 비운다
   @$pb.TagNumber(2)
   $core.String get symbol => $_getSZ(1);
   @$pb.TagNumber(2)
@@ -3624,7 +4156,7 @@ class PairV2LegSummary extends $pb.GeneratedMessage {
   @$pb.TagNumber(5)
   void clearRemainingQuantity() => $_clearField(5);
 
-  /// 기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열)
+  /// 기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열). 바스켓 다리면 체결 합성지수(포인트)
   @$pb.TagNumber(6)
   $core.String get averageFillPrice => $_getSZ(5);
   @$pb.TagNumber(6)
@@ -3663,6 +4195,16 @@ class PairV2LegSummary extends $pb.GeneratedMessage {
   $core.bool hasAutoCancelledQuantity() => $_has(8);
   @$pb.TagNumber(10)
   void clearAutoCancelledQuantity() => $_clearField(10);
+
+  /// 기준 영업일 발주 금액(원) — 신규 주문만(정정은 잔량 이동이라 제외). 바스켓 다리는 이 금액·체결금액으로 본다.
+  @$pb.TagNumber(11)
+  $fixnum.Int64 get orderedAmount => $_getI64(9);
+  @$pb.TagNumber(11)
+  set orderedAmount($fixnum.Int64 value) => $_setInt64(9, value);
+  @$pb.TagNumber(11)
+  $core.bool hasOrderedAmount() => $_has(9);
+  @$pb.TagNumber(11)
+  void clearOrderedAmount() => $_clearField(11);
 }
 
 class GetPairV2OrderSummaryRequest extends $pb.GeneratedMessage {
@@ -3796,6 +4338,302 @@ class GetPairV2OrderSummaryResponse extends $pb.GeneratedMessage {
   $core.bool hasFilledSpread() => $_has(2);
   @$pb.TagNumber(3)
   void clearFilledSpread() => $_clearField(3);
+}
+
+class PreviewPairV2BasketRequest extends $pb.GeneratedMessage {
+  factory PreviewPairV2BasketRequest({
+    $core.String? sourceEtf,
+    $core.String? future,
+  }) {
+    final result = create();
+    if (sourceEtf != null) result.sourceEtf = sourceEtf;
+    if (future != null) result.future = future;
+    return result;
+  }
+
+  PreviewPairV2BasketRequest._();
+
+  factory PreviewPairV2BasketRequest.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PreviewPairV2BasketRequest.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PreviewPairV2BasketRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'sourceEtf')
+    ..aOS(2, _omitFieldNames ? '' : 'future')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PreviewPairV2BasketRequest clone() => PreviewPairV2BasketRequest()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PreviewPairV2BasketRequest copyWith(void Function(PreviewPairV2BasketRequest) updates) => super.copyWith((message) => updates(message as PreviewPairV2BasketRequest)) as PreviewPairV2BasketRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PreviewPairV2BasketRequest create() => PreviewPairV2BasketRequest._();
+  @$core.override
+  PreviewPairV2BasketRequest createEmptyInstance() => create();
+  static $pb.PbList<PreviewPairV2BasketRequest> createRepeated() => $pb.PbList<PreviewPairV2BasketRequest>();
+  @$core.pragma('dart2js:noInline')
+  static PreviewPairV2BasketRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PreviewPairV2BasketRequest>(create);
+  static PreviewPairV2BasketRequest? _defaultInstance;
+
+  /// 구성을 불러올 ETF 심볼(예: KODEX 200 A069500, KODEX 코스닥150 A229200)
+  @$pb.TagNumber(1)
+  $core.String get sourceEtf => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set sourceEtf($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSourceEtf() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSourceEtf() => $_clearField(1);
+
+  /// 상대 다리 지수선물 심볼 — 승수로 1단위(선물 1계약) 크기를 정한다
+  @$pb.TagNumber(2)
+  $core.String get future => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set future($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasFuture() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearFuture() => $_clearField(2);
+}
+
+class PreviewPairV2BasketResponse extends $pb.GeneratedMessage {
+  factory PreviewPairV2BasketResponse({
+    PairV2Basket? basket,
+    $core.double? basketAmountPerUnit,
+    $core.double? futureAmountPerUnit,
+    $core.Iterable<PairV2BasketExcludedItem>? excluded,
+  }) {
+    final result = create();
+    if (basket != null) result.basket = basket;
+    if (basketAmountPerUnit != null) result.basketAmountPerUnit = basketAmountPerUnit;
+    if (futureAmountPerUnit != null) result.futureAmountPerUnit = futureAmountPerUnit;
+    if (excluded != null) result.excluded.addAll(excluded);
+    return result;
+  }
+
+  PreviewPairV2BasketResponse._();
+
+  factory PreviewPairV2BasketResponse.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PreviewPairV2BasketResponse.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PreviewPairV2BasketResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOM<PairV2Basket>(1, _omitFieldNames ? '' : 'basket', subBuilder: PairV2Basket.create)
+    ..a<$core.double>(2, _omitFieldNames ? '' : 'basketAmountPerUnit', $pb.PbFieldType.OD)
+    ..a<$core.double>(3, _omitFieldNames ? '' : 'futureAmountPerUnit', $pb.PbFieldType.OD)
+    ..pc<PairV2BasketExcludedItem>(4, _omitFieldNames ? '' : 'excluded', $pb.PbFieldType.PM, subBuilder: PairV2BasketExcludedItem.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PreviewPairV2BasketResponse clone() => PreviewPairV2BasketResponse()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PreviewPairV2BasketResponse copyWith(void Function(PreviewPairV2BasketResponse) updates) => super.copyWith((message) => updates(message as PreviewPairV2BasketResponse)) as PreviewPairV2BasketResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PreviewPairV2BasketResponse create() => PreviewPairV2BasketResponse._();
+  @$core.override
+  PreviewPairV2BasketResponse createEmptyInstance() => create();
+  static $pb.PbList<PreviewPairV2BasketResponse> createRepeated() => $pb.PbList<PreviewPairV2BasketResponse>();
+  @$core.pragma('dart2js:noInline')
+  static PreviewPairV2BasketResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PreviewPairV2BasketResponse>(create);
+  static PreviewPairV2BasketResponse? _defaultInstance;
+
+  /// 불러온 구성(held 는 모두 false)
+  @$pb.TagNumber(1)
+  PairV2Basket get basket => $_getN(0);
+  @$pb.TagNumber(1)
+  set basket(PairV2Basket value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBasket() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBasket() => $_clearField(1);
+  @$pb.TagNumber(1)
+  PairV2Basket ensureBasket() => $_ensure(0);
+
+  /// 1단위 바스켓 금액 = Σ(단위수량 × 기준가), 원
+  @$pb.TagNumber(2)
+  $core.double get basketAmountPerUnit => $_getN(1);
+  @$pb.TagNumber(2)
+  set basketAmountPerUnit($core.double value) => $_setDouble(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBasketAmountPerUnit() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBasketAmountPerUnit() => $_clearField(2);
+
+  /// 선물 1계약 금액 = 선물 전일종가 × 승수, 원 — basket_amount_per_unit 과 비교용
+  @$pb.TagNumber(3)
+  $core.double get futureAmountPerUnit => $_getN(2);
+  @$pb.TagNumber(3)
+  set futureAmountPerUnit($core.double value) => $_setDouble(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFutureAmountPerUnit() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFutureAmountPerUnit() => $_clearField(3);
+
+  /// 구성에 넣지 않은 PDF 항목
+  @$pb.TagNumber(4)
+  $pb.PbList<PairV2BasketExcludedItem> get excluded => $_getList(3);
+}
+
+class SetPairV2BasketHoldRequest extends $pb.GeneratedMessage {
+  factory SetPairV2BasketHoldRequest({
+    $core.String? pairV2,
+    $core.Iterable<$core.String>? symbols,
+    $core.bool? held,
+  }) {
+    final result = create();
+    if (pairV2 != null) result.pairV2 = pairV2;
+    if (symbols != null) result.symbols.addAll(symbols);
+    if (held != null) result.held = held;
+    return result;
+  }
+
+  SetPairV2BasketHoldRequest._();
+
+  factory SetPairV2BasketHoldRequest.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory SetPairV2BasketHoldRequest.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SetPairV2BasketHoldRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'pairV2')
+    ..pPS(2, _omitFieldNames ? '' : 'symbols')
+    ..aOB(3, _omitFieldNames ? '' : 'held')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetPairV2BasketHoldRequest clone() => SetPairV2BasketHoldRequest()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  SetPairV2BasketHoldRequest copyWith(void Function(SetPairV2BasketHoldRequest) updates) => super.copyWith((message) => updates(message as SetPairV2BasketHoldRequest)) as SetPairV2BasketHoldRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static SetPairV2BasketHoldRequest create() => SetPairV2BasketHoldRequest._();
+  @$core.override
+  SetPairV2BasketHoldRequest createEmptyInstance() => create();
+  static $pb.PbList<SetPairV2BasketHoldRequest> createRepeated() => $pb.PbList<SetPairV2BasketHoldRequest>();
+  @$core.pragma('dart2js:noInline')
+  static SetPairV2BasketHoldRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<SetPairV2BasketHoldRequest>(create);
+  static SetPairV2BasketHoldRequest? _defaultInstance;
+
+  /// 리소스 이름 (pair_v2s/{id})
+  @$pb.TagNumber(1)
+  $core.String get pairV2 => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pairV2($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPairV2() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPairV2() => $_clearField(1);
+
+  /// 바꿀 종목 심볼(바스켓 구성에 있어야 한다)
+  @$pb.TagNumber(2)
+  $pb.PbList<$core.String> get symbols => $_getList(1);
+
+  /// true = 보류, false = 보류 해제
+  @$pb.TagNumber(3)
+  $core.bool get held => $_getBF(2);
+  @$pb.TagNumber(3)
+  set held($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasHeld() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearHeld() => $_clearField(3);
+}
+
+class ListPairV2BasketItemsRequest extends $pb.GeneratedMessage {
+  factory ListPairV2BasketItemsRequest({
+    $core.String? pairV2,
+  }) {
+    final result = create();
+    if (pairV2 != null) result.pairV2 = pairV2;
+    return result;
+  }
+
+  ListPairV2BasketItemsRequest._();
+
+  factory ListPairV2BasketItemsRequest.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory ListPairV2BasketItemsRequest.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ListPairV2BasketItemsRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'pairV2')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPairV2BasketItemsRequest clone() => ListPairV2BasketItemsRequest()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPairV2BasketItemsRequest copyWith(void Function(ListPairV2BasketItemsRequest) updates) => super.copyWith((message) => updates(message as ListPairV2BasketItemsRequest)) as ListPairV2BasketItemsRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ListPairV2BasketItemsRequest create() => ListPairV2BasketItemsRequest._();
+  @$core.override
+  ListPairV2BasketItemsRequest createEmptyInstance() => create();
+  static $pb.PbList<ListPairV2BasketItemsRequest> createRepeated() => $pb.PbList<ListPairV2BasketItemsRequest>();
+  @$core.pragma('dart2js:noInline')
+  static ListPairV2BasketItemsRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ListPairV2BasketItemsRequest>(create);
+  static ListPairV2BasketItemsRequest? _defaultInstance;
+
+  /// 리소스 이름 (pair_v2s/{id})
+  @$pb.TagNumber(1)
+  $core.String get pairV2 => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set pairV2($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPairV2() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPairV2() => $_clearField(1);
+}
+
+class ListPairV2BasketItemsResponse extends $pb.GeneratedMessage {
+  factory ListPairV2BasketItemsResponse({
+    $core.Iterable<PairV2BasketItemState>? items,
+  }) {
+    final result = create();
+    if (items != null) result.items.addAll(items);
+    return result;
+  }
+
+  ListPairV2BasketItemsResponse._();
+
+  factory ListPairV2BasketItemsResponse.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory ListPairV2BasketItemsResponse.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ListPairV2BasketItemsResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..pc<PairV2BasketItemState>(1, _omitFieldNames ? '' : 'items', $pb.PbFieldType.PM, subBuilder: PairV2BasketItemState.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPairV2BasketItemsResponse clone() => ListPairV2BasketItemsResponse()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ListPairV2BasketItemsResponse copyWith(void Function(ListPairV2BasketItemsResponse) updates) => super.copyWith((message) => updates(message as ListPairV2BasketItemsResponse)) as ListPairV2BasketItemsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ListPairV2BasketItemsResponse create() => ListPairV2BasketItemsResponse._();
+  @$core.override
+  ListPairV2BasketItemsResponse createEmptyInstance() => create();
+  static $pb.PbList<ListPairV2BasketItemsResponse> createRepeated() => $pb.PbList<ListPairV2BasketItemsResponse>();
+  @$core.pragma('dart2js:noInline')
+  static ListPairV2BasketItemsResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ListPairV2BasketItemsResponse>(create);
+  static ListPairV2BasketItemsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<PairV2BasketItemState> get items => $_getList(0);
 }
 
 

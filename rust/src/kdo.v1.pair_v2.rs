@@ -136,7 +136,7 @@ pub struct PairV2 {
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct PairV2Entry {
-    /// 종목 심볼
+    /// 종목 심볼. 바스켓 다리면 비운다
     #[prost(string, tag="1")]
     pub symbol: ::prost::alloc::string::String,
     /// 주문에 사용할 펀드 코드
@@ -148,6 +148,7 @@ pub struct PairV2Entry {
     pub side: i32,
     /// 1회 발주량 (base/counter 모두 명시). 회차 발주량은 누적 목표 − 세션 발주수량이라
     /// 취소·거부분을 되메우는 회차에서는 이보다 클 수 있다 (PairV2.total_rounds 참조).
+    /// 바스켓 다리면 1회 바스켓 단위 수다 (1단위 = 선물 1계약 상당, PairV2BasketItem.unit_quantity).
     #[prost(int64, tag="4")]
     pub quantity: i64,
     /// 호가 위치 — 스프레드 측정 기준이자 발주 가격. 미지정(UNSPECIFIED) 시 도메인 기본값
@@ -161,6 +162,88 @@ pub struct PairV2Entry {
     /// PT 를 모르는 구 클라이언트가 다리를 고쳐도 PT 가 00 으로 돌아가지 않게. 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
     #[prost(enumeration="super::common::ProgramTrading", optional, tag="8")]
     pub program_trading: ::core::option::Option<i32>,
+    /// 바스켓 다리 — 있으면 이 다리는 주식 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot 일 때만 쓸 수 있고,
+    /// 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
+    /// 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
+    /// SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
+    #[prost(message, optional, tag="9")]
+    pub basket: ::core::option::Option<PairV2Basket>,
+}
+// ============================================================================
+// Basket Leg (바스켓 다리)
+// ============================================================================
+
+/// 바스켓 다리 구성 — 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은 방식).
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PairV2Basket {
+    /// 구성을 불러온 ETF 심볼 (PDF 출처)
+    #[prost(string, tag="1")]
+    pub source_etf: ::prost::alloc::string::String,
+    /// 구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded).
+    #[prost(message, repeated, tag="2")]
+    pub items: ::prost::alloc::vec::Vec<PairV2BasketItem>,
+    /// 구성을 불러온 시각 — 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+    #[prost(message, optional, tag="3")]
+    pub loaded_at: ::core::option::Option<super::super::super::google::protobuf::Timestamp>,
+}
+/// 바스켓 구성종목 하나.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PairV2BasketItem {
+    /// 종목 심볼(주식)
+    #[prost(string, tag="1")]
+    pub symbol: ::prost::alloc::string::String,
+    /// 1단위(선물 1계약 상당)당 주식 수 = PDF 1CU 수량 × 선물승수 ÷ (ETF CU × ETF 추종배수). 소수다 — k회차까지 누적 목표는
+    /// round(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음).
+    #[prost(double, tag="2")]
+    pub unit_quantity: f64,
+    /// 보류 — 켜면 이 종목은 주문을 내지 않는다. 회차 목표는 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
+    /// 합성지수(스프레드)에는 그대로 남는다.
+    #[prost(bool, tag="3")]
+    pub held: bool,
+}
+/// 바스켓 구성에 넣지 않은 PDF 항목.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PairV2BasketExcludedItem {
+    #[prost(string, tag="1")]
+    pub symbol: ::prost::alloc::string::String,
+    /// 넣지 않은 이유 (예: "현금", "선물", "ETF", "해외")
+    #[prost(string, tag="2")]
+    pub reason: ::prost::alloc::string::String,
+}
+/// 바스켓 종목별 상태.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PairV2BasketItemState {
+    #[prost(string, tag="1")]
+    pub symbol: ::prost::alloc::string::String,
+    #[prost(double, tag="2")]
+    pub unit_quantity: f64,
+    #[prost(bool, tag="3")]
+    pub held: bool,
+    /// 최근 호가가 연속매매(접속) 세션인지 — 아니면 VI·단일가·거래정지 등. 시세를 아직 못 받았으면 false.
+    #[prost(bool, tag="4")]
+    pub continuous: bool,
+    /// 최근 호가 세션 이름(예: "VI장중단일가"). 시세가 없으면 빈 문자열.
+    #[prost(string, tag="5")]
+    pub session: ::prost::alloc::string::String,
+    /// 완료회차까지 누적 목표 수량
+    #[prost(int64, tag="6")]
+    pub target_quantity: i64,
+    /// 실행 세션 체결 수량
+    #[prost(int64, tag="7")]
+    pub filled_quantity: i64,
+    /// 미체결 수량(거래소에 살아 있는 주문)
+    #[prost(int64, tag="8")]
+    pub live_quantity: i64,
+    /// 다음 회차에 낼 수량(보류면 0). 실행 루프가 없으면 미설정.
+    #[prost(int64, optional, tag="9")]
+    pub next_round_quantity: ::core::option::Option<i64>,
+    /// 최근 거부·발주 전 검사 실패 사유 — 그 뒤 주문이 나가면 지운다. 없으면 빈 문자열.
+    #[prost(string, tag="10")]
+    pub last_rejection: ::prost::alloc::string::String,
 }
 // ============================================================================
 // Pricing
@@ -176,7 +259,7 @@ pub struct PairV2Entry {
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct PairV2Pricing {
-    #[prost(oneof="pair_v2_pricing::Kind", tags="1, 2, 3, 4")]
+    #[prost(oneof="pair_v2_pricing::Kind", tags="1, 2, 3, 4, 5")]
     pub kind: ::core::option::Option<pair_v2_pricing::Kind>,
 }
 /// Nested message and enum types in `PairV2Pricing`.
@@ -199,6 +282,14 @@ pub mod pair_v2_pricing {
         /// PDF flatten(단일 선물 + Cash) 기반 선형 환산. flattened 구성 필수.
         #[prost(message, tag="4")]
         PdfDecompose(super::PairV2PdfDecomposePricing),
+        /// 현선물 — 바스켓 다리(주식)가 내재한 지수와 지수선물의 시장 basis(mmm FutureSpot 과 같은 식, 캐리·배당 보정 없음).
+        /// 스프레드 = 선물 발주가 − 합성지수, 합성지수 = 지수 전일종가 × Σ(단위수량 × 종목 가격) ÷ Σ(단위수량 × 종목 기준가).
+        /// 종목 가격은 그 다리 price_source 호가(= 발주가)이고, 보류 종목은 주문에서만 빠져 같은 쪽 호가로 지수에 남는다. 주문할
+        /// 가격이 없는 종목(그 쪽 호가가 빔)은 그 회차에 내지 않고 알리며, 지수에는 마지막 체결가(없으면 기준가)로 넣는다.
+        /// 단위 = 선물 가격 단위(포인트). 부등호는 선물 다리 방향 — 선물 매도(주식 매수)는 "초과", 선물 매수(주식 매도)는 "미만".
+        /// 바스켓 다리가 있는 페어 전용.
+        #[prost(message, tag="5")]
+        FutureSpot(super::PairV2FutureSpotPricing),
     }
 }
 /// counter 가격 × k 선형 환산
@@ -227,6 +318,11 @@ pub struct PairV2LeverageFuturePricing {
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct PairV2PdfDecomposePricing {
+}
+/// 현선물 pricing — 파라미터 없음.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct PairV2FutureSpotPricing {
 }
 // ============================================================================
 // Spread (DEPRECATED — PairV2Pricing 으로 대체)
@@ -395,10 +491,10 @@ pub struct PairV2ExecutionLog {
     /// 그 시점의 목표 스프레드 (설정 변경 이력 추적용)
     #[prost(double, tag="4")]
     pub target_spread: f64,
-    /// Base 측 주문 ID (발주 성공 시)
+    /// Base 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다
     #[prost(uint64, optional, tag="5")]
     pub base_order_id: ::core::option::Option<u64>,
-    /// Counter 측 주문 ID (발주 성공 시)
+    /// Counter 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다
     #[prost(uint64, optional, tag="6")]
     pub counter_order_id: ::core::option::Option<u64>,
     /// \[DEPRECATED\] base 발주가의 정수 원 절삭값(선물 900.75 → 900). base_order_price 를 쓴다.
@@ -411,16 +507,18 @@ pub struct PairV2ExecutionLog {
     #[deprecated]
     #[prost(int64, tag="8")]
     pub counter_price: i64,
-    /// base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)
+    /// base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
+    /// 바스켓 다리면 합성지수(포인트)
     #[prost(double, tag="15")]
     pub base_order_price: f64,
-    /// counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)
+    /// counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
+    /// 바스켓 다리면 합성지수(포인트)
     #[prost(double, tag="16")]
     pub counter_order_price: f64,
-    /// base 발주 수량
+    /// base 발주 수량. 바스켓 다리면 바스켓 단위 수
     #[prost(int64, tag="9")]
     pub base_qty: i64,
-    /// counter 발주 수량
+    /// counter 발주 수량. 바스켓 다리면 바스켓 단위 수
     #[prost(int64, tag="10")]
     pub counter_qty: i64,
     /// base 체결 수량 — 이 발사 회차 주문(정정 주문 포함)의 체결 합, 조회 시점 기준
@@ -447,6 +545,15 @@ pub struct PairV2ExecutionLog {
     /// 상세 내용 (오류 메시지 등, optional)
     #[prost(string, optional, tag="14")]
     pub detail: ::core::option::Option<::prost::alloc::string::String>,
+    /// 바스켓 다리 — 낸 종목 주문 건수
+    #[prost(uint32, tag="21")]
+    pub basket_order_count: u32,
+    /// 바스켓 다리 — 낸 주문 금액 합(발주가 × 수량, 원)
+    #[prost(double, tag="22")]
+    pub basket_amount: f64,
+    /// 바스켓 다리 — 이번 회차에 내지 않은 종목 수(보류·발주 전 검사 실패·주문 가격 없음)
+    #[prost(uint32, tag="23")]
+    pub basket_skipped_count: u32,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -537,7 +644,7 @@ pub struct OrderPairV2UntilRoundResponse {
     /// 큐잉 성공 여부 (실제 발주는 핫루프 다음 tick 에서 실행)
     #[prost(bool, tag="1")]
     pub accepted: bool,
-    /// 요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다)
+    /// 요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다). 바스켓 다리면 종목 수량 합
     #[prost(int64, tag="2")]
     pub base_quantity: i64,
     #[prost(int64, tag="3")]
@@ -552,10 +659,11 @@ pub struct SubmitPairV2LegOrderRequest {
     /// 주문할 다리 (BASE / COUNTER) — 종목·펀드·LP 여부는 그 다리 설정을 쓴다 (매매방향은 side 로 확인한다)
     #[prost(enumeration="PairV2Slot", tag="2")]
     pub slot: i32,
-    /// 수량 (> 0)
+    /// 수량 (> 0). 바스켓 다리면 단위 수 — 보류 안 된 종목마다 round(unit_quantity × 단위 수)
     #[prost(int64, tag="3")]
     pub quantity: i64,
-    /// 지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다)
+    /// 지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다).
+    /// 바스켓 다리면 무시하고 limit_price_type(없으면 그 다리 price_source) 호가로 종목마다 낸다
     #[prost(string, tag="4")]
     pub price: ::prost::alloc::string::String,
     /// 지정가 가격 결정 방식 (미지정 시 price 를 쓴다)
@@ -696,6 +804,18 @@ pub struct PairV2StatusUpdate {
     pub base_next_round_quantity: ::core::option::Option<i64>,
     #[prost(int64, optional, tag="13")]
     pub counter_next_round_quantity: ::core::option::Option<i64>,
+    /// 바스켓 다리 — 보류 안 된 종목 중 연속매매가 아닌(VI·단일가·거래정지 등) 종목. 알림만 보내고 발사는 막지 않는다.
+    #[prost(string, repeated, tag="14")]
+    pub non_continuous_symbols: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// 바스켓 다리 — 보류 종목 수
+    #[prost(uint32, tag="15")]
+    pub held_count: u32,
+    /// 바스켓 다리 — 보류 종목의 금액 비중 %(단위수량 × 기준가)
+    #[prost(double, optional, tag="16")]
+    pub held_amount_pct: ::core::option::Option<f64>,
+    /// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가)
+    #[prost(double, optional, tag="17")]
+    pub basket_index: ::core::option::Option<f64>,
 }
 /// 페어 주문 추적 행
 #[allow(clippy::derive_partial_eq_without_eq)]
@@ -771,6 +891,7 @@ pub struct ListPairV2OrdersResponse {
 pub struct PairV2LegSummary {
     #[prost(enumeration="PairV2Slot", tag="1")]
     pub slot: i32,
+    /// 종목 심볼. 바스켓 다리면 비운다
     #[prost(string, tag="2")]
     pub symbol: ::prost::alloc::string::String,
     /// 기준 영업일 발주 수량 (신규 주문만 — 정정은 잔량 이동이라 제외)
@@ -782,7 +903,7 @@ pub struct PairV2LegSummary {
     /// 살아있는 주문의 미체결(호가에 남아 있는 수량) 합 — 기준 영업일과 무관하게 전체
     #[prost(int64, tag="5")]
     pub remaining_quantity: i64,
-    /// 기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열)
+    /// 기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열). 바스켓 다리면 체결 합성지수(포인트)
     #[prost(string, tag="6")]
     pub average_fill_price: ::prost::alloc::string::String,
     /// 기준 영업일 체결금액 (원 — 선물은 계약승수 반영)
@@ -794,6 +915,9 @@ pub struct PairV2LegSummary {
     /// 기준 영업일 자동취소 수량 (명시적 취소 제외)
     #[prost(int64, tag="10")]
     pub auto_cancelled_quantity: i64,
+    /// 기준 영업일 발주 금액(원) — 신규 주문만(정정은 잔량 이동이라 제외). 바스켓 다리는 이 금액·체결금액으로 본다.
+    #[prost(int64, tag="11")]
+    pub ordered_amount: i64,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -823,6 +947,62 @@ pub struct GetPairV2OrderSummaryResponse {
     /// 어느 한 다리라도 당일 체결이 없거나 스프레드를 잴 수 없으면(상품 조회·NAV 환산 준비 실패) 미설정.
     #[prost(double, optional, tag="3")]
     pub filled_spread: ::core::option::Option<f64>,
+}
+// ============================================================================
+// Request / Response Messages — Basket Leg
+// ============================================================================
+
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PreviewPairV2BasketRequest {
+    /// 구성을 불러올 ETF 심볼(예: KODEX 200 A069500, KODEX 코스닥150 A229200)
+    #[prost(string, tag="1")]
+    pub source_etf: ::prost::alloc::string::String,
+    /// 상대 다리 지수선물 심볼 — 승수로 1단위(선물 1계약) 크기를 정한다
+    #[prost(string, tag="2")]
+    pub future: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PreviewPairV2BasketResponse {
+    /// 불러온 구성(held 는 모두 false)
+    #[prost(message, optional, tag="1")]
+    pub basket: ::core::option::Option<PairV2Basket>,
+    /// 1단위 바스켓 금액 = Σ(단위수량 × 기준가), 원
+    #[prost(double, tag="2")]
+    pub basket_amount_per_unit: f64,
+    /// 선물 1계약 금액 = 선물 전일종가 × 승수, 원 — basket_amount_per_unit 과 비교용
+    #[prost(double, tag="3")]
+    pub future_amount_per_unit: f64,
+    /// 구성에 넣지 않은 PDF 항목
+    #[prost(message, repeated, tag="4")]
+    pub excluded: ::prost::alloc::vec::Vec<PairV2BasketExcludedItem>,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct SetPairV2BasketHoldRequest {
+    /// 리소스 이름 (pair_v2s/{id})
+    #[prost(string, tag="1")]
+    pub pair_v2: ::prost::alloc::string::String,
+    /// 바꿀 종목 심볼(바스켓 구성에 있어야 한다)
+    #[prost(string, repeated, tag="2")]
+    pub symbols: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// true = 보류, false = 보류 해제
+    #[prost(bool, tag="3")]
+    pub held: bool,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListPairV2BasketItemsRequest {
+    /// 리소스 이름 (pair_v2s/{id})
+    #[prost(string, tag="1")]
+    pub pair_v2: ::prost::alloc::string::String,
+}
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ListPairV2BasketItemsResponse {
+    #[prost(message, repeated, tag="1")]
+    pub items: ::prost::alloc::vec::Vec<PairV2BasketItemState>,
 }
 // ============================================================================
 // Pair Status

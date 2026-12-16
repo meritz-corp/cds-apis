@@ -922,6 +922,26 @@ func (mr *MockPairV2ServiceClientMockRecorder) LaunchPairV2Once(ctx, in interfac
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LaunchPairV2Once", reflect.TypeOf((*MockPairV2ServiceClient)(nil).LaunchPairV2Once), varargs...)
 }
 
+// ListPairV2BasketItems mocks base method.
+func (m *MockPairV2ServiceClient) ListPairV2BasketItems(ctx context.Context, in *ListPairV2BasketItemsRequest, opts ...grpc.CallOption) (*ListPairV2BasketItemsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListPairV2BasketItems", varargs...)
+	ret0, _ := ret[0].(*ListPairV2BasketItemsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPairV2BasketItems indicates an expected call of ListPairV2BasketItems.
+func (mr *MockPairV2ServiceClientMockRecorder) ListPairV2BasketItems(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPairV2BasketItems", reflect.TypeOf((*MockPairV2ServiceClient)(nil).ListPairV2BasketItems), varargs...)
+}
+
 // ListPairV2ExecutionLogs mocks base method.
 func (m *MockPairV2ServiceClient) ListPairV2ExecutionLogs(ctx context.Context, in *ListPairV2ExecutionLogsRequest, opts ...grpc.CallOption) (*ListPairV2ExecutionLogsResponse, error) {
 	m.ctrl.T.Helper()
@@ -1022,6 +1042,26 @@ func (mr *MockPairV2ServiceClientMockRecorder) PausePairV2(ctx, in interface{}, 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PausePairV2", reflect.TypeOf((*MockPairV2ServiceClient)(nil).PausePairV2), varargs...)
 }
 
+// PreviewPairV2Basket mocks base method.
+func (m *MockPairV2ServiceClient) PreviewPairV2Basket(ctx context.Context, in *PreviewPairV2BasketRequest, opts ...grpc.CallOption) (*PreviewPairV2BasketResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "PreviewPairV2Basket", varargs...)
+	ret0, _ := ret[0].(*PreviewPairV2BasketResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PreviewPairV2Basket indicates an expected call of PreviewPairV2Basket.
+func (mr *MockPairV2ServiceClientMockRecorder) PreviewPairV2Basket(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PreviewPairV2Basket", reflect.TypeOf((*MockPairV2ServiceClient)(nil).PreviewPairV2Basket), varargs...)
+}
+
 // ResetPairV2Session mocks base method.
 func (m *MockPairV2ServiceClient) ResetPairV2Session(ctx context.Context, in *ResetPairV2SessionRequest, opts ...grpc.CallOption) (*PairV2, error) {
 	m.ctrl.T.Helper()
@@ -1040,6 +1080,26 @@ func (mr *MockPairV2ServiceClientMockRecorder) ResetPairV2Session(ctx, in interf
 	mr.mock.ctrl.T.Helper()
 	varargs := append([]interface{}{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ResetPairV2Session", reflect.TypeOf((*MockPairV2ServiceClient)(nil).ResetPairV2Session), varargs...)
+}
+
+// SetPairV2BasketHold mocks base method.
+func (m *MockPairV2ServiceClient) SetPairV2BasketHold(ctx context.Context, in *SetPairV2BasketHoldRequest, opts ...grpc.CallOption) (*PairV2, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "SetPairV2BasketHold", varargs...)
+	ret0, _ := ret[0].(*PairV2)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SetPairV2BasketHold indicates an expected call of SetPairV2BasketHold.
+func (mr *MockPairV2ServiceClientMockRecorder) SetPairV2BasketHold(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetPairV2BasketHold", reflect.TypeOf((*MockPairV2ServiceClient)(nil).SetPairV2BasketHold), varargs...)
 }
 
 // StreamPairV2OrderSummary mocks base method.
@@ -1285,6 +1345,21 @@ func (mr *MockPairV2ServiceServerMockRecorder) LaunchPairV2Once(ctx, in interfac
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LaunchPairV2Once", reflect.TypeOf((*MockPairV2ServiceServer)(nil).LaunchPairV2Once), ctx, in)
 }
 
+// ListPairV2BasketItems mocks base method.
+func (m *MockPairV2ServiceServer) ListPairV2BasketItems(ctx context.Context, in *ListPairV2BasketItemsRequest) (*ListPairV2BasketItemsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListPairV2BasketItems", ctx, in)
+	ret0, _ := ret[0].(*ListPairV2BasketItemsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListPairV2BasketItems indicates an expected call of ListPairV2BasketItems.
+func (mr *MockPairV2ServiceServerMockRecorder) ListPairV2BasketItems(ctx, in interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPairV2BasketItems", reflect.TypeOf((*MockPairV2ServiceServer)(nil).ListPairV2BasketItems), ctx, in)
+}
+
 // ListPairV2ExecutionLogs mocks base method.
 func (m *MockPairV2ServiceServer) ListPairV2ExecutionLogs(ctx context.Context, in *ListPairV2ExecutionLogsRequest) (*ListPairV2ExecutionLogsResponse, error) {
 	m.ctrl.T.Helper()
@@ -1360,6 +1435,21 @@ func (mr *MockPairV2ServiceServerMockRecorder) PausePairV2(ctx, in interface{}) 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PausePairV2", reflect.TypeOf((*MockPairV2ServiceServer)(nil).PausePairV2), ctx, in)
 }
 
+// PreviewPairV2Basket mocks base method.
+func (m *MockPairV2ServiceServer) PreviewPairV2Basket(ctx context.Context, in *PreviewPairV2BasketRequest) (*PreviewPairV2BasketResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PreviewPairV2Basket", ctx, in)
+	ret0, _ := ret[0].(*PreviewPairV2BasketResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PreviewPairV2Basket indicates an expected call of PreviewPairV2Basket.
+func (mr *MockPairV2ServiceServerMockRecorder) PreviewPairV2Basket(ctx, in interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PreviewPairV2Basket", reflect.TypeOf((*MockPairV2ServiceServer)(nil).PreviewPairV2Basket), ctx, in)
+}
+
 // ResetPairV2Session mocks base method.
 func (m *MockPairV2ServiceServer) ResetPairV2Session(ctx context.Context, in *ResetPairV2SessionRequest) (*PairV2, error) {
 	m.ctrl.T.Helper()
@@ -1373,6 +1463,21 @@ func (m *MockPairV2ServiceServer) ResetPairV2Session(ctx context.Context, in *Re
 func (mr *MockPairV2ServiceServerMockRecorder) ResetPairV2Session(ctx, in interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ResetPairV2Session", reflect.TypeOf((*MockPairV2ServiceServer)(nil).ResetPairV2Session), ctx, in)
+}
+
+// SetPairV2BasketHold mocks base method.
+func (m *MockPairV2ServiceServer) SetPairV2BasketHold(ctx context.Context, in *SetPairV2BasketHoldRequest) (*PairV2, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SetPairV2BasketHold", ctx, in)
+	ret0, _ := ret[0].(*PairV2)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SetPairV2BasketHold indicates an expected call of SetPairV2BasketHold.
+func (mr *MockPairV2ServiceServerMockRecorder) SetPairV2BasketHold(ctx, in interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetPairV2BasketHold", reflect.TypeOf((*MockPairV2ServiceServer)(nil).SetPairV2BasketHold), ctx, in)
 }
 
 // StreamPairV2OrderSummary mocks base method.

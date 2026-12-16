@@ -159,6 +159,22 @@ class PairV2ServiceClient extends $grpc.Client {
     return $createUnaryCall(_$resetPairV2Session, request, options: options);
   }
 
+  /// 바스켓 구성 미리보기 — ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산해 돌려준다(저장하지 않는다).
+  /// 클라는 결과를 PairV2Entry.basket 에 그대로 실어 CreatePairV2·UpdatePairV2 한다.
+  $grpc.ResponseFuture<$0.PreviewPairV2BasketResponse> previewPairV2Basket($0.PreviewPairV2BasketRequest request, {$grpc.CallOptions? options,}) {
+    return $createUnaryCall(_$previewPairV2Basket, request, options: options);
+  }
+
+  /// 바스켓 종목 보류 켜기·끄기 — 실행 중이면 재시작 없이 바로 반영한다. 페어 펀드가 배정된 서버에서만 받는다.
+  $grpc.ResponseFuture<$0.PairV2> setPairV2BasketHold($0.SetPairV2BasketHoldRequest request, {$grpc.CallOptions? options,}) {
+    return $createUnaryCall(_$setPairV2BasketHold, request, options: options);
+  }
+
+  /// 바스켓 종목별 상태 — 구성·보류·세션·회차 목표·체결·미체결·다음 회차 수량·최근 거부 사유.
+  $grpc.ResponseFuture<$0.ListPairV2BasketItemsResponse> listPairV2BasketItems($0.ListPairV2BasketItemsRequest request, {$grpc.CallOptions? options,}) {
+    return $createUnaryCall(_$listPairV2BasketItems, request, options: options);
+  }
+
     // method descriptors
 
   static final _$getPairV2 = $grpc.ClientMethod<$0.GetPairV2Request, $0.PairV2>(
@@ -237,6 +253,18 @@ class PairV2ServiceClient extends $grpc.Client {
       '/kdo.v1.pair_v2.PairV2Service/ResetPairV2Session',
       ($0.ResetPairV2SessionRequest value) => value.writeToBuffer(),
       $0.PairV2.fromBuffer);
+  static final _$previewPairV2Basket = $grpc.ClientMethod<$0.PreviewPairV2BasketRequest, $0.PreviewPairV2BasketResponse>(
+      '/kdo.v1.pair_v2.PairV2Service/PreviewPairV2Basket',
+      ($0.PreviewPairV2BasketRequest value) => value.writeToBuffer(),
+      $0.PreviewPairV2BasketResponse.fromBuffer);
+  static final _$setPairV2BasketHold = $grpc.ClientMethod<$0.SetPairV2BasketHoldRequest, $0.PairV2>(
+      '/kdo.v1.pair_v2.PairV2Service/SetPairV2BasketHold',
+      ($0.SetPairV2BasketHoldRequest value) => value.writeToBuffer(),
+      $0.PairV2.fromBuffer);
+  static final _$listPairV2BasketItems = $grpc.ClientMethod<$0.ListPairV2BasketItemsRequest, $0.ListPairV2BasketItemsResponse>(
+      '/kdo.v1.pair_v2.PairV2Service/ListPairV2BasketItems',
+      ($0.ListPairV2BasketItemsRequest value) => value.writeToBuffer(),
+      $0.ListPairV2BasketItemsResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('kdo.v1.pair_v2.PairV2Service')
@@ -377,6 +405,27 @@ abstract class PairV2ServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.ResetPairV2SessionRequest.fromBuffer(value),
         ($0.PairV2 value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.PreviewPairV2BasketRequest, $0.PreviewPairV2BasketResponse>(
+        'PreviewPairV2Basket',
+        previewPairV2Basket_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.PreviewPairV2BasketRequest.fromBuffer(value),
+        ($0.PreviewPairV2BasketResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.SetPairV2BasketHoldRequest, $0.PairV2>(
+        'SetPairV2BasketHold',
+        setPairV2BasketHold_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.SetPairV2BasketHoldRequest.fromBuffer(value),
+        ($0.PairV2 value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ListPairV2BasketItemsRequest, $0.ListPairV2BasketItemsResponse>(
+        'ListPairV2BasketItems',
+        listPairV2BasketItems_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.ListPairV2BasketItemsRequest.fromBuffer(value),
+        ($0.ListPairV2BasketItemsResponse value) => value.writeToBuffer()));
   }
 
   $async.Future<$0.PairV2> getPairV2_Pre($grpc.ServiceCall $call, $async.Future<$0.GetPairV2Request> $request) async {
@@ -492,5 +541,23 @@ abstract class PairV2ServiceBase extends $grpc.Service {
   }
 
   $async.Future<$0.PairV2> resetPairV2Session($grpc.ServiceCall call, $0.ResetPairV2SessionRequest request);
+
+  $async.Future<$0.PreviewPairV2BasketResponse> previewPairV2Basket_Pre($grpc.ServiceCall $call, $async.Future<$0.PreviewPairV2BasketRequest> $request) async {
+    return previewPairV2Basket($call, await $request);
+  }
+
+  $async.Future<$0.PreviewPairV2BasketResponse> previewPairV2Basket($grpc.ServiceCall call, $0.PreviewPairV2BasketRequest request);
+
+  $async.Future<$0.PairV2> setPairV2BasketHold_Pre($grpc.ServiceCall $call, $async.Future<$0.SetPairV2BasketHoldRequest> $request) async {
+    return setPairV2BasketHold($call, await $request);
+  }
+
+  $async.Future<$0.PairV2> setPairV2BasketHold($grpc.ServiceCall call, $0.SetPairV2BasketHoldRequest request);
+
+  $async.Future<$0.ListPairV2BasketItemsResponse> listPairV2BasketItems_Pre($grpc.ServiceCall $call, $async.Future<$0.ListPairV2BasketItemsRequest> $request) async {
+    return listPairV2BasketItems($call, await $request);
+  }
+
+  $async.Future<$0.ListPairV2BasketItemsResponse> listPairV2BasketItems($grpc.ServiceCall call, $0.ListPairV2BasketItemsRequest request);
 
 }

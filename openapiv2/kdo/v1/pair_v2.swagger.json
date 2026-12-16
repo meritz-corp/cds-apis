@@ -98,6 +98,39 @@
         ]
       }
     },
+    "/v1/pair_v2s:previewBasket": {
+      "post": {
+        "summary": "바스켓 구성 미리보기 — ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산해 돌려준다(저장하지 않는다).\n클라는 결과를 PairV2Entry.basket 에 그대로 실어 CreatePairV2·UpdatePairV2 한다.",
+        "operationId": "PairV2Service_PreviewPairV2Basket",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pair_v2PreviewPairV2BasketResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/pair_v2PreviewPairV2BasketRequest"
+            }
+          }
+        ],
+        "tags": [
+          "PairV2Service"
+        ]
+      }
+    },
     "/v1/{pairV2.name}": {
       "patch": {
         "summary": "PairV2 수정",
@@ -308,6 +341,39 @@
             "schema": {
               "type": "object",
               "properties": {}
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pairV2",
+            "description": "리소스 이름 (pair_v2s/{id})",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "pairV2s/[^/]+"
+          }
+        ],
+        "tags": [
+          "PairV2Service"
+        ]
+      }
+    },
+    "/v1/{pairV2}/basketItems": {
+      "get": {
+        "summary": "바스켓 종목별 상태 — 구성·보류·세션·회차 목표·체결·미체결·다음 회차 수량·최근 거부 사유.",
+        "operationId": "PairV2Service_ListPairV2BasketItems",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pair_v2ListPairV2BasketItemsResponse"
             }
           },
           "default": {
@@ -827,6 +893,60 @@
         ]
       }
     },
+    "/v1/{pairV2}:setBasketHold": {
+      "post": {
+        "summary": "바스켓 종목 보류 켜기·끄기 — 실행 중이면 재시작 없이 바로 반영한다. 페어 펀드가 배정된 서버에서만 받는다.",
+        "operationId": "PairV2Service_SetPairV2BasketHold",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/pair_v2PairV2"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pairV2",
+            "description": "리소스 이름 (pair_v2s/{id})",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "pairV2s/[^/]+"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "symbols": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "바꿀 종목 심볼(바스켓 구성에 있어야 한다)"
+                },
+                "held": {
+                  "type": "boolean",
+                  "title": "true = 보류, false = 보류 해제"
+                }
+              }
+            }
+          }
+        ],
+        "tags": [
+          "PairV2Service"
+        ]
+      }
+    },
     "/v1/{pairV2}:streamOrderSummary": {
       "get": {
         "summary": "leg(base/counter)별 영업일 집계 스트리밍 (상단 요약). 주문 이벤트 + 주기 tick 으로 push\n(remaining_amount 가 실시간 시세 기반이라 주문이 없어도 갱신이 필요하다).",
@@ -1028,11 +1148,11 @@
                 "quantity": {
                   "type": "string",
                   "format": "int64",
-                  "title": "수량 (\u003e 0)"
+                  "title": "수량 (\u003e 0). 바스켓 다리면 단위 수 — 보류 안 된 종목마다 round(unit_quantity × 단위 수)"
                 },
                 "price": {
                   "type": "string",
-                  "title": "지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다)"
+                  "title": "지정가. limit_price_type 을 상대·자기호가 계열로 주면 비워도 된다 (그 호가로 정한다).\n바스켓 다리면 무시하고 limit_price_type(없으면 그 다리 price_source) 호가로 종목마다 낸다"
                 },
                 "limitPriceType": {
                   "$ref": "#/definitions/orderLimitPriceType",
@@ -1235,6 +1355,17 @@
         }
       }
     },
+    "pair_v2ListPairV2BasketItemsResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pair_v2PairV2BasketItemState"
+          }
+        }
+      }
+    },
     "pair_v2ListPairV2ExecutionLogsResponse": {
       "type": "object",
       "properties": {
@@ -1296,7 +1427,7 @@
         "baseQuantity": {
           "type": "string",
           "format": "int64",
-          "title": "요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다)"
+          "title": "요청 시점에 계산한 다리별 부족분 (실행 시점에 다시 계산한다). 바스켓 다리면 종목 수량 합"
         },
         "counterQuantity": {
           "type": "string",
@@ -1451,6 +1582,108 @@
       },
       "title": "정정된 주문"
     },
+    "pair_v2PairV2Basket": {
+      "type": "object",
+      "properties": {
+        "sourceEtf": {
+          "type": "string",
+          "title": "구성을 불러온 ETF 심볼 (PDF 출처)"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pair_v2PairV2BasketItem"
+          },
+          "description": "구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded)."
+        },
+        "loadedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "구성을 불러온 시각 — 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다."
+        }
+      },
+      "description": "바스켓 다리 구성 — 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은 방식)."
+    },
+    "pair_v2PairV2BasketExcludedItem": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "title": "넣지 않은 이유 (예: \"현금\", \"선물\", \"ETF\", \"해외\")"
+        }
+      },
+      "description": "바스켓 구성에 넣지 않은 PDF 항목."
+    },
+    "pair_v2PairV2BasketItem": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "title": "종목 심볼(주식)"
+        },
+        "unitQuantity": {
+          "type": "number",
+          "format": "double",
+          "description": "1단위(선물 1계약 상당)당 주식 수 = PDF 1CU 수량 × 선물승수 ÷ (ETF CU × ETF 추종배수). 소수다 — k회차까지 누적 목표는\nround(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음)."
+        },
+        "held": {
+          "type": "boolean",
+          "description": "보류 — 켜면 이 종목은 주문을 내지 않는다. 회차 목표는 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.\n합성지수(스프레드)에는 그대로 남는다."
+        }
+      },
+      "description": "바스켓 구성종목 하나."
+    },
+    "pair_v2PairV2BasketItemState": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "unitQuantity": {
+          "type": "number",
+          "format": "double"
+        },
+        "held": {
+          "type": "boolean"
+        },
+        "continuous": {
+          "type": "boolean",
+          "description": "최근 호가가 연속매매(접속) 세션인지 — 아니면 VI·단일가·거래정지 등. 시세를 아직 못 받았으면 false."
+        },
+        "session": {
+          "type": "string",
+          "description": "최근 호가 세션 이름(예: \"VI장중단일가\"). 시세가 없으면 빈 문자열."
+        },
+        "targetQuantity": {
+          "type": "string",
+          "format": "int64",
+          "title": "완료회차까지 누적 목표 수량"
+        },
+        "filledQuantity": {
+          "type": "string",
+          "format": "int64",
+          "title": "실행 세션 체결 수량"
+        },
+        "liveQuantity": {
+          "type": "string",
+          "format": "int64",
+          "title": "미체결 수량(거래소에 살아 있는 주문)"
+        },
+        "nextRoundQuantity": {
+          "type": "string",
+          "format": "int64",
+          "description": "다음 회차에 낼 수량(보류면 0). 실행 루프가 없으면 미설정."
+        },
+        "lastRejection": {
+          "type": "string",
+          "description": "최근 거부·발주 전 검사 실패 사유 — 그 뒤 주문이 나가면 지운다. 없으면 빈 문자열."
+        }
+      },
+      "description": "바스켓 종목별 상태."
+    },
     "pair_v2PairV2BlockReason": {
       "type": "string",
       "enum": [
@@ -1480,7 +1713,7 @@
       "properties": {
         "symbol": {
           "type": "string",
-          "title": "종목 심볼"
+          "title": "종목 심볼. 바스켓 다리면 비운다"
         },
         "fundCode": {
           "type": "string",
@@ -1493,7 +1726,7 @@
         "quantity": {
           "type": "string",
           "format": "int64",
-          "description": "1회 발주량 (base/counter 모두 명시). 회차 발주량은 누적 목표 − 세션 발주수량이라\n취소·거부분을 되메우는 회차에서는 이보다 클 수 있다 (PairV2.total_rounds 참조)."
+          "description": "1회 발주량 (base/counter 모두 명시). 회차 발주량은 누적 목표 − 세션 발주수량이라\n취소·거부분을 되메우는 회차에서는 이보다 클 수 있다 (PairV2.total_rounds 참조).\n바스켓 다리면 1회 바스켓 단위 수다 (1단위 = 선물 1계약 상당, PairV2BasketItem.unit_quantity)."
         },
         "priceSource": {
           "$ref": "#/definitions/commonRelativePriceSource",
@@ -1506,6 +1739,10 @@
         "programTrading": {
           "$ref": "#/definitions/commonProgramTrading",
           "description": "이 다리 주문의 PT구분코드. 새로 만들 때 비우면 00(일반). 수정할 때 칸이 없으면 저장된 값을 그대로 둔다 —\nPT 를 모르는 구 클라이언트가 다리를 고쳐도 PT 가 00 으로 돌아가지 않게. 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다."
+        },
+        "basket": {
+          "$ref": "#/definitions/pair_v2PairV2Basket",
+          "description": "바스켓 다리 — 있으면 이 다리는 주식 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot 일 때만 쓸 수 있고,\n한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로\n만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든\nSetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다)."
         }
       },
       "description": "페어의 한쪽 엔트리 (단일 심볼 주문 스펙).\n\nv1 과 달리 base·counter 두 다리 모두 price_source 가 유효하다 — 스프레드를 그 가격으로\n재고 그 가격으로 발주한다(측정가 = 발주가 불변식).",
@@ -1541,12 +1778,12 @@
         "baseOrderId": {
           "type": "string",
           "format": "uint64",
-          "title": "Base 측 주문 ID (발주 성공 시)"
+          "title": "Base 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다"
         },
         "counterOrderId": {
           "type": "string",
           "format": "uint64",
-          "title": "Counter 측 주문 ID (발주 성공 시)"
+          "title": "Counter 측 주문 ID (발주 성공 시). 바스켓 다리면 비운다"
         },
         "basePrice": {
           "type": "string",
@@ -1561,22 +1798,22 @@
         "baseOrderPrice": {
           "type": "number",
           "format": "double",
-          "title": "base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)"
+          "title": "base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).\n바스켓 다리면 합성지수(포인트)"
         },
         "counterOrderPrice": {
           "type": "number",
           "format": "double",
-          "title": "counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75)"
+          "title": "counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).\n바스켓 다리면 합성지수(포인트)"
         },
         "baseQty": {
           "type": "string",
           "format": "int64",
-          "title": "base 발주 수량"
+          "title": "base 발주 수량. 바스켓 다리면 바스켓 단위 수"
         },
         "counterQty": {
           "type": "string",
           "format": "int64",
-          "title": "counter 발주 수량"
+          "title": "counter 발주 수량. 바스켓 다리면 바스켓 단위 수"
         },
         "baseFilledQty": {
           "type": "string",
@@ -1616,6 +1853,21 @@
         "detail": {
           "type": "string",
           "title": "상세 내용 (오류 메시지 등, optional)"
+        },
+        "basketOrderCount": {
+          "type": "integer",
+          "format": "int64",
+          "title": "바스켓 다리 — 낸 종목 주문 건수"
+        },
+        "basketAmount": {
+          "type": "number",
+          "format": "double",
+          "title": "바스켓 다리 — 낸 주문 금액 합(발주가 × 수량, 원)"
+        },
+        "basketSkippedCount": {
+          "type": "integer",
+          "format": "int64",
+          "title": "바스켓 다리 — 이번 회차에 내지 않은 종목 수(보류·발주 전 검사 실패·주문 가격 없음)"
         }
       },
       "description": "페어 실행 로그 레코드 — 발주(또는 스킵) 시점 스냅샷 + 조회 시점에 붙이는 그 발사 회차의 다리별 체결.\n\nv2 는 미체결을 취소하지 않고 auto_amend 가 정정하며 추적하므로, 한 번의 발사가 여러 시점·가격에 나눠 체결된다.\n그래서 *_filled_qty·*_average_fill_price 는 발사 시점 값이 아니라, 그 발사 회차(cycle_id)의 주문(정정 주문 포함)에\n조회 시점까지 쌓인 체결을 다리별로 모은 값이다 (ListPairV2Orders 주문 추적과 같은 출처). 체결이 늘면 다시 조회해야 갱신된다.\n회차를 알 수 없는 옛 기록은 체결 수량 0·평균체결가 미설정."
@@ -1635,6 +1887,10 @@
       "description": "- PAIR_V2_EXECUTION_OUTCOME_SUBMITTED: 양 다리 모두 제출 성공\n - PAIR_V2_EXECUTION_OUTCOME_SKIPPED_COOLDOWN: 쿨다운 미충족 (v2 서버는 기록하지 않음 — 발사 차단 사유는 StreamPairV2Status.block_reason)\n - PAIR_V2_EXECUTION_OUTCOME_SKIPPED_MAX_QUANTITY: base 누적(체결+미체결)이 max_base_quantity 도달 (v2 서버는 기록하지 않음)\n - PAIR_V2_EXECUTION_OUTCOME_SKIPPED_PRICE_UNAVAILABLE: 한쪽 호가 미형성 등으로 스프레드 산출 불가 (v2 서버는 기록하지 않음)\n - PAIR_V2_EXECUTION_OUTCOME_PARTIAL_FAILURE: 한 다리만 제출 성공 — 반대 다리 없이 노출이 남는다\n - PAIR_V2_EXECUTION_OUTCOME_FAILED: 양 다리 모두 제출 실패",
       "title": "페어 실행 결과"
     },
+    "pair_v2PairV2FutureSpotPricing": {
+      "type": "object",
+      "description": "현선물 pricing — 파라미터 없음."
+    },
     "pair_v2PairV2IndexTrackingPricing": {
       "type": "object",
       "description": "지수추종 NAV — nav = F × tracking_multiple. 파라미터 없음(basis 미적용)."
@@ -1646,7 +1902,8 @@
           "$ref": "#/definitions/pair_v2PairV2Slot"
         },
         "symbol": {
-          "type": "string"
+          "type": "string",
+          "title": "종목 심볼. 바스켓 다리면 비운다"
         },
         "orderedQuantity": {
           "type": "string",
@@ -1665,7 +1922,7 @@
         },
         "averageFillPrice": {
           "type": "string",
-          "title": "기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열)"
+          "title": "기준 영업일 가중평균 체결가 (체결 없으면 빈 문자열). 바스켓 다리면 체결 합성지수(포인트)"
         },
         "filledAmount": {
           "type": "string",
@@ -1681,6 +1938,11 @@
           "type": "string",
           "format": "int64",
           "title": "기준 영업일 자동취소 수량 (명시적 취소 제외)"
+        },
+        "orderedAmount": {
+          "type": "string",
+          "format": "int64",
+          "description": "기준 영업일 발주 금액(원) — 신규 주문만(정정은 잔량 이동이라 제외). 바스켓 다리는 이 금액·체결금액으로 본다."
         }
       },
       "title": "leg별 집계 — 발주/체결/자동취소는 GetPairV2OrderSummaryRequest.trading_day 영업일 기준, 미체결은 날짜 무관"
@@ -1838,6 +2100,10 @@
         "pdfDecompose": {
           "$ref": "#/definitions/pair_v2PairV2PdfDecomposePricing",
           "description": "PDF flatten(단일 선물 + Cash) 기반 선형 환산. flattened 구성 필수."
+        },
+        "futureSpot": {
+          "$ref": "#/definitions/pair_v2PairV2FutureSpotPricing",
+          "description": "현선물 — 바스켓 다리(주식)가 내재한 지수와 지수선물의 시장 basis(mmm FutureSpot 과 같은 식, 캐리·배당 보정 없음).\n스프레드 = 선물 발주가 − 합성지수, 합성지수 = 지수 전일종가 × Σ(단위수량 × 종목 가격) ÷ Σ(단위수량 × 종목 기준가).\n종목 가격은 그 다리 price_source 호가(= 발주가)이고, 보류 종목은 주문에서만 빠져 같은 쪽 호가로 지수에 남는다. 주문할\n가격이 없는 종목(그 쪽 호가가 빔)은 그 회차에 내지 않고 알리며, 지수에는 마지막 체결가(없으면 기준가)로 넣는다.\n단위 = 선물 가격 단위(포인트). 부등호는 선물 다리 방향 — 선물 매도(주식 매수)는 \"초과\", 선물 매수(주식 매도)는 \"미만\".\n바스켓 다리가 있는 페어 전용."
         }
       },
       "description": "counter 가격을 base 가격축으로 옮기는 방법. 결과 스프레드의 단위는 base 가격 단위이고(leverage_future 만\n시장 basis 라 선물 가격 단위), 의미는 방향과 무관한 \"선물 − 현물\" 차다 (mmm FutureMinusETF \"선물*k − ETF\" 와 같은 부호).\n선물 다리가 하나면 그 다리를 앞에 두고(base 가 선물이면 base − counter 환산), 선물 다리가 없거나\n둘이면(ETF끼리·캘린더) counter 환산 − base 로 잰다.\n\nlinear 외 세 변종은 (ETF, Future) 상품쌍 전용이다 — 서버가 상품타입을 확인하고 아니면\n페어 루프를 띄우지 않는다."
@@ -1975,9 +2241,74 @@
         "counterNextRoundQuantity": {
           "type": "string",
           "format": "int64"
+        },
+        "nonContinuousSymbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "바스켓 다리 — 보류 안 된 종목 중 연속매매가 아닌(VI·단일가·거래정지 등) 종목. 알림만 보내고 발사는 막지 않는다."
+        },
+        "heldCount": {
+          "type": "integer",
+          "format": "int64",
+          "title": "바스켓 다리 — 보류 종목 수"
+        },
+        "heldAmountPct": {
+          "type": "number",
+          "format": "double",
+          "title": "바스켓 다리 — 보류 종목의 금액 비중 %(단위수량 × 기준가)"
+        },
+        "basketIndex": {
+          "type": "number",
+          "format": "double",
+          "title": "바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가)"
         }
       },
       "title": "StreamPairV2Status 스트리밍 응답 — 운영 단계 변경 시마다 emit"
+    },
+    "pair_v2PreviewPairV2BasketRequest": {
+      "type": "object",
+      "properties": {
+        "sourceEtf": {
+          "type": "string",
+          "title": "구성을 불러올 ETF 심볼(예: KODEX 200 A069500, KODEX 코스닥150 A229200)"
+        },
+        "future": {
+          "type": "string",
+          "title": "상대 다리 지수선물 심볼 — 승수로 1단위(선물 1계약) 크기를 정한다"
+        }
+      },
+      "required": [
+        "sourceEtf",
+        "future"
+      ]
+    },
+    "pair_v2PreviewPairV2BasketResponse": {
+      "type": "object",
+      "properties": {
+        "basket": {
+          "$ref": "#/definitions/pair_v2PairV2Basket",
+          "title": "불러온 구성(held 는 모두 false)"
+        },
+        "basketAmountPerUnit": {
+          "type": "number",
+          "format": "double",
+          "title": "1단위 바스켓 금액 = Σ(단위수량 × 기준가), 원"
+        },
+        "futureAmountPerUnit": {
+          "type": "number",
+          "format": "double",
+          "title": "선물 1계약 금액 = 선물 전일종가 × 승수, 원 — basket_amount_per_unit 과 비교용"
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/pair_v2PairV2BasketExcludedItem"
+          },
+          "title": "구성에 넣지 않은 PDF 항목"
+        }
+      }
     },
     "pair_v2SubmitPairV2LegOrderResponse": {
       "type": "object",

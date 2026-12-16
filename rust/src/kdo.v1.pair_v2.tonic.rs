@@ -587,6 +587,93 @@ pub mod pair_v2_service_client {
                 );
             self.inner.unary(req, path, codec).await
         }
+        pub async fn preview_pair_v2_basket(
+            &mut self,
+            request: impl tonic::IntoRequest<super::PreviewPairV2BasketRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::PreviewPairV2BasketResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kdo.v1.pair_v2.PairV2Service/PreviewPairV2Basket",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kdo.v1.pair_v2.PairV2Service",
+                        "PreviewPairV2Basket",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn set_pair_v2_basket_hold(
+            &mut self,
+            request: impl tonic::IntoRequest<super::SetPairV2BasketHoldRequest>,
+        ) -> std::result::Result<tonic::Response<super::PairV2>, tonic::Status> {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kdo.v1.pair_v2.PairV2Service/SetPairV2BasketHold",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kdo.v1.pair_v2.PairV2Service",
+                        "SetPairV2BasketHold",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
+        pub async fn list_pair_v2_basket_items(
+            &mut self,
+            request: impl tonic::IntoRequest<super::ListPairV2BasketItemsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListPairV2BasketItemsResponse>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::new(
+                        tonic::Code::Unknown,
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic::codec::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kdo.v1.pair_v2.PairV2Service/ListPairV2BasketItems",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kdo.v1.pair_v2.PairV2Service",
+                        "ListPairV2BasketItems",
+                    ),
+                );
+            self.inner.unary(req, path, codec).await
+        }
     }
 }
 /// Generated server implementations.
@@ -732,6 +819,24 @@ pub mod pair_v2_service_server {
             &self,
             request: tonic::Request<super::ResetPairV2SessionRequest>,
         ) -> std::result::Result<tonic::Response<super::PairV2>, tonic::Status>;
+        async fn preview_pair_v2_basket(
+            &self,
+            request: tonic::Request<super::PreviewPairV2BasketRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::PreviewPairV2BasketResponse>,
+            tonic::Status,
+        >;
+        async fn set_pair_v2_basket_hold(
+            &self,
+            request: tonic::Request<super::SetPairV2BasketHoldRequest>,
+        ) -> std::result::Result<tonic::Response<super::PairV2>, tonic::Status>;
+        async fn list_pair_v2_basket_items(
+            &self,
+            request: tonic::Request<super::ListPairV2BasketItemsRequest>,
+        ) -> std::result::Result<
+            tonic::Response<super::ListPairV2BasketItemsResponse>,
+            tonic::Status,
+        >;
     }
     #[derive(Debug)]
     pub struct PairV2ServiceServer<T: PairV2Service> {
@@ -1691,6 +1796,153 @@ pub mod pair_v2_service_server {
                     let inner = self.inner.clone();
                     let fut = async move {
                         let method = ResetPairV2SessionSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/kdo.v1.pair_v2.PairV2Service/PreviewPairV2Basket" => {
+                    #[allow(non_camel_case_types)]
+                    struct PreviewPairV2BasketSvc<T: PairV2Service>(pub Arc<T>);
+                    impl<
+                        T: PairV2Service,
+                    > tonic::server::UnaryService<super::PreviewPairV2BasketRequest>
+                    for PreviewPairV2BasketSvc<T> {
+                        type Response = super::PreviewPairV2BasketResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::PreviewPairV2BasketRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PairV2Service>::preview_pair_v2_basket(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = PreviewPairV2BasketSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/kdo.v1.pair_v2.PairV2Service/SetPairV2BasketHold" => {
+                    #[allow(non_camel_case_types)]
+                    struct SetPairV2BasketHoldSvc<T: PairV2Service>(pub Arc<T>);
+                    impl<
+                        T: PairV2Service,
+                    > tonic::server::UnaryService<super::SetPairV2BasketHoldRequest>
+                    for SetPairV2BasketHoldSvc<T> {
+                        type Response = super::PairV2;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::SetPairV2BasketHoldRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PairV2Service>::set_pair_v2_basket_hold(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = SetPairV2BasketHoldSvc(inner);
+                        let codec = tonic::codec::ProstCodec::default();
+                        let mut grpc = tonic::server::Grpc::new(codec)
+                            .apply_compression_config(
+                                accept_compression_encodings,
+                                send_compression_encodings,
+                            )
+                            .apply_max_message_size_config(
+                                max_decoding_message_size,
+                                max_encoding_message_size,
+                            );
+                        let res = grpc.unary(method, req).await;
+                        Ok(res)
+                    };
+                    Box::pin(fut)
+                }
+                "/kdo.v1.pair_v2.PairV2Service/ListPairV2BasketItems" => {
+                    #[allow(non_camel_case_types)]
+                    struct ListPairV2BasketItemsSvc<T: PairV2Service>(pub Arc<T>);
+                    impl<
+                        T: PairV2Service,
+                    > tonic::server::UnaryService<super::ListPairV2BasketItemsRequest>
+                    for ListPairV2BasketItemsSvc<T> {
+                        type Response = super::ListPairV2BasketItemsResponse;
+                        type Future = BoxFuture<
+                            tonic::Response<Self::Response>,
+                            tonic::Status,
+                        >;
+                        fn call(
+                            &mut self,
+                            request: tonic::Request<super::ListPairV2BasketItemsRequest>,
+                        ) -> Self::Future {
+                            let inner = Arc::clone(&self.0);
+                            let fut = async move {
+                                <T as PairV2Service>::list_pair_v2_basket_items(
+                                        &inner,
+                                        request,
+                                    )
+                                    .await
+                            };
+                            Box::pin(fut)
+                        }
+                    }
+                    let accept_compression_encodings = self.accept_compression_encodings;
+                    let send_compression_encodings = self.send_compression_encodings;
+                    let max_decoding_message_size = self.max_decoding_message_size;
+                    let max_encoding_message_size = self.max_encoding_message_size;
+                    let inner = self.inner.clone();
+                    let fut = async move {
+                        let method = ListPairV2BasketItemsSvc(inner);
                         let codec = tonic::codec::ProstCodec::default();
                         let mut grpc = tonic::server::Grpc::new(codec)
                             .apply_compression_config(
