@@ -2684,9 +2684,6 @@ impl serde::Serialize for PairV2 {
         if true {
             len += 1;
         }
-        if true {
-            len += 1;
-        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2", len)?;
         if true {
             struct_ser.serialize_field("name", &self.name)?;
@@ -2696,9 +2693,6 @@ impl serde::Serialize for PairV2 {
         }
         if true {
             struct_ser.serialize_field("display_name", &self.display_name)?;
-        }
-        if true {
-            struct_ser.serialize_field("portfolio_id", &self.portfolio_id)?;
         }
         if let Some(v) = self.base.as_ref() {
             struct_ser.serialize_field("base", v)?;
@@ -2783,8 +2777,6 @@ impl<'de> serde::Deserialize<'de> for PairV2 {
             "id",
             "display_name",
             "displayName",
-            "portfolio_id",
-            "portfolioId",
             "base",
             "counter",
             "spread",
@@ -2828,7 +2820,6 @@ impl<'de> serde::Deserialize<'de> for PairV2 {
             Name,
             Id,
             DisplayName,
-            PortfolioId,
             Base,
             Counter,
             Spread,
@@ -2875,7 +2866,6 @@ impl<'de> serde::Deserialize<'de> for PairV2 {
                             "name" => Ok(GeneratedField::Name),
                             "id" => Ok(GeneratedField::Id),
                             "displayName" | "display_name" => Ok(GeneratedField::DisplayName),
-                            "portfolioId" | "portfolio_id" => Ok(GeneratedField::PortfolioId),
                             "base" => Ok(GeneratedField::Base),
                             "counter" => Ok(GeneratedField::Counter),
                             "spread" => Ok(GeneratedField::Spread),
@@ -2919,7 +2909,6 @@ impl<'de> serde::Deserialize<'de> for PairV2 {
                 let mut name__ = None;
                 let mut id__ = None;
                 let mut display_name__ = None;
-                let mut portfolio_id__ = None;
                 let mut base__ = None;
                 let mut counter__ = None;
                 let mut spread__ = None;
@@ -2962,14 +2951,6 @@ impl<'de> serde::Deserialize<'de> for PairV2 {
                                 return Err(serde::de::Error::duplicate_field("displayName"));
                             }
                             display_name__ = Some(map_.next_value()?);
-                        }
-                        GeneratedField::PortfolioId => {
-                            if portfolio_id__.is_some() {
-                                return Err(serde::de::Error::duplicate_field("portfolioId"));
-                            }
-                            portfolio_id__ = 
-                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
-                            ;
                         }
                         GeneratedField::Base => {
                             if base__.is_some() {
@@ -3120,7 +3101,6 @@ impl<'de> serde::Deserialize<'de> for PairV2 {
                     name: name__.unwrap_or_default(),
                     id: id__.unwrap_or_default(),
                     display_name: display_name__.unwrap_or_default(),
-                    portfolio_id: portfolio_id__.unwrap_or_default(),
                     base: base__,
                     counter: counter__,
                     spread: spread__,

@@ -252,10 +252,9 @@ message PairV2 {
     (google.api.field_behavior) = REQUIRED
   ];
 
-  // Portfolio ID
-  int32 portfolio_id = 4 [
-    (google.api.field_behavior) = REQUIRED
-  ];
+  // 4 = portfolio_id — pair_v2 는 포트폴리오를 들지 않는다(kdo #721)
+  reserved 4;
+  reserved "portfolio_id";
 
   // Base 다리. side 가 방향을 정하고(base 가 현물이면 BID=매수차, 선물이면 BID=매도차), quantity 가 1회 발주량.
   PairV2Entry base = 5 [
@@ -646,11 +645,9 @@ message ListPairV2sRequest {
   //
   // Available Fields:
   // * status - 상태 (ACTIVE / PAUSED / ARCHIVED)
-  // * portfolio_id - Portfolio ID
   //
   // Examples:
   // * status=ACTIVE
-  // * portfolio_id=1
   string filter = 3 [
     (google.api.field_behavior) = OPTIONAL
   ];

@@ -19,9 +19,6 @@ pub struct PairV2 {
     /// 전략 이름 (고유)
     #[prost(string, tag="3")]
     pub display_name: ::prost::alloc::string::String,
-    /// Portfolio ID
-    #[prost(int32, tag="4")]
-    pub portfolio_id: i32,
     /// Base 다리. side 가 방향을 정하고(base 가 현물이면 BID=매수차, 선물이면 BID=매도차), quantity 가 1회 발주량.
     #[prost(message, optional, tag="5")]
     pub base: ::core::option::Option<PairV2Entry>,
@@ -405,11 +402,9 @@ pub struct ListPairV2sRequest {
     ///
     /// Available Fields:
     /// * status - 상태 (ACTIVE / PAUSED / ARCHIVED)
-    /// * portfolio_id - Portfolio ID
     ///
     /// Examples:
     /// * status=ACTIVE
-    /// * portfolio_id=1
     #[prost(string, tag="3")]
     pub filter: ::prost::alloc::string::String,
 }

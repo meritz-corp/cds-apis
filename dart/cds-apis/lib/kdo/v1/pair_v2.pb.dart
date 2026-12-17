@@ -34,7 +34,6 @@ class PairV2 extends $pb.GeneratedMessage {
     $core.String? name,
     $core.int? id,
     $core.String? displayName,
-    $core.int? portfolioId,
     PairV2Entry? base,
     PairV2Entry? counter,
   @$core.Deprecated('This field is deprecated.')
@@ -63,7 +62,6 @@ class PairV2 extends $pb.GeneratedMessage {
     if (name != null) result.name = name;
     if (id != null) result.id = id;
     if (displayName != null) result.displayName = displayName;
-    if (portfolioId != null) result.portfolioId = portfolioId;
     if (base != null) result.base = base;
     if (counter != null) result.counter = counter;
     if (spread != null) result.spread = spread;
@@ -97,7 +95,6 @@ class PairV2 extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'name')
     ..a<$core.int>(2, _omitFieldNames ? '' : 'id', $pb.PbFieldType.O3)
     ..aOS(3, _omitFieldNames ? '' : 'displayName')
-    ..a<$core.int>(4, _omitFieldNames ? '' : 'portfolioId', $pb.PbFieldType.O3)
     ..aOM<PairV2Entry>(5, _omitFieldNames ? '' : 'base', subBuilder: PairV2Entry.create)
     ..aOM<PairV2Entry>(6, _omitFieldNames ? '' : 'counter', subBuilder: PairV2Entry.create)
     ..aOM<PairV2SpreadType>(7, _omitFieldNames ? '' : 'spread', subBuilder: PairV2SpreadType.create)
@@ -169,57 +166,47 @@ class PairV2 extends $pb.GeneratedMessage {
   @$pb.TagNumber(3)
   void clearDisplayName() => $_clearField(3);
 
-  /// Portfolio ID
-  @$pb.TagNumber(4)
-  $core.int get portfolioId => $_getIZ(3);
-  @$pb.TagNumber(4)
-  set portfolioId($core.int value) => $_setSignedInt32(3, value);
-  @$pb.TagNumber(4)
-  $core.bool hasPortfolioId() => $_has(3);
-  @$pb.TagNumber(4)
-  void clearPortfolioId() => $_clearField(4);
-
   /// Base 다리. side 가 방향을 정하고(base 가 현물이면 BID=매수차, 선물이면 BID=매도차), quantity 가 1회 발주량.
   @$pb.TagNumber(5)
-  PairV2Entry get base => $_getN(4);
+  PairV2Entry get base => $_getN(3);
   @$pb.TagNumber(5)
   set base(PairV2Entry value) => $_setField(5, value);
   @$pb.TagNumber(5)
-  $core.bool hasBase() => $_has(4);
+  $core.bool hasBase() => $_has(3);
   @$pb.TagNumber(5)
   void clearBase() => $_clearField(5);
   @$pb.TagNumber(5)
-  PairV2Entry ensureBase() => $_ensure(4);
+  PairV2Entry ensureBase() => $_ensure(3);
 
   /// Counter 다리. quantity는 명시적인 1회 발주량으로 그대로 사용한다.
   @$pb.TagNumber(6)
-  PairV2Entry get counter => $_getN(5);
+  PairV2Entry get counter => $_getN(4);
   @$pb.TagNumber(6)
   set counter(PairV2Entry value) => $_setField(6, value);
   @$pb.TagNumber(6)
-  $core.bool hasCounter() => $_has(5);
+  $core.bool hasCounter() => $_has(4);
   @$pb.TagNumber(6)
   void clearCounter() => $_clearField(6);
   @$pb.TagNumber(6)
-  PairV2Entry ensureCounter() => $_ensure(5);
+  PairV2Entry ensureCounter() => $_ensure(4);
 
   /// [DEPRECATED] pricing 으로 대체됐다. 구 클라이언트 호환을 위해 서버가 계속 채워 보내고,
   /// pricing 이 비어 있으면 spread + nav 조합을 읽어 pricing 으로 해석한다.
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(7)
-  PairV2SpreadType get spread => $_getN(6);
+  PairV2SpreadType get spread => $_getN(5);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(7)
   set spread(PairV2SpreadType value) => $_setField(7, value);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(7)
-  $core.bool hasSpread() => $_has(6);
+  $core.bool hasSpread() => $_has(5);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(7)
   void clearSpread() => $_clearField(7);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(7)
-  PairV2SpreadType ensureSpread() => $_ensure(6);
+  PairV2SpreadType ensureSpread() => $_ensure(5);
 
   /// 목표 스프레드. 스프레드("선물 − 현물", 방향 무관)가 base 진입 이익이 커지는 쪽으로 이 값을
   /// 넘으면 발사 — 현물 매수·선물 매도(매수차)는 "초과", 현물 매도·선물 매수(매도차)는 "미만".
@@ -227,106 +214,106 @@ class PairV2 extends $pb.GeneratedMessage {
   /// pricing 이 leverage_future 면 스프레드는 시장 basis(선물 − ETF 가 내재한 기초지수)라 단위가 선물 가격 단위이고,
   /// 부등호는 선물 다리 방향이 정한다 — 선물 매도는 "초과", 선물 매수는 "미만"(두 다리가 같은 방향이어도).
   @$pb.TagNumber(8)
-  $core.double get targetSpread => $_getN(7);
+  $core.double get targetSpread => $_getN(6);
   @$pb.TagNumber(8)
-  set targetSpread($core.double value) => $_setDouble(7, value);
+  set targetSpread($core.double value) => $_setDouble(6, value);
   @$pb.TagNumber(8)
-  $core.bool hasTargetSpread() => $_has(7);
+  $core.bool hasTargetSpread() => $_has(6);
   @$pb.TagNumber(8)
   void clearTargetSpread() => $_clearField(8);
 
   /// 발사 후 재발사까지 대기 (ms)
   @$pb.TagNumber(9)
-  $fixnum.Int64 get cooldownMs => $_getI64(8);
+  $fixnum.Int64 get cooldownMs => $_getI64(7);
   @$pb.TagNumber(9)
-  set cooldownMs($fixnum.Int64 value) => $_setInt64(8, value);
+  set cooldownMs($fixnum.Int64 value) => $_setInt64(7, value);
   @$pb.TagNumber(9)
-  $core.bool hasCooldownMs() => $_has(8);
+  $core.bool hasCooldownMs() => $_has(7);
   @$pb.TagNumber(9)
   void clearCooldownMs() => $_clearField(9);
 
   /// 미체결 잔량 추적 정정 임계 — auto_amend SelfQuote 의 opposite_qty_ratio_threshold.
   /// base/counter 공유. 0 이면 절대 정정하지 않아 미체결이 영구히 남으므로 양수 필수.
   @$pb.TagNumber(10)
-  $core.double get amendThreshold => $_getN(9);
+  $core.double get amendThreshold => $_getN(8);
   @$pb.TagNumber(10)
-  set amendThreshold($core.double value) => $_setDouble(9, value);
+  set amendThreshold($core.double value) => $_setDouble(8, value);
   @$pb.TagNumber(10)
-  $core.bool hasAmendThreshold() => $_has(9);
+  $core.bool hasAmendThreshold() => $_has(8);
   @$pb.TagNumber(10)
   void clearAmendThreshold() => $_clearField(10);
 
   /// [DEPRECATED] pricing 으로 대체됐다. spread 와 짝으로만 의미를 갖는다.
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(11)
-  PairV2Nav get nav => $_getN(10);
+  PairV2Nav get nav => $_getN(9);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(11)
   set nav(PairV2Nav value) => $_setField(11, value);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(11)
-  $core.bool hasNav() => $_has(10);
+  $core.bool hasNav() => $_has(9);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(11)
   void clearNav() => $_clearField(11);
   @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(11)
-  PairV2Nav ensureNav() => $_ensure(10);
+  PairV2Nav ensureNav() => $_ensure(9);
 
   /// base 다리 누적 상한 — 체결 + 미체결(inflight) 합산. 도달 시 신규 발사를 막는다.
   /// 총회차와 별개의 안전 상한이다.
   @$pb.TagNumber(12)
-  $fixnum.Int64 get maxBaseQuantity => $_getI64(11);
+  $fixnum.Int64 get maxBaseQuantity => $_getI64(10);
   @$pb.TagNumber(12)
-  set maxBaseQuantity($fixnum.Int64 value) => $_setInt64(11, value);
+  set maxBaseQuantity($fixnum.Int64 value) => $_setInt64(10, value);
   @$pb.TagNumber(12)
-  $core.bool hasMaxBaseQuantity() => $_has(11);
+  $core.bool hasMaxBaseQuantity() => $_has(10);
   @$pb.TagNumber(12)
   void clearMaxBaseQuantity() => $_clearField(12);
 
   /// 상태
   @$pb.TagNumber(13)
-  PairV2Status get status => $_getN(12);
+  PairV2Status get status => $_getN(11);
   @$pb.TagNumber(13)
   set status(PairV2Status value) => $_setField(13, value);
   @$pb.TagNumber(13)
-  $core.bool hasStatus() => $_has(12);
+  $core.bool hasStatus() => $_has(11);
   @$pb.TagNumber(13)
   void clearStatus() => $_clearField(13);
 
   /// 생성 시간
   @$pb.TagNumber(14)
-  $2.Timestamp get createTime => $_getN(13);
+  $2.Timestamp get createTime => $_getN(12);
   @$pb.TagNumber(14)
   set createTime($2.Timestamp value) => $_setField(14, value);
   @$pb.TagNumber(14)
-  $core.bool hasCreateTime() => $_has(13);
+  $core.bool hasCreateTime() => $_has(12);
   @$pb.TagNumber(14)
   void clearCreateTime() => $_clearField(14);
   @$pb.TagNumber(14)
-  $2.Timestamp ensureCreateTime() => $_ensure(13);
+  $2.Timestamp ensureCreateTime() => $_ensure(12);
 
   /// 수정 시간
   @$pb.TagNumber(15)
-  $2.Timestamp get updateTime => $_getN(14);
+  $2.Timestamp get updateTime => $_getN(13);
   @$pb.TagNumber(15)
   set updateTime($2.Timestamp value) => $_setField(15, value);
   @$pb.TagNumber(15)
-  $core.bool hasUpdateTime() => $_has(14);
+  $core.bool hasUpdateTime() => $_has(13);
   @$pb.TagNumber(15)
   void clearUpdateTime() => $_clearField(15);
   @$pb.TagNumber(15)
-  $2.Timestamp ensureUpdateTime() => $_ensure(14);
+  $2.Timestamp ensureUpdateTime() => $_ensure(13);
 
   /// 중지회차 - 이번 실행 세션의 발사 횟수가 이 값에 도달하면 자동 발사를 중지 (미설정 = 제한 없음).
   /// 수동 발사도 횟수에 포함되지만 이 게이트는 무시한다. base 제출 성공 기준으로 센다.
   /// 설정 변경/Pause/Activate 시 유지. ResetPairV2Session으로 초기화한다 (실행 세션은 서버 재기동 후에도 이어진다).
   @$pb.TagNumber(16)
-  $core.int get pauseLaunchNo => $_getIZ(15);
+  $core.int get pauseLaunchNo => $_getIZ(14);
   @$pb.TagNumber(16)
-  set pauseLaunchNo($core.int value) => $_setUnsignedInt32(15, value);
+  set pauseLaunchNo($core.int value) => $_setUnsignedInt32(14, value);
   @$pb.TagNumber(16)
-  $core.bool hasPauseLaunchNo() => $_has(15);
+  $core.bool hasPauseLaunchNo() => $_has(14);
   @$pb.TagNumber(16)
   void clearPauseLaunchNo() => $_clearField(16);
 
@@ -334,21 +321,21 @@ class PairV2 extends $pb.GeneratedMessage {
   /// 시간창 밖에서는 자동 발사만 중지되고 수동 발사(LaunchPairV2Once)는 허용된다.
   /// start > end 이면 자정을 넘기는 창으로 해석한다 (예: 18:00:00 ~ 02:00:00).
   @$pb.TagNumber(17)
-  $core.String get tradingWindowStart => $_getSZ(16);
+  $core.String get tradingWindowStart => $_getSZ(15);
   @$pb.TagNumber(17)
-  set tradingWindowStart($core.String value) => $_setString(16, value);
+  set tradingWindowStart($core.String value) => $_setString(15, value);
   @$pb.TagNumber(17)
-  $core.bool hasTradingWindowStart() => $_has(16);
+  $core.bool hasTradingWindowStart() => $_has(15);
   @$pb.TagNumber(17)
   void clearTradingWindowStart() => $_clearField(17);
 
   /// 자동 발사 운영 시간창 종료 (KST "HH:MM:SS", 미설정 = 상시)
   @$pb.TagNumber(18)
-  $core.String get tradingWindowEnd => $_getSZ(17);
+  $core.String get tradingWindowEnd => $_getSZ(16);
   @$pb.TagNumber(18)
-  set tradingWindowEnd($core.String value) => $_setString(17, value);
+  set tradingWindowEnd($core.String value) => $_setString(16, value);
   @$pb.TagNumber(18)
-  $core.bool hasTradingWindowEnd() => $_has(17);
+  $core.bool hasTradingWindowEnd() => $_has(16);
   @$pb.TagNumber(18)
   void clearTradingWindowEnd() => $_clearField(18);
 
@@ -360,22 +347,22 @@ class PairV2 extends $pb.GeneratedMessage {
   /// 1호가 잔량이 충분하면 false 와 같다. 자기호가(BEST_MAKE) 다리는 가드와 무관하게 자기 1호가에 낸다.
   /// false 면 1호가 가격으로 재고 낸다. 수동 발사(LaunchPairV2Once)는 가드를 무시한다. 기본 false.
   @$pb.TagNumber(19)
-  $core.bool get slippageGuard => $_getBF(18);
+  $core.bool get slippageGuard => $_getBF(17);
   @$pb.TagNumber(19)
-  set slippageGuard($core.bool value) => $_setBool(18, value);
+  set slippageGuard($core.bool value) => $_setBool(17, value);
   @$pb.TagNumber(19)
-  $core.bool hasSlippageGuard() => $_has(18);
+  $core.bool hasSlippageGuard() => $_has(17);
   @$pb.TagNumber(19)
   void clearSlippageGuard() => $_clearField(19);
 
   /// 일반 매도 가능 수량 부족 시 차입 재고 사용 허용. 기본 false.
   /// 수동/자동 모두 적용하며, 체크와 예약은 동일 잔고 잠금 아래 수행한다.
   @$pb.TagNumber(20)
-  $core.bool get allowBorrowedSell => $_getBF(19);
+  $core.bool get allowBorrowedSell => $_getBF(18);
   @$pb.TagNumber(20)
-  set allowBorrowedSell($core.bool value) => $_setBool(19, value);
+  set allowBorrowedSell($core.bool value) => $_setBool(18, value);
   @$pb.TagNumber(20)
-  $core.bool hasAllowBorrowedSell() => $_has(19);
+  $core.bool hasAllowBorrowedSell() => $_has(18);
   @$pb.TagNumber(20)
   void clearAllowBorrowedSell() => $_clearField(20);
 
@@ -383,26 +370,26 @@ class PairV2 extends $pb.GeneratedMessage {
   /// 0..100, 미설정=제한 없음, 첫 회차=통과. 수동 발사는 무시한다.
   /// 분모는 해당 회차 최초 발주수량. 정정은 중복 집계하지 않고 취소/거부는 체결로 세지 않는다.
   @$pb.TagNumber(21)
-  $core.double get minFillRatePct => $_getN(20);
+  $core.double get minFillRatePct => $_getN(19);
   @$pb.TagNumber(21)
-  set minFillRatePct($core.double value) => $_setDouble(20, value);
+  set minFillRatePct($core.double value) => $_setDouble(19, value);
   @$pb.TagNumber(21)
-  $core.bool hasMinFillRatePct() => $_has(20);
+  $core.bool hasMinFillRatePct() => $_has(19);
   @$pb.TagNumber(21)
   void clearMinFillRatePct() => $_clearField(21);
 
   /// counter 가격을 base 가격축으로 옮기는 방법 — 구 spread(선형/NAV) + nav(NavKind) 두 축을
   /// 하나로 합친 것. 신규 클라이언트는 이 필드만 쓴다.
   @$pb.TagNumber(22)
-  PairV2Pricing get pricing => $_getN(21);
+  PairV2Pricing get pricing => $_getN(20);
   @$pb.TagNumber(22)
   set pricing(PairV2Pricing value) => $_setField(22, value);
   @$pb.TagNumber(22)
-  $core.bool hasPricing() => $_has(21);
+  $core.bool hasPricing() => $_has(20);
   @$pb.TagNumber(22)
   void clearPricing() => $_clearField(22);
   @$pb.TagNumber(22)
-  PairV2Pricing ensurePricing() => $_ensure(21);
+  PairV2Pricing ensurePricing() => $_ensure(20);
 
   /// 총회차 - 한 실행 세션에서 낼 회차 수 (1 이상). 다리별 총수량 = 1회 수량(entry.quantity) × 총회차.
   /// k회차 다리별 발주량 = k회차 누적 목표 − 세션 발주수량(체결 + 미체결; 취소·거부·전송실패분은 빠진다)
@@ -411,11 +398,11 @@ class PairV2 extends $pb.GeneratedMessage {
   /// 완료회차(launch_count)가 이 값에 도달하면 자동·수동 발사를 막는다 (OrderPairV2UntilRound 는 허용).
   /// CreatePairV2 에서 미지정이면 max_base_quantity ÷ base.quantity (최소 1) 로 정한다.
   @$pb.TagNumber(23)
-  $core.int get totalRounds => $_getIZ(22);
+  $core.int get totalRounds => $_getIZ(21);
   @$pb.TagNumber(23)
-  set totalRounds($core.int value) => $_setUnsignedInt32(22, value);
+  set totalRounds($core.int value) => $_setUnsignedInt32(21, value);
   @$pb.TagNumber(23)
-  $core.bool hasTotalRounds() => $_has(22);
+  $core.bool hasTotalRounds() => $_has(21);
   @$pb.TagNumber(23)
   void clearTotalRounds() => $_clearField(23);
 
@@ -427,11 +414,11 @@ class PairV2 extends $pb.GeneratedMessage {
   /// 서버마다 따로 판정해 그 서버에 접속한 사용자에게 보낸다.
   /// UpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false.
   @$pb.TagNumber(24)
-  $core.bool get spreadAlert => $_getBF(23);
+  $core.bool get spreadAlert => $_getBF(22);
   @$pb.TagNumber(24)
-  set spreadAlert($core.bool value) => $_setBool(23, value);
+  set spreadAlert($core.bool value) => $_setBool(22, value);
   @$pb.TagNumber(24)
-  $core.bool hasSpreadAlert() => $_has(23);
+  $core.bool hasSpreadAlert() => $_has(22);
   @$pb.TagNumber(24)
   void clearSpreadAlert() => $_clearField(24);
 
@@ -442,11 +429,11 @@ class PairV2 extends $pb.GeneratedMessage {
   /// 정지(PAUSED) 중에도 동작한다. SMP 밖의 취소유형(조건호가취소·일괄취소·KillSwitch 등)은 다시 내지 않는다.
   /// UpdatePairV2 전체 교체(update_mask 없음)에서 미지정이면 기존 값을 유지한다. CreatePairV2 에서 미지정이면 false.
   @$pb.TagNumber(25)
-  $core.bool get reorderAutoCancelled => $_getBF(24);
+  $core.bool get reorderAutoCancelled => $_getBF(23);
   @$pb.TagNumber(25)
-  set reorderAutoCancelled($core.bool value) => $_setBool(24, value);
+  set reorderAutoCancelled($core.bool value) => $_setBool(23, value);
   @$pb.TagNumber(25)
-  $core.bool hasReorderAutoCancelled() => $_has(24);
+  $core.bool hasReorderAutoCancelled() => $_has(23);
   @$pb.TagNumber(25)
   void clearReorderAutoCancelled() => $_clearField(25);
 }
@@ -1660,11 +1647,9 @@ class ListPairV2sRequest extends $pb.GeneratedMessage {
   ///
   /// Available Fields:
   /// * status - 상태 (ACTIVE / PAUSED / ARCHIVED)
-  /// * portfolio_id - Portfolio ID
   ///
   /// Examples:
   /// * status=ACTIVE
-  /// * portfolio_id=1
   @$pb.TagNumber(3)
   $core.String get filter => $_getSZ(2);
   @$pb.TagNumber(3)
