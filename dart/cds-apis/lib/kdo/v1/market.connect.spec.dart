@@ -124,4 +124,12 @@ abstract final class MarketService {
     googleprotobufempty.Empty.new,
     kdov1market.GetMinimalFeedSymbolsResponse.new,
   );
+
+  /// 현재 full 시세 피드 구독 현황 조회 — 운영 진단용. 구독·해제 때 갱신해 둔 목록만 읽어 시세 파서를 막지 않는다.
+  static const getFullFeedSymbols = connect.Spec(
+    '/$name/GetFullFeedSymbols',
+    connect.StreamType.unary,
+    googleprotobufempty.Empty.new,
+    kdov1market.GetFullFeedSymbolsResponse.new,
+  );
 }

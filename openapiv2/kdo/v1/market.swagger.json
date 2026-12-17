@@ -16,6 +16,29 @@
     "application/json"
   ],
   "paths": {
+    "/v1/market/full-feed-symbols": {
+      "get": {
+        "summary": "현재 full 시세 피드 구독 현황 조회 — 운영 진단용. 구독·해제 때 갱신해 둔 목록만 읽어 시세 파서를 막지 않는다.",
+        "operationId": "MarketService_GetFullFeedSymbols",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/marketGetFullFeedSymbolsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "tags": [
+          "MarketService"
+        ]
+      }
+    },
     "/v1/market/minimal-feed-symbols": {
       "get": {
         "summary": "현재 minimal 시세 피드가 구독(파싱 필터)중인 심볼 조회 — 운영 진단용",
@@ -748,6 +771,25 @@
       },
       "title": "ETF 주문장 데이터"
     },
+    "marketFullFeedSymbol": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "title": "종목 심볼"
+        },
+        "subscriptionCount": {
+          "type": "integer",
+          "format": "int32",
+          "title": "이 종목을 넣은 구독 수 (종목 지정 구독 + MM 큐)"
+        },
+        "inMmQueue": {
+          "type": "boolean",
+          "title": "MM 큐가 받는 종목인지"
+        }
+      },
+      "title": "full 시세 피드 파싱 대상 종목 하나"
+    },
     "marketFuturesOrderbookData": {
       "type": "object",
       "properties": {
@@ -826,6 +868,51 @@
         }
       },
       "title": "선물 주문장 데이터"
+    },
+    "marketGetFullFeedSymbolsResponse": {
+      "type": "object",
+      "properties": {
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/marketFullFeedSymbol"
+          },
+          "description": "full 파싱 대상 — 종목 지정 구독과 MM 큐가 넣은 종목의 합집합(종목순).\n이 목록에 없는 종목의 전문은 full 로 파싱되지 않는다."
+        },
+        "count": {
+          "type": "integer",
+          "format": "int32",
+          "title": "symbols 개수"
+        },
+        "symbolSubscriptionCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "종목 지정 구독 수. 구독마다 필터 task 1개가 full 시세 전부를 받아 자기 종목만 거른다\n— 시세 파서의 broadcast 1회가 깨우는 대상이다."
+        },
+        "allSubscriptionCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "전체 구독 수. 거르지 않고 full 시세를 다 받는다 — 역시 broadcast 1회가 깨우는 대상이다."
+        },
+        "mmQueueCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "MM 큐 수. 파서가 종목을 골라 넣고 깨우지 않는다."
+        },
+        "cachedSymbols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "시세 캐시(MarketService)에 소비자가 있는 종목(종목순) — 주문 서비스가 매수호가 등을 읽는 캐시."
+        },
+        "cachedCount": {
+          "type": "integer",
+          "format": "int32",
+          "title": "cached_symbols 개수"
+        }
+      },
+      "title": "현재 full 시세 피드 구독 현황 (운영 진단용, KRX 피드)"
     },
     "marketGetMarketSessionResponse": {
       "type": "object",

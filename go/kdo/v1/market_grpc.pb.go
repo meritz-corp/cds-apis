@@ -51,6 +51,8 @@ type MarketServiceClient interface {
 	GetMarketSession(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMarketSessionResponse, error)
 	// 현재 minimal 시세 피드가 구독(파싱 필터)중인 심볼 조회 — 운영 진단용
 	GetMinimalFeedSymbols(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMinimalFeedSymbolsResponse, error)
+	// 현재 full 시세 피드 구독 현황 조회 — 운영 진단용. 구독·해제 때 갱신해 둔 목록만 읽어 시세 파서를 막지 않는다.
+	GetFullFeedSymbols(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetFullFeedSymbolsResponse, error)
 }
 
 type marketServiceClient struct {
@@ -371,6 +373,15 @@ func (c *marketServiceClient) GetMinimalFeedSymbols(ctx context.Context, in *emp
 	return out, nil
 }
 
+func (c *marketServiceClient) GetFullFeedSymbols(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetFullFeedSymbolsResponse, error) {
+	out := new(GetFullFeedSymbolsResponse)
+	err := c.cc.Invoke(ctx, "/kdo.v1.market.MarketService/GetFullFeedSymbols", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MarketServiceServer is the server API for MarketService service.
 // All implementations must embed UnimplementedMarketServiceServer
 // for forward compatibility
@@ -403,6 +414,8 @@ type MarketServiceServer interface {
 	GetMarketSession(context.Context, *emptypb.Empty) (*GetMarketSessionResponse, error)
 	// 현재 minimal 시세 피드가 구독(파싱 필터)중인 심볼 조회 — 운영 진단용
 	GetMinimalFeedSymbols(context.Context, *emptypb.Empty) (*GetMinimalFeedSymbolsResponse, error)
+	// 현재 full 시세 피드 구독 현황 조회 — 운영 진단용. 구독·해제 때 갱신해 둔 목록만 읽어 시세 파서를 막지 않는다.
+	GetFullFeedSymbols(context.Context, *emptypb.Empty) (*GetFullFeedSymbolsResponse, error)
 	mustEmbedUnimplementedMarketServiceServer()
 }
 
@@ -451,6 +464,9 @@ func (UnimplementedMarketServiceServer) GetMarketSession(context.Context, *empty
 }
 func (UnimplementedMarketServiceServer) GetMinimalFeedSymbols(context.Context, *emptypb.Empty) (*GetMinimalFeedSymbolsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMinimalFeedSymbols not implemented")
+}
+func (UnimplementedMarketServiceServer) GetFullFeedSymbols(context.Context, *emptypb.Empty) (*GetFullFeedSymbolsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetFullFeedSymbols not implemented")
 }
 func (UnimplementedMarketServiceServer) mustEmbedUnimplementedMarketServiceServer() {}
 
@@ -741,6 +757,24 @@ func _MarketService_GetMinimalFeedSymbols_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MarketService_GetFullFeedSymbols_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketServiceServer).GetFullFeedSymbols(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.market.MarketService/GetFullFeedSymbols",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketServiceServer).GetFullFeedSymbols(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MarketService_ServiceDesc is the grpc.ServiceDesc for MarketService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -771,6 +805,10 @@ var MarketService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMinimalFeedSymbols",
 			Handler:    _MarketService_GetMinimalFeedSymbols_Handler,
+		},
+		{
+			MethodName: "GetFullFeedSymbols",
+			Handler:    _MarketService_GetFullFeedSymbols_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

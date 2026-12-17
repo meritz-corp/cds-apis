@@ -1301,6 +1301,196 @@ class GetMinimalFeedSymbolsResponse extends $pb.GeneratedMessage {
   void clearRegisteredCount() => $_clearField(4);
 }
 
+/// 현재 full 시세 피드 구독 현황 (운영 진단용, KRX 피드)
+class GetFullFeedSymbolsResponse extends $pb.GeneratedMessage {
+  factory GetFullFeedSymbolsResponse({
+    $core.Iterable<FullFeedSymbol>? symbols,
+    $core.int? count,
+    $core.int? symbolSubscriptionCount,
+    $core.int? allSubscriptionCount,
+    $core.int? mmQueueCount,
+    $core.Iterable<$core.String>? cachedSymbols,
+    $core.int? cachedCount,
+  }) {
+    final result = create();
+    if (symbols != null) result.symbols.addAll(symbols);
+    if (count != null) result.count = count;
+    if (symbolSubscriptionCount != null) result.symbolSubscriptionCount = symbolSubscriptionCount;
+    if (allSubscriptionCount != null) result.allSubscriptionCount = allSubscriptionCount;
+    if (mmQueueCount != null) result.mmQueueCount = mmQueueCount;
+    if (cachedSymbols != null) result.cachedSymbols.addAll(cachedSymbols);
+    if (cachedCount != null) result.cachedCount = cachedCount;
+    return result;
+  }
+
+  GetFullFeedSymbolsResponse._();
+
+  factory GetFullFeedSymbolsResponse.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory GetFullFeedSymbolsResponse.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'GetFullFeedSymbolsResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.market'), createEmptyInstance: create)
+    ..pc<FullFeedSymbol>(1, _omitFieldNames ? '' : 'symbols', $pb.PbFieldType.PM, subBuilder: FullFeedSymbol.create)
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'count', $pb.PbFieldType.O3)
+    ..a<$core.int>(3, _omitFieldNames ? '' : 'symbolSubscriptionCount', $pb.PbFieldType.O3)
+    ..a<$core.int>(4, _omitFieldNames ? '' : 'allSubscriptionCount', $pb.PbFieldType.O3)
+    ..a<$core.int>(5, _omitFieldNames ? '' : 'mmQueueCount', $pb.PbFieldType.O3)
+    ..pPS(6, _omitFieldNames ? '' : 'cachedSymbols')
+    ..a<$core.int>(7, _omitFieldNames ? '' : 'cachedCount', $pb.PbFieldType.O3)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFullFeedSymbolsResponse clone() => GetFullFeedSymbolsResponse()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetFullFeedSymbolsResponse copyWith(void Function(GetFullFeedSymbolsResponse) updates) => super.copyWith((message) => updates(message as GetFullFeedSymbolsResponse)) as GetFullFeedSymbolsResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GetFullFeedSymbolsResponse create() => GetFullFeedSymbolsResponse._();
+  @$core.override
+  GetFullFeedSymbolsResponse createEmptyInstance() => create();
+  static $pb.PbList<GetFullFeedSymbolsResponse> createRepeated() => $pb.PbList<GetFullFeedSymbolsResponse>();
+  @$core.pragma('dart2js:noInline')
+  static GetFullFeedSymbolsResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<GetFullFeedSymbolsResponse>(create);
+  static GetFullFeedSymbolsResponse? _defaultInstance;
+
+  /// full 파싱 대상 — 종목 지정 구독과 MM 큐가 넣은 종목의 합집합(종목순).
+  /// 이 목록에 없는 종목의 전문은 full 로 파싱되지 않는다.
+  @$pb.TagNumber(1)
+  $pb.PbList<FullFeedSymbol> get symbols => $_getList(0);
+
+  /// symbols 개수
+  @$pb.TagNumber(2)
+  $core.int get count => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set count($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCount() => $_clearField(2);
+
+  /// 종목 지정 구독 수. 구독마다 필터 task 1개가 full 시세 전부를 받아 자기 종목만 거른다
+  /// — 시세 파서의 broadcast 1회가 깨우는 대상이다.
+  @$pb.TagNumber(3)
+  $core.int get symbolSubscriptionCount => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set symbolSubscriptionCount($core.int value) => $_setSignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasSymbolSubscriptionCount() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearSymbolSubscriptionCount() => $_clearField(3);
+
+  /// 전체 구독 수. 거르지 않고 full 시세를 다 받는다 — 역시 broadcast 1회가 깨우는 대상이다.
+  @$pb.TagNumber(4)
+  $core.int get allSubscriptionCount => $_getIZ(3);
+  @$pb.TagNumber(4)
+  set allSubscriptionCount($core.int value) => $_setSignedInt32(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasAllSubscriptionCount() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearAllSubscriptionCount() => $_clearField(4);
+
+  /// MM 큐 수. 파서가 종목을 골라 넣고 깨우지 않는다.
+  @$pb.TagNumber(5)
+  $core.int get mmQueueCount => $_getIZ(4);
+  @$pb.TagNumber(5)
+  set mmQueueCount($core.int value) => $_setSignedInt32(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasMmQueueCount() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearMmQueueCount() => $_clearField(5);
+
+  /// 시세 캐시(MarketService)에 소비자가 있는 종목(종목순) — 주문 서비스가 매수호가 등을 읽는 캐시.
+  @$pb.TagNumber(6)
+  $pb.PbList<$core.String> get cachedSymbols => $_getList(5);
+
+  /// cached_symbols 개수
+  @$pb.TagNumber(7)
+  $core.int get cachedCount => $_getIZ(6);
+  @$pb.TagNumber(7)
+  set cachedCount($core.int value) => $_setSignedInt32(6, value);
+  @$pb.TagNumber(7)
+  $core.bool hasCachedCount() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearCachedCount() => $_clearField(7);
+}
+
+/// full 시세 피드 파싱 대상 종목 하나
+class FullFeedSymbol extends $pb.GeneratedMessage {
+  factory FullFeedSymbol({
+    $core.String? symbol,
+    $core.int? subscriptionCount,
+    $core.bool? inMmQueue,
+  }) {
+    final result = create();
+    if (symbol != null) result.symbol = symbol;
+    if (subscriptionCount != null) result.subscriptionCount = subscriptionCount;
+    if (inMmQueue != null) result.inMmQueue = inMmQueue;
+    return result;
+  }
+
+  FullFeedSymbol._();
+
+  factory FullFeedSymbol.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory FullFeedSymbol.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FullFeedSymbol', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.market'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'symbol')
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'subscriptionCount', $pb.PbFieldType.O3)
+    ..aOB(3, _omitFieldNames ? '' : 'inMmQueue')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FullFeedSymbol clone() => FullFeedSymbol()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  FullFeedSymbol copyWith(void Function(FullFeedSymbol) updates) => super.copyWith((message) => updates(message as FullFeedSymbol)) as FullFeedSymbol;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FullFeedSymbol create() => FullFeedSymbol._();
+  @$core.override
+  FullFeedSymbol createEmptyInstance() => create();
+  static $pb.PbList<FullFeedSymbol> createRepeated() => $pb.PbList<FullFeedSymbol>();
+  @$core.pragma('dart2js:noInline')
+  static FullFeedSymbol getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FullFeedSymbol>(create);
+  static FullFeedSymbol? _defaultInstance;
+
+  /// 종목 심볼
+  @$pb.TagNumber(1)
+  $core.String get symbol => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set symbol($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSymbol() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSymbol() => $_clearField(1);
+
+  /// 이 종목을 넣은 구독 수 (종목 지정 구독 + MM 큐)
+  @$pb.TagNumber(2)
+  $core.int get subscriptionCount => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set subscriptionCount($core.int value) => $_setSignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSubscriptionCount() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSubscriptionCount() => $_clearField(2);
+
+  /// MM 큐가 받는 종목인지
+  @$pb.TagNumber(3)
+  $core.bool get inMmQueue => $_getBF(2);
+  @$pb.TagNumber(3)
+  set inMmQueue($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasInMmQueue() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearInMmQueue() => $_clearField(3);
+}
+
 
 const $core.bool _omitFieldNames = $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames = $core.bool.fromEnvironment('protobuf.omit_message_names');

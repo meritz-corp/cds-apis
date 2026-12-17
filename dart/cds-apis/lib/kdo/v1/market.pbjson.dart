@@ -309,3 +309,42 @@ final $typed_data.Uint8List getMinimalFeedSymbolsResponseDescriptor = $convert.b
     'Z2lzdGVyZWRTeW1ib2xzEikKEHJlZ2lzdGVyZWRfY291bnQYBCABKAVSD3JlZ2lzdGVyZWRDb3'
     'VudA==');
 
+@$core.Deprecated('Use getFullFeedSymbolsResponseDescriptor instead')
+const GetFullFeedSymbolsResponse$json = {
+  '1': 'GetFullFeedSymbolsResponse',
+  '2': [
+    {'1': 'symbols', '3': 1, '4': 3, '5': 11, '6': '.kdo.v1.market.FullFeedSymbol', '10': 'symbols'},
+    {'1': 'count', '3': 2, '4': 1, '5': 5, '10': 'count'},
+    {'1': 'symbol_subscription_count', '3': 3, '4': 1, '5': 5, '10': 'symbolSubscriptionCount'},
+    {'1': 'all_subscription_count', '3': 4, '4': 1, '5': 5, '10': 'allSubscriptionCount'},
+    {'1': 'mm_queue_count', '3': 5, '4': 1, '5': 5, '10': 'mmQueueCount'},
+    {'1': 'cached_symbols', '3': 6, '4': 3, '5': 9, '10': 'cachedSymbols'},
+    {'1': 'cached_count', '3': 7, '4': 1, '5': 5, '10': 'cachedCount'},
+  ],
+};
+
+/// Descriptor for `GetFullFeedSymbolsResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List getFullFeedSymbolsResponseDescriptor = $convert.base64Decode(
+    'ChpHZXRGdWxsRmVlZFN5bWJvbHNSZXNwb25zZRI3CgdzeW1ib2xzGAEgAygLMh0ua2RvLnYxLm'
+    '1hcmtldC5GdWxsRmVlZFN5bWJvbFIHc3ltYm9scxIUCgVjb3VudBgCIAEoBVIFY291bnQSOgoZ'
+    'c3ltYm9sX3N1YnNjcmlwdGlvbl9jb3VudBgDIAEoBVIXc3ltYm9sU3Vic2NyaXB0aW9uQ291bn'
+    'QSNAoWYWxsX3N1YnNjcmlwdGlvbl9jb3VudBgEIAEoBVIUYWxsU3Vic2NyaXB0aW9uQ291bnQS'
+    'JAoObW1fcXVldWVfY291bnQYBSABKAVSDG1tUXVldWVDb3VudBIlCg5jYWNoZWRfc3ltYm9scx'
+    'gGIAMoCVINY2FjaGVkU3ltYm9scxIhCgxjYWNoZWRfY291bnQYByABKAVSC2NhY2hlZENvdW50');
+
+@$core.Deprecated('Use fullFeedSymbolDescriptor instead')
+const FullFeedSymbol$json = {
+  '1': 'FullFeedSymbol',
+  '2': [
+    {'1': 'symbol', '3': 1, '4': 1, '5': 9, '10': 'symbol'},
+    {'1': 'subscription_count', '3': 2, '4': 1, '5': 5, '10': 'subscriptionCount'},
+    {'1': 'in_mm_queue', '3': 3, '4': 1, '5': 8, '10': 'inMmQueue'},
+  ],
+};
+
+/// Descriptor for `FullFeedSymbol`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List fullFeedSymbolDescriptor = $convert.base64Decode(
+    'Cg5GdWxsRmVlZFN5bWJvbBIWCgZzeW1ib2wYASABKAlSBnN5bWJvbBItChJzdWJzY3JpcHRpb2'
+    '5fY291bnQYAiABKAVSEXN1YnNjcmlwdGlvbkNvdW50Eh4KC2luX21tX3F1ZXVlGAMgASgIUglp'
+    'bk1tUXVldWU=');
+

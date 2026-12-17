@@ -104,6 +104,11 @@ class MarketServiceClient extends $grpc.Client {
     return $createUnaryCall(_$getMinimalFeedSymbols, request, options: options);
   }
 
+  /// 현재 full 시세 피드 구독 현황 조회 — 운영 진단용. 구독·해제 때 갱신해 둔 목록만 읽어 시세 파서를 막지 않는다.
+  $grpc.ResponseFuture<$0.GetFullFeedSymbolsResponse> getFullFeedSymbols($1.Empty request, {$grpc.CallOptions? options,}) {
+    return $createUnaryCall(_$getFullFeedSymbols, request, options: options);
+  }
+
     // method descriptors
 
   static final _$streamEtfOrderbook = $grpc.ClientMethod<$0.StreamEtfOrderbookRequest, $0.EtfOrderbookData>(
@@ -162,6 +167,10 @@ class MarketServiceClient extends $grpc.Client {
       '/kdo.v1.market.MarketService/GetMinimalFeedSymbols',
       ($1.Empty value) => value.writeToBuffer(),
       $0.GetMinimalFeedSymbolsResponse.fromBuffer);
+  static final _$getFullFeedSymbols = $grpc.ClientMethod<$1.Empty, $0.GetFullFeedSymbolsResponse>(
+      '/kdo.v1.market.MarketService/GetFullFeedSymbols',
+      ($1.Empty value) => value.writeToBuffer(),
+      $0.GetFullFeedSymbolsResponse.fromBuffer);
 }
 
 @$pb.GrpcServiceName('kdo.v1.market.MarketService')
@@ -267,6 +276,13 @@ abstract class MarketServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $1.Empty.fromBuffer(value),
         ($0.GetMinimalFeedSymbolsResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$1.Empty, $0.GetFullFeedSymbolsResponse>(
+        'GetFullFeedSymbols',
+        getFullFeedSymbols_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $1.Empty.fromBuffer(value),
+        ($0.GetFullFeedSymbolsResponse value) => value.writeToBuffer()));
   }
 
   $async.Stream<$0.EtfOrderbookData> streamEtfOrderbook_Pre($grpc.ServiceCall $call, $async.Future<$0.StreamEtfOrderbookRequest> $request) async* {
@@ -352,5 +368,11 @@ abstract class MarketServiceBase extends $grpc.Service {
   }
 
   $async.Future<$0.GetMinimalFeedSymbolsResponse> getMinimalFeedSymbols($grpc.ServiceCall call, $1.Empty request);
+
+  $async.Future<$0.GetFullFeedSymbolsResponse> getFullFeedSymbols_Pre($grpc.ServiceCall $call, $async.Future<$1.Empty> $request) async {
+    return getFullFeedSymbols($call, await $request);
+  }
+
+  $async.Future<$0.GetFullFeedSymbolsResponse> getFullFeedSymbols($grpc.ServiceCall call, $1.Empty request);
 
 }

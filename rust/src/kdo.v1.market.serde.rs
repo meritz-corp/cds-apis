@@ -778,6 +778,139 @@ impl<'de> serde::Deserialize<'de> for EtfOrderbookData {
         deserializer.deserialize_struct("kdo.v1.market.EtfOrderbookData", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for FullFeedSymbol {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.market.FullFeedSymbol", len)?;
+        if true {
+            struct_ser.serialize_field("symbol", &self.symbol)?;
+        }
+        if true {
+            struct_ser.serialize_field("subscription_count", &self.subscription_count)?;
+        }
+        if true {
+            struct_ser.serialize_field("in_mm_queue", &self.in_mm_queue)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for FullFeedSymbol {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "symbol",
+            "subscription_count",
+            "subscriptionCount",
+            "in_mm_queue",
+            "inMmQueue",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Symbol,
+            SubscriptionCount,
+            InMmQueue,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "symbol" => Ok(GeneratedField::Symbol),
+                            "subscriptionCount" | "subscription_count" => Ok(GeneratedField::SubscriptionCount),
+                            "inMmQueue" | "in_mm_queue" => Ok(GeneratedField::InMmQueue),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = FullFeedSymbol;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.market.FullFeedSymbol")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<FullFeedSymbol, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut symbol__ = None;
+                let mut subscription_count__ = None;
+                let mut in_mm_queue__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Symbol => {
+                            if symbol__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbol"));
+                            }
+                            symbol__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::SubscriptionCount => {
+                            if subscription_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("subscriptionCount"));
+                            }
+                            subscription_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::InMmQueue => {
+                            if in_mm_queue__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("inMmQueue"));
+                            }
+                            in_mm_queue__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(FullFeedSymbol {
+                    symbol: symbol__.unwrap_or_default(),
+                    subscription_count: subscription_count__.unwrap_or_default(),
+                    in_mm_queue: in_mm_queue__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.market.FullFeedSymbol", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for FuturesOrderbookData {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -1096,6 +1229,218 @@ impl<'de> serde::Deserialize<'de> for FuturesOrderbookData {
             }
         }
         deserializer.deserialize_struct("kdo.v1.market.FuturesOrderbookData", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for GetFullFeedSymbolsResponse {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kdo.v1.market.GetFullFeedSymbolsResponse", len)?;
+        if true {
+            struct_ser.serialize_field("symbols", &self.symbols)?;
+        }
+        if true {
+            struct_ser.serialize_field("count", &self.count)?;
+        }
+        if true {
+            struct_ser.serialize_field("symbol_subscription_count", &self.symbol_subscription_count)?;
+        }
+        if true {
+            struct_ser.serialize_field("all_subscription_count", &self.all_subscription_count)?;
+        }
+        if true {
+            struct_ser.serialize_field("mm_queue_count", &self.mm_queue_count)?;
+        }
+        if true {
+            struct_ser.serialize_field("cached_symbols", &self.cached_symbols)?;
+        }
+        if true {
+            struct_ser.serialize_field("cached_count", &self.cached_count)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for GetFullFeedSymbolsResponse {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "symbols",
+            "count",
+            "symbol_subscription_count",
+            "symbolSubscriptionCount",
+            "all_subscription_count",
+            "allSubscriptionCount",
+            "mm_queue_count",
+            "mmQueueCount",
+            "cached_symbols",
+            "cachedSymbols",
+            "cached_count",
+            "cachedCount",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Symbols,
+            Count,
+            SymbolSubscriptionCount,
+            AllSubscriptionCount,
+            MmQueueCount,
+            CachedSymbols,
+            CachedCount,
+            __SkipField__,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "symbols" => Ok(GeneratedField::Symbols),
+                            "count" => Ok(GeneratedField::Count),
+                            "symbolSubscriptionCount" | "symbol_subscription_count" => Ok(GeneratedField::SymbolSubscriptionCount),
+                            "allSubscriptionCount" | "all_subscription_count" => Ok(GeneratedField::AllSubscriptionCount),
+                            "mmQueueCount" | "mm_queue_count" => Ok(GeneratedField::MmQueueCount),
+                            "cachedSymbols" | "cached_symbols" => Ok(GeneratedField::CachedSymbols),
+                            "cachedCount" | "cached_count" => Ok(GeneratedField::CachedCount),
+                            _ => Ok(GeneratedField::__SkipField__),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = GetFullFeedSymbolsResponse;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kdo.v1.market.GetFullFeedSymbolsResponse")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<GetFullFeedSymbolsResponse, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut symbols__ = None;
+                let mut count__ = None;
+                let mut symbol_subscription_count__ = None;
+                let mut all_subscription_count__ = None;
+                let mut mm_queue_count__ = None;
+                let mut cached_symbols__ = None;
+                let mut cached_count__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Symbols => {
+                            if symbols__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbols"));
+                            }
+                            symbols__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Count => {
+                            if count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("count"));
+                            }
+                            count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::SymbolSubscriptionCount => {
+                            if symbol_subscription_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("symbolSubscriptionCount"));
+                            }
+                            symbol_subscription_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::AllSubscriptionCount => {
+                            if all_subscription_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("allSubscriptionCount"));
+                            }
+                            all_subscription_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::MmQueueCount => {
+                            if mm_queue_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("mmQueueCount"));
+                            }
+                            mm_queue_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::CachedSymbols => {
+                            if cached_symbols__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("cachedSymbols"));
+                            }
+                            cached_symbols__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::CachedCount => {
+                            if cached_count__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("cachedCount"));
+                            }
+                            cached_count__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::__SkipField__ => {
+                            let _ = map_.next_value::<serde::de::IgnoredAny>()?;
+                        }
+                    }
+                }
+                Ok(GetFullFeedSymbolsResponse {
+                    symbols: symbols__.unwrap_or_default(),
+                    count: count__.unwrap_or_default(),
+                    symbol_subscription_count: symbol_subscription_count__.unwrap_or_default(),
+                    all_subscription_count: all_subscription_count__.unwrap_or_default(),
+                    mm_queue_count: mm_queue_count__.unwrap_or_default(),
+                    cached_symbols: cached_symbols__.unwrap_or_default(),
+                    cached_count: cached_count__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kdo.v1.market.GetFullFeedSymbolsResponse", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for GetMarketSessionResponse {

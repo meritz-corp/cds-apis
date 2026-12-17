@@ -1992,6 +1992,26 @@ func (mr *MockMarketServiceClientMockRecorder) AddRawMessagesSocket(ctx, in inte
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddRawMessagesSocket", reflect.TypeOf((*MockMarketServiceClient)(nil).AddRawMessagesSocket), varargs...)
 }
 
+// GetFullFeedSymbols mocks base method.
+func (m *MockMarketServiceClient) GetFullFeedSymbols(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetFullFeedSymbolsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetFullFeedSymbols", varargs...)
+	ret0, _ := ret[0].(*GetFullFeedSymbolsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetFullFeedSymbols indicates an expected call of GetFullFeedSymbols.
+func (mr *MockMarketServiceClientMockRecorder) GetFullFeedSymbols(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFullFeedSymbols", reflect.TypeOf((*MockMarketServiceClient)(nil).GetFullFeedSymbols), varargs...)
+}
+
 // GetMarketSession mocks base method.
 func (m *MockMarketServiceClient) GetMarketSession(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetMarketSessionResponse, error) {
 	m.ctrl.T.Helper()
@@ -2288,6 +2308,21 @@ func (m *MockMarketServiceServer) AddRawMessagesSocket(ctx context.Context, in *
 func (mr *MockMarketServiceServerMockRecorder) AddRawMessagesSocket(ctx, in interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddRawMessagesSocket", reflect.TypeOf((*MockMarketServiceServer)(nil).AddRawMessagesSocket), ctx, in)
+}
+
+// GetFullFeedSymbols mocks base method.
+func (m *MockMarketServiceServer) GetFullFeedSymbols(ctx context.Context, in *emptypb.Empty) (*GetFullFeedSymbolsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetFullFeedSymbols", ctx, in)
+	ret0, _ := ret[0].(*GetFullFeedSymbolsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetFullFeedSymbols indicates an expected call of GetFullFeedSymbols.
+func (mr *MockMarketServiceServerMockRecorder) GetFullFeedSymbols(ctx, in interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFullFeedSymbols", reflect.TypeOf((*MockMarketServiceServer)(nil).GetFullFeedSymbols), ctx, in)
 }
 
 // GetMarketSession mocks base method.

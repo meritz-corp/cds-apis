@@ -264,6 +264,48 @@ pub struct GetMinimalFeedSymbolsResponse {
     #[prost(int32, tag="4")]
     pub registered_count: i32,
 }
+/// 현재 full 시세 피드 구독 현황 (운영 진단용, KRX 피드)
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GetFullFeedSymbolsResponse {
+    /// full 파싱 대상 — 종목 지정 구독과 MM 큐가 넣은 종목의 합집합(종목순).
+    /// 이 목록에 없는 종목의 전문은 full 로 파싱되지 않는다.
+    #[prost(message, repeated, tag="1")]
+    pub symbols: ::prost::alloc::vec::Vec<FullFeedSymbol>,
+    /// symbols 개수
+    #[prost(int32, tag="2")]
+    pub count: i32,
+    /// 종목 지정 구독 수. 구독마다 필터 task 1개가 full 시세 전부를 받아 자기 종목만 거른다
+    /// — 시세 파서의 broadcast 1회가 깨우는 대상이다.
+    #[prost(int32, tag="3")]
+    pub symbol_subscription_count: i32,
+    /// 전체 구독 수. 거르지 않고 full 시세를 다 받는다 — 역시 broadcast 1회가 깨우는 대상이다.
+    #[prost(int32, tag="4")]
+    pub all_subscription_count: i32,
+    /// MM 큐 수. 파서가 종목을 골라 넣고 깨우지 않는다.
+    #[prost(int32, tag="5")]
+    pub mm_queue_count: i32,
+    /// 시세 캐시(MarketService)에 소비자가 있는 종목(종목순) — 주문 서비스가 매수호가 등을 읽는 캐시.
+    #[prost(string, repeated, tag="6")]
+    pub cached_symbols: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// cached_symbols 개수
+    #[prost(int32, tag="7")]
+    pub cached_count: i32,
+}
+/// full 시세 피드 파싱 대상 종목 하나
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct FullFeedSymbol {
+    /// 종목 심볼
+    #[prost(string, tag="1")]
+    pub symbol: ::prost::alloc::string::String,
+    /// 이 종목을 넣은 구독 수 (종목 지정 구독 + MM 큐)
+    #[prost(int32, tag="2")]
+    pub subscription_count: i32,
+    /// MM 큐가 받는 종목인지
+    #[prost(bool, tag="3")]
+    pub in_mm_queue: bool,
+}
 include!("kdo.v1.market.tonic.rs");
 include!("kdo.v1.market.serde.rs");
 // @@protoc_insertion_point(module)
