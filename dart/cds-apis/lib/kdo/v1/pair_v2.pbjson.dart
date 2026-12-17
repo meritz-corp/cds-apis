@@ -299,13 +299,26 @@ const PairV2BasketItem$json = {
     {'1': 'symbol', '3': 1, '4': 1, '5': 9, '10': 'symbol'},
     {'1': 'unit_quantity', '3': 2, '4': 1, '5': 1, '10': 'unitQuantity'},
     {'1': 'held', '3': 3, '4': 1, '5': 8, '10': 'held'},
+    {'1': 'price_source', '3': 4, '4': 1, '5': 14, '6': '.kdo.v1.common.RelativePriceSource', '9': 0, '10': 'priceSource', '17': true},
+    {'1': 'tp_code', '3': 5, '4': 1, '5': 14, '6': '.kdo.v1.hedge.OrderTpCode', '9': 1, '10': 'tpCode', '17': true},
+    {'1': 'program_trading', '3': 6, '4': 1, '5': 14, '6': '.kdo.v1.common.ProgramTrading', '9': 2, '10': 'programTrading', '17': true},
+  ],
+  '8': [
+    {'1': '_price_source'},
+    {'1': '_tp_code'},
+    {'1': '_program_trading'},
   ],
 };
 
 /// Descriptor for `PairV2BasketItem`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List pairV2BasketItemDescriptor = $convert.base64Decode(
     'ChBQYWlyVjJCYXNrZXRJdGVtEhYKBnN5bWJvbBgBIAEoCVIGc3ltYm9sEiMKDXVuaXRfcXVhbn'
-    'RpdHkYAiABKAFSDHVuaXRRdWFudGl0eRISCgRoZWxkGAMgASgIUgRoZWxk');
+    'RpdHkYAiABKAFSDHVuaXRRdWFudGl0eRISCgRoZWxkGAMgASgIUgRoZWxkEkoKDHByaWNlX3Nv'
+    'dXJjZRgEIAEoDjIiLmtkby52MS5jb21tb24uUmVsYXRpdmVQcmljZVNvdXJjZUgAUgtwcmljZV'
+    'NvdXJjZYgBARI3Cgd0cF9jb2RlGAUgASgOMhkua2RvLnYxLmhlZGdlLk9yZGVyVHBDb2RlSAFS'
+    'BnRwQ29kZYgBARJLCg9wcm9ncmFtX3RyYWRpbmcYBiABKA4yHS5rZG8udjEuY29tbW9uLlByb2'
+    'dyYW1UcmFkaW5nSAJSDnByb2dyYW1UcmFkaW5niAEBQg8KDV9wcmljZV9zb3VyY2VCCgoIX3Rw'
+    'X2NvZGVCEgoQX3Byb2dyYW1fdHJhZGluZw==');
 
 @$core.Deprecated('Use pairV2BasketExcludedItemDescriptor instead')
 const PairV2BasketExcludedItem$json = {

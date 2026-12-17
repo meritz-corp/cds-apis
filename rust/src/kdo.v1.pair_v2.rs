@@ -163,6 +163,8 @@ pub struct PairV2Entry {
     /// 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
     /// 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
     /// SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
+    /// 종목마다 호가 위치·tp_code·PT 를 따로 둘 수 있다(PairV2BasketItem — 미설정이면 이 다리 값). 이 셋은 구성이 아니라
+    /// 다른 설정처럼 UpdatePairV2 로 바꾼다(실행 중이면 재시작).
     #[prost(message, optional, tag="9")]
     pub basket: ::core::option::Option<PairV2Basket>,
 }
@@ -199,6 +201,16 @@ pub struct PairV2BasketItem {
     /// 합성지수(스프레드)에는 그대로 남는다.
     #[prost(bool, tag="3")]
     pub held: bool,
+    /// 종목 호가 위치 — 이 종목의 합성지수 가격이자 발주 가격. 미설정이면 다리(PairV2Entry.price_source) 값을 쓴다.
+    #[prost(enumeration="super::common::RelativePriceSource", optional, tag="4")]
+    pub price_source: ::core::option::Option<i32>,
+    /// 종목 주문 tp_code (NONE=일반, LP=유동성공급자). 미설정이면 다리(PairV2Entry.tp_code) 값을 쓴다.
+    #[prost(enumeration="super::hedge::OrderTpCode", optional, tag="5")]
+    pub tp_code: ::core::option::Option<i32>,
+    /// 종목 PT구분코드. 미설정이면 다리(PairV2Entry.program_trading) 값을 쓴다. 11(지수차익)은 KOSPI200·KOSDAQ150 구성 주식이
+    /// 아니면 31 로 나간다.
+    #[prost(enumeration="super::common::ProgramTrading", optional, tag="6")]
+    pub program_trading: ::core::option::Option<i32>,
 }
 /// 바스켓 구성에 넣지 않은 PDF 항목.
 #[allow(clippy::derive_partial_eq_without_eq)]

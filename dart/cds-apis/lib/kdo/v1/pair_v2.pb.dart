@@ -578,6 +578,8 @@ class PairV2Entry extends $pb.GeneratedMessage {
   /// 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
   /// 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
   /// SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
+  /// 종목마다 호가 위치·tp_code·PT 를 따로 둘 수 있다(PairV2BasketItem — 미설정이면 이 다리 값). 이 셋은 구성이 아니라
+  /// 다른 설정처럼 UpdatePairV2 로 바꾼다(실행 중이면 재시작).
   @$pb.TagNumber(9)
   PairV2Basket get basket => $_getN(7);
   @$pb.TagNumber(9)
@@ -666,11 +668,17 @@ class PairV2BasketItem extends $pb.GeneratedMessage {
     $core.String? symbol,
     $core.double? unitQuantity,
     $core.bool? held,
+    $4.RelativePriceSource? priceSource,
+    $5.OrderTpCode? tpCode,
+    $4.ProgramTrading? programTrading,
   }) {
     final result = create();
     if (symbol != null) result.symbol = symbol;
     if (unitQuantity != null) result.unitQuantity = unitQuantity;
     if (held != null) result.held = held;
+    if (priceSource != null) result.priceSource = priceSource;
+    if (tpCode != null) result.tpCode = tpCode;
+    if (programTrading != null) result.programTrading = programTrading;
     return result;
   }
 
@@ -683,6 +691,9 @@ class PairV2BasketItem extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'symbol')
     ..a<$core.double>(2, _omitFieldNames ? '' : 'unitQuantity', $pb.PbFieldType.OD)
     ..aOB(3, _omitFieldNames ? '' : 'held')
+    ..e<$4.RelativePriceSource>(4, _omitFieldNames ? '' : 'priceSource', $pb.PbFieldType.OE, defaultOrMaker: $4.RelativePriceSource.RELATIVE_PRICE_SOURCE_UNSPECIFIED, valueOf: $4.RelativePriceSource.valueOf, enumValues: $4.RelativePriceSource.values)
+    ..e<$5.OrderTpCode>(5, _omitFieldNames ? '' : 'tpCode', $pb.PbFieldType.OE, defaultOrMaker: $5.OrderTpCode.ORDER_TP_CODE_UNSPECIFIED, valueOf: $5.OrderTpCode.valueOf, enumValues: $5.OrderTpCode.values)
+    ..e<$4.ProgramTrading>(6, _omitFieldNames ? '' : 'programTrading', $pb.PbFieldType.OE, defaultOrMaker: $4.ProgramTrading.PROGRAM_TRADING_UNSPECIFIED, valueOf: $4.ProgramTrading.valueOf, enumValues: $4.ProgramTrading.values)
     ..hasRequiredFields = false
   ;
 
@@ -734,6 +745,37 @@ class PairV2BasketItem extends $pb.GeneratedMessage {
   $core.bool hasHeld() => $_has(2);
   @$pb.TagNumber(3)
   void clearHeld() => $_clearField(3);
+
+  /// 종목 호가 위치 — 이 종목의 합성지수 가격이자 발주 가격. 미설정이면 다리(PairV2Entry.price_source) 값을 쓴다.
+  @$pb.TagNumber(4)
+  $4.RelativePriceSource get priceSource => $_getN(3);
+  @$pb.TagNumber(4)
+  set priceSource($4.RelativePriceSource value) => $_setField(4, value);
+  @$pb.TagNumber(4)
+  $core.bool hasPriceSource() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPriceSource() => $_clearField(4);
+
+  /// 종목 주문 tp_code (NONE=일반, LP=유동성공급자). 미설정이면 다리(PairV2Entry.tp_code) 값을 쓴다.
+  @$pb.TagNumber(5)
+  $5.OrderTpCode get tpCode => $_getN(4);
+  @$pb.TagNumber(5)
+  set tpCode($5.OrderTpCode value) => $_setField(5, value);
+  @$pb.TagNumber(5)
+  $core.bool hasTpCode() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearTpCode() => $_clearField(5);
+
+  /// 종목 PT구분코드. 미설정이면 다리(PairV2Entry.program_trading) 값을 쓴다. 11(지수차익)은 KOSPI200·KOSDAQ150 구성 주식이
+  /// 아니면 31 로 나간다.
+  @$pb.TagNumber(6)
+  $4.ProgramTrading get programTrading => $_getN(5);
+  @$pb.TagNumber(6)
+  set programTrading($4.ProgramTrading value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasProgramTrading() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearProgramTrading() => $_clearField(6);
 }
 
 /// 바스켓 구성에 넣지 않은 PDF 항목.

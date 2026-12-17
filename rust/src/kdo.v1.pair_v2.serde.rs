@@ -3527,6 +3527,15 @@ impl serde::Serialize for PairV2BasketItem {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.pair_v2.PairV2BasketItem", len)?;
         if true {
             struct_ser.serialize_field("symbol", &self.symbol)?;
@@ -3536,6 +3545,21 @@ impl serde::Serialize for PairV2BasketItem {
         }
         if true {
             struct_ser.serialize_field("held", &self.held)?;
+        }
+        if let Some(v) = self.price_source.as_ref() {
+            let v = super::common::RelativePriceSource::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
+            struct_ser.serialize_field("price_source", &v)?;
+        }
+        if let Some(v) = self.tp_code.as_ref() {
+            let v = super::hedge::OrderTpCode::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
+            struct_ser.serialize_field("tp_code", &v)?;
+        }
+        if let Some(v) = self.program_trading.as_ref() {
+            let v = super::common::ProgramTrading::try_from(*v)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", *v)))?;
+            struct_ser.serialize_field("program_trading", &v)?;
         }
         struct_ser.end()
     }
@@ -3551,6 +3575,12 @@ impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
             "unit_quantity",
             "unitQuantity",
             "held",
+            "price_source",
+            "priceSource",
+            "tp_code",
+            "tpCode",
+            "program_trading",
+            "programTrading",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -3558,6 +3588,9 @@ impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
             Symbol,
             UnitQuantity,
             Held,
+            PriceSource,
+            TpCode,
+            ProgramTrading,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -3583,6 +3616,9 @@ impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
                             "symbol" => Ok(GeneratedField::Symbol),
                             "unitQuantity" | "unit_quantity" => Ok(GeneratedField::UnitQuantity),
                             "held" => Ok(GeneratedField::Held),
+                            "priceSource" | "price_source" => Ok(GeneratedField::PriceSource),
+                            "tpCode" | "tp_code" => Ok(GeneratedField::TpCode),
+                            "programTrading" | "program_trading" => Ok(GeneratedField::ProgramTrading),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -3605,6 +3641,9 @@ impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
                 let mut symbol__ = None;
                 let mut unit_quantity__ = None;
                 let mut held__ = None;
+                let mut price_source__ = None;
+                let mut tp_code__ = None;
+                let mut program_trading__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Symbol => {
@@ -3627,6 +3666,24 @@ impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
                             }
                             held__ = Some(map_.next_value()?);
                         }
+                        GeneratedField::PriceSource => {
+                            if price_source__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("priceSource"));
+                            }
+                            price_source__ = map_.next_value::<::std::option::Option<super::common::RelativePriceSource>>()?.map(|x| x as i32);
+                        }
+                        GeneratedField::TpCode => {
+                            if tp_code__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("tpCode"));
+                            }
+                            tp_code__ = map_.next_value::<::std::option::Option<super::hedge::OrderTpCode>>()?.map(|x| x as i32);
+                        }
+                        GeneratedField::ProgramTrading => {
+                            if program_trading__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("programTrading"));
+                            }
+                            program_trading__ = map_.next_value::<::std::option::Option<super::common::ProgramTrading>>()?.map(|x| x as i32);
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -3636,6 +3693,9 @@ impl<'de> serde::Deserialize<'de> for PairV2BasketItem {
                     symbol: symbol__.unwrap_or_default(),
                     unit_quantity: unit_quantity__.unwrap_or_default(),
                     held: held__.unwrap_or_default(),
+                    price_source: price_source__,
+                    tp_code: tp_code__,
+                    program_trading: program_trading__,
                 })
             }
         }
