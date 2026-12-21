@@ -40,6 +40,10 @@ type InventoryServiceClient interface {
 	SyncInventoryFromLedger(ctx context.Context, in *SyncInventoryFromLedgerRequest, opts ...grpc.CallOption) (*SyncInventoryFromLedgerResponse, error)
 	// 대차 상환 (원장 즉시 차감)
 	RepayLoan(ctx context.Context, in *RepayLoanRequest, opts ...grpc.CallOption) (*RepayLoanResponse, error)
+	// 차입 리콜 확인 — 대여자가 리콜한 차입 주식을 차입 가용에서 바로 뺀다(차입 가용이 0 이면 음수).
+	// 민츠 45724 에 처리구분 9(차입리콜확인)로 신청만 하고 처리는 대차 담당자가 한다. 그 종목에 매도 미체결이 있거나
+	// 세션(LP·MM)에 배정된 주식이 리콜 부족분을 메울 주식과 겹치면 거부한다.
+	ConfirmBorrowRecall(ctx context.Context, in *ConfirmBorrowRecallRequest, opts ...grpc.CallOption) (*ConfirmBorrowRecallResponse, error)
 	// 펀드간 대차 이전 (내부대차)
 	TransferLoan(ctx context.Context, in *TransferLoanRequest, opts ...grpc.CallOption) (*TransferLoanResponse, error)
 	// 일자별상품주문체결현황 조회 (obtrs_oder_743r)
@@ -212,6 +216,15 @@ func (c *inventoryServiceClient) RepayLoan(ctx context.Context, in *RepayLoanReq
 	return out, nil
 }
 
+func (c *inventoryServiceClient) ConfirmBorrowRecall(ctx context.Context, in *ConfirmBorrowRecallRequest, opts ...grpc.CallOption) (*ConfirmBorrowRecallResponse, error) {
+	out := new(ConfirmBorrowRecallResponse)
+	err := c.cc.Invoke(ctx, "/kdo.v1.inventory.InventoryService/ConfirmBorrowRecall", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *inventoryServiceClient) TransferLoan(ctx context.Context, in *TransferLoanRequest, opts ...grpc.CallOption) (*TransferLoanResponse, error) {
 	out := new(TransferLoanResponse)
 	err := c.cc.Invoke(ctx, "/kdo.v1.inventory.InventoryService/TransferLoan", in, out, opts...)
@@ -347,6 +360,10 @@ type InventoryServiceServer interface {
 	SyncInventoryFromLedger(context.Context, *SyncInventoryFromLedgerRequest) (*SyncInventoryFromLedgerResponse, error)
 	// 대차 상환 (원장 즉시 차감)
 	RepayLoan(context.Context, *RepayLoanRequest) (*RepayLoanResponse, error)
+	// 차입 리콜 확인 — 대여자가 리콜한 차입 주식을 차입 가용에서 바로 뺀다(차입 가용이 0 이면 음수).
+	// 민츠 45724 에 처리구분 9(차입리콜확인)로 신청만 하고 처리는 대차 담당자가 한다. 그 종목에 매도 미체결이 있거나
+	// 세션(LP·MM)에 배정된 주식이 리콜 부족분을 메울 주식과 겹치면 거부한다.
+	ConfirmBorrowRecall(context.Context, *ConfirmBorrowRecallRequest) (*ConfirmBorrowRecallResponse, error)
 	// 펀드간 대차 이전 (내부대차)
 	TransferLoan(context.Context, *TransferLoanRequest) (*TransferLoanResponse, error)
 	// 일자별상품주문체결현황 조회 (obtrs_oder_743r)
@@ -415,6 +432,9 @@ func (UnimplementedInventoryServiceServer) SyncInventoryFromLedger(context.Conte
 }
 func (UnimplementedInventoryServiceServer) RepayLoan(context.Context, *RepayLoanRequest) (*RepayLoanResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RepayLoan not implemented")
+}
+func (UnimplementedInventoryServiceServer) ConfirmBorrowRecall(context.Context, *ConfirmBorrowRecallRequest) (*ConfirmBorrowRecallResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ConfirmBorrowRecall not implemented")
 }
 func (UnimplementedInventoryServiceServer) TransferLoan(context.Context, *TransferLoanRequest) (*TransferLoanResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method TransferLoan not implemented")
@@ -623,6 +643,24 @@ func _InventoryService_RepayLoan_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(InventoryServiceServer).RepayLoan(ctx, req.(*RepayLoanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _InventoryService_ConfirmBorrowRecall_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmBorrowRecallRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventoryServiceServer).ConfirmBorrowRecall(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kdo.v1.inventory.InventoryService/ConfirmBorrowRecall",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventoryServiceServer).ConfirmBorrowRecall(ctx, req.(*ConfirmBorrowRecallRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -844,6 +882,10 @@ var InventoryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RepayLoan",
 			Handler:    _InventoryService_RepayLoan_Handler,
+		},
+		{
+			MethodName: "ConfirmBorrowRecall",
+			Handler:    _InventoryService_ConfirmBorrowRecall_Handler,
 		},
 		{
 			MethodName: "TransferLoan",

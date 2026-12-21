@@ -761,6 +761,63 @@
         ]
       }
     },
+    "/v1/inventories/{fund}:confirmBorrowRecall": {
+      "post": {
+        "summary": "차입 리콜 확인 — 대여자가 리콜한 차입 주식을 차입 가용에서 바로 뺀다(차입 가용이 0 이면 음수).\n민츠 45724 에 처리구분 9(차입리콜확인)로 신청만 하고 처리는 대차 담당자가 한다. 그 종목에 매도 미체결이 있거나\n세션(LP·MM)에 배정된 주식이 리콜 부족분을 메울 주식과 겹치면 거부한다.",
+        "operationId": "InventoryService_ConfirmBorrowRecall",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/inventoryConfirmBorrowRecallResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "fund",
+            "description": "펀드 리소스명 (예: \"funds/KD0001\")",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "funds/[^/]+"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "symbol": {
+                  "type": "string",
+                  "title": "종목코드"
+                },
+                "quantity": {
+                  "type": "string",
+                  "format": "int64",
+                  "title": "리콜 수량"
+                }
+              },
+              "title": "ConfirmBorrowRecall 요청",
+              "required": [
+                "symbol",
+                "quantity"
+              ]
+            }
+          }
+        ],
+        "tags": [
+          "InventoryService"
+        ]
+      }
+    },
     "/v1/inventories/{fund}:registerLending": {
       "post": {
         "summary": "대여 등록 (obfnp_loan_015a - 45221 화면)",
@@ -1143,6 +1200,17 @@
         }
       },
       "title": "BatchProcessLoanDeliveries 응답"
+    },
+    "inventoryConfirmBorrowRecallResponse": {
+      "type": "object",
+      "properties": {
+        "applicationNumber": {
+          "type": "string",
+          "format": "int64",
+          "title": "민츠 45724 신청번호"
+        }
+      },
+      "title": "ConfirmBorrowRecall 응답"
     },
     "inventoryDbcrClsCode": {
       "type": "string",

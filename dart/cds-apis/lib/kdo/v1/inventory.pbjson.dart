@@ -543,6 +543,35 @@ const RepayLoanResponse$json = {
 final $typed_data.Uint8List repayLoanResponseDescriptor = $convert.base64Decode(
     'ChFSZXBheUxvYW5SZXNwb25zZQ==');
 
+@$core.Deprecated('Use confirmBorrowRecallRequestDescriptor instead')
+const ConfirmBorrowRecallRequest$json = {
+  '1': 'ConfirmBorrowRecallRequest',
+  '2': [
+    {'1': 'fund', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'fund'},
+    {'1': 'symbol', '3': 2, '4': 1, '5': 9, '8': {}, '10': 'symbol'},
+    {'1': 'quantity', '3': 3, '4': 1, '5': 3, '8': {}, '10': 'quantity'},
+  ],
+};
+
+/// Descriptor for `ConfirmBorrowRecallRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List confirmBorrowRecallRequestDescriptor = $convert.base64Decode(
+    'ChpDb25maXJtQm9ycm93UmVjYWxsUmVxdWVzdBIxCgRmdW5kGAEgASgJQh3iQQEC+kEWChRrZG'
+    '8uY2RzYXBpcy54eXovRnVuZFIEZnVuZBIcCgZzeW1ib2wYAiABKAlCBOJBAQJSBnN5bWJvbBIg'
+    'CghxdWFudGl0eRgDIAEoA0IE4kEBAlIIcXVhbnRpdHk=');
+
+@$core.Deprecated('Use confirmBorrowRecallResponseDescriptor instead')
+const ConfirmBorrowRecallResponse$json = {
+  '1': 'ConfirmBorrowRecallResponse',
+  '2': [
+    {'1': 'application_number', '3': 1, '4': 1, '5': 3, '10': 'applicationNumber'},
+  ],
+};
+
+/// Descriptor for `ConfirmBorrowRecallResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List confirmBorrowRecallResponseDescriptor = $convert.base64Decode(
+    'ChtDb25maXJtQm9ycm93UmVjYWxsUmVzcG9uc2USLQoSYXBwbGljYXRpb25fbnVtYmVyGAEgAS'
+    'gDUhFhcHBsaWNhdGlvbk51bWJlcg==');
+
 @$core.Deprecated('Use transferLoanRequestDescriptor instead')
 const TransferLoanRequest$json = {
   '1': 'TransferLoanRequest',

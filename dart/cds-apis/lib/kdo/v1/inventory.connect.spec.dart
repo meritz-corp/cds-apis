@@ -83,6 +83,16 @@ abstract final class InventoryService {
     kdov1inventory.RepayLoanResponse.new,
   );
 
+  /// 차입 리콜 확인 — 대여자가 리콜한 차입 주식을 차입 가용에서 바로 뺀다(차입 가용이 0 이면 음수).
+  /// 민츠 45724 에 처리구분 9(차입리콜확인)로 신청만 하고 처리는 대차 담당자가 한다. 그 종목에 매도 미체결이 있거나
+  /// 세션(LP·MM)에 배정된 주식이 리콜 부족분을 메울 주식과 겹치면 거부한다.
+  static const confirmBorrowRecall = connect.Spec(
+    '/$name/ConfirmBorrowRecall',
+    connect.StreamType.unary,
+    kdov1inventory.ConfirmBorrowRecallRequest.new,
+    kdov1inventory.ConfirmBorrowRecallResponse.new,
+  );
+
   /// 펀드간 대차 이전 (내부대차)
   static const transferLoan = connect.Spec(
     '/$name/TransferLoan',

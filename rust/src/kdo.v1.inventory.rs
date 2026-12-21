@@ -480,6 +480,28 @@ pub struct RepayLoanRequest {
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct RepayLoanResponse {
 }
+/// ConfirmBorrowRecall 요청
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct ConfirmBorrowRecallRequest {
+    /// 펀드 리소스명 (예: "funds/KD0001")
+    #[prost(string, tag="1")]
+    pub fund: ::prost::alloc::string::String,
+    /// 종목코드
+    #[prost(string, tag="2")]
+    pub symbol: ::prost::alloc::string::String,
+    /// 리콜 수량
+    #[prost(int64, tag="3")]
+    pub quantity: i64,
+}
+/// ConfirmBorrowRecall 응답
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct ConfirmBorrowRecallResponse {
+    /// 민츠 45724 신청번호
+    #[prost(int64, tag="1")]
+    pub application_number: i64,
+}
 /// TransferLoan 요청
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

@@ -2073,6 +2073,128 @@ class RepayLoanResponse extends $pb.GeneratedMessage {
   static RepayLoanResponse? _defaultInstance;
 }
 
+/// ConfirmBorrowRecall 요청
+class ConfirmBorrowRecallRequest extends $pb.GeneratedMessage {
+  factory ConfirmBorrowRecallRequest({
+    $core.String? fund,
+    $core.String? symbol,
+    $fixnum.Int64? quantity,
+  }) {
+    final result = create();
+    if (fund != null) result.fund = fund;
+    if (symbol != null) result.symbol = symbol;
+    if (quantity != null) result.quantity = quantity;
+    return result;
+  }
+
+  ConfirmBorrowRecallRequest._();
+
+  factory ConfirmBorrowRecallRequest.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory ConfirmBorrowRecallRequest.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ConfirmBorrowRecallRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.inventory'), createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'fund')
+    ..aOS(2, _omitFieldNames ? '' : 'symbol')
+    ..aInt64(3, _omitFieldNames ? '' : 'quantity')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ConfirmBorrowRecallRequest clone() => ConfirmBorrowRecallRequest()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ConfirmBorrowRecallRequest copyWith(void Function(ConfirmBorrowRecallRequest) updates) => super.copyWith((message) => updates(message as ConfirmBorrowRecallRequest)) as ConfirmBorrowRecallRequest;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ConfirmBorrowRecallRequest create() => ConfirmBorrowRecallRequest._();
+  @$core.override
+  ConfirmBorrowRecallRequest createEmptyInstance() => create();
+  static $pb.PbList<ConfirmBorrowRecallRequest> createRepeated() => $pb.PbList<ConfirmBorrowRecallRequest>();
+  @$core.pragma('dart2js:noInline')
+  static ConfirmBorrowRecallRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ConfirmBorrowRecallRequest>(create);
+  static ConfirmBorrowRecallRequest? _defaultInstance;
+
+  /// 펀드 리소스명 (예: "funds/KD0001")
+  @$pb.TagNumber(1)
+  $core.String get fund => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set fund($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasFund() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFund() => $_clearField(1);
+
+  /// 종목코드
+  @$pb.TagNumber(2)
+  $core.String get symbol => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set symbol($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasSymbol() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearSymbol() => $_clearField(2);
+
+  /// 리콜 수량
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get quantity => $_getI64(2);
+  @$pb.TagNumber(3)
+  set quantity($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasQuantity() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearQuantity() => $_clearField(3);
+}
+
+/// ConfirmBorrowRecall 응답
+class ConfirmBorrowRecallResponse extends $pb.GeneratedMessage {
+  factory ConfirmBorrowRecallResponse({
+    $fixnum.Int64? applicationNumber,
+  }) {
+    final result = create();
+    if (applicationNumber != null) result.applicationNumber = applicationNumber;
+    return result;
+  }
+
+  ConfirmBorrowRecallResponse._();
+
+  factory ConfirmBorrowRecallResponse.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory ConfirmBorrowRecallResponse.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ConfirmBorrowRecallResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.inventory'), createEmptyInstance: create)
+    ..aInt64(1, _omitFieldNames ? '' : 'applicationNumber')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ConfirmBorrowRecallResponse clone() => ConfirmBorrowRecallResponse()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  ConfirmBorrowRecallResponse copyWith(void Function(ConfirmBorrowRecallResponse) updates) => super.copyWith((message) => updates(message as ConfirmBorrowRecallResponse)) as ConfirmBorrowRecallResponse;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ConfirmBorrowRecallResponse create() => ConfirmBorrowRecallResponse._();
+  @$core.override
+  ConfirmBorrowRecallResponse createEmptyInstance() => create();
+  static $pb.PbList<ConfirmBorrowRecallResponse> createRepeated() => $pb.PbList<ConfirmBorrowRecallResponse>();
+  @$core.pragma('dart2js:noInline')
+  static ConfirmBorrowRecallResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ConfirmBorrowRecallResponse>(create);
+  static ConfirmBorrowRecallResponse? _defaultInstance;
+
+  /// 민츠 45724 신청번호
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get applicationNumber => $_getI64(0);
+  @$pb.TagNumber(1)
+  set applicationNumber($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasApplicationNumber() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearApplicationNumber() => $_clearField(1);
+}
+
 /// TransferLoan 요청
 class TransferLoanRequest extends $pb.GeneratedMessage {
   factory TransferLoanRequest({

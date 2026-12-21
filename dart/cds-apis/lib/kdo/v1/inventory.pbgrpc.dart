@@ -78,6 +78,13 @@ class InventoryServiceClient extends $grpc.Client {
     return $createUnaryCall(_$repayLoan, request, options: options);
   }
 
+  /// 차입 리콜 확인 — 대여자가 리콜한 차입 주식을 차입 가용에서 바로 뺀다(차입 가용이 0 이면 음수).
+  /// 민츠 45724 에 처리구분 9(차입리콜확인)로 신청만 하고 처리는 대차 담당자가 한다. 그 종목에 매도 미체결이 있거나
+  /// 세션(LP·MM)에 배정된 주식이 리콜 부족분을 메울 주식과 겹치면 거부한다.
+  $grpc.ResponseFuture<$0.ConfirmBorrowRecallResponse> confirmBorrowRecall($0.ConfirmBorrowRecallRequest request, {$grpc.CallOptions? options,}) {
+    return $createUnaryCall(_$confirmBorrowRecall, request, options: options);
+  }
+
   /// 펀드간 대차 이전 (내부대차)
   $grpc.ResponseFuture<$0.TransferLoanResponse> transferLoan($0.TransferLoanRequest request, {$grpc.CallOptions? options,}) {
     return $createUnaryCall(_$transferLoan, request, options: options);
@@ -181,6 +188,10 @@ class InventoryServiceClient extends $grpc.Client {
       '/kdo.v1.inventory.InventoryService/RepayLoan',
       ($0.RepayLoanRequest value) => value.writeToBuffer(),
       $0.RepayLoanResponse.fromBuffer);
+  static final _$confirmBorrowRecall = $grpc.ClientMethod<$0.ConfirmBorrowRecallRequest, $0.ConfirmBorrowRecallResponse>(
+      '/kdo.v1.inventory.InventoryService/ConfirmBorrowRecall',
+      ($0.ConfirmBorrowRecallRequest value) => value.writeToBuffer(),
+      $0.ConfirmBorrowRecallResponse.fromBuffer);
   static final _$transferLoan = $grpc.ClientMethod<$0.TransferLoanRequest, $0.TransferLoanResponse>(
       '/kdo.v1.inventory.InventoryService/TransferLoan',
       ($0.TransferLoanRequest value) => value.writeToBuffer(),
@@ -291,6 +302,13 @@ abstract class InventoryServiceBase extends $grpc.Service {
         false,
         ($core.List<$core.int> value) => $0.RepayLoanRequest.fromBuffer(value),
         ($0.RepayLoanResponse value) => value.writeToBuffer()));
+    $addMethod($grpc.ServiceMethod<$0.ConfirmBorrowRecallRequest, $0.ConfirmBorrowRecallResponse>(
+        'ConfirmBorrowRecall',
+        confirmBorrowRecall_Pre,
+        false,
+        false,
+        ($core.List<$core.int> value) => $0.ConfirmBorrowRecallRequest.fromBuffer(value),
+        ($0.ConfirmBorrowRecallResponse value) => value.writeToBuffer()));
     $addMethod($grpc.ServiceMethod<$0.TransferLoanRequest, $0.TransferLoanResponse>(
         'TransferLoan',
         transferLoan_Pre,
@@ -416,6 +434,12 @@ abstract class InventoryServiceBase extends $grpc.Service {
   }
 
   $async.Future<$0.RepayLoanResponse> repayLoan($grpc.ServiceCall call, $0.RepayLoanRequest request);
+
+  $async.Future<$0.ConfirmBorrowRecallResponse> confirmBorrowRecall_Pre($grpc.ServiceCall $call, $async.Future<$0.ConfirmBorrowRecallRequest> $request) async {
+    return confirmBorrowRecall($call, await $request);
+  }
+
+  $async.Future<$0.ConfirmBorrowRecallResponse> confirmBorrowRecall($grpc.ServiceCall call, $0.ConfirmBorrowRecallRequest request);
 
   $async.Future<$0.TransferLoanResponse> transferLoan_Pre($grpc.ServiceCall $call, $async.Future<$0.TransferLoanRequest> $request) async {
     return transferLoan($call, await $request);

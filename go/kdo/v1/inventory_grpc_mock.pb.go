@@ -801,6 +801,26 @@ func (mr *MockInventoryServiceClientMockRecorder) BatchProcessLoanDeliveries(ctx
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchProcessLoanDeliveries", reflect.TypeOf((*MockInventoryServiceClient)(nil).BatchProcessLoanDeliveries), varargs...)
 }
 
+// ConfirmBorrowRecall mocks base method.
+func (m *MockInventoryServiceClient) ConfirmBorrowRecall(ctx context.Context, in *ConfirmBorrowRecallRequest, opts ...grpc.CallOption) (*ConfirmBorrowRecallResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ConfirmBorrowRecall", varargs...)
+	ret0, _ := ret[0].(*ConfirmBorrowRecallResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ConfirmBorrowRecall indicates an expected call of ConfirmBorrowRecall.
+func (mr *MockInventoryServiceClientMockRecorder) ConfirmBorrowRecall(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ConfirmBorrowRecall", reflect.TypeOf((*MockInventoryServiceClient)(nil).ConfirmBorrowRecall), varargs...)
+}
+
 // GetInventory mocks base method.
 func (m *MockInventoryServiceClient) GetInventory(ctx context.Context, in *GetInventoryRequest, opts ...grpc.CallOption) (*Inventory, error) {
 	m.ctrl.T.Helper()
@@ -1192,6 +1212,21 @@ func (m *MockInventoryServiceServer) BatchProcessLoanDeliveries(ctx context.Cont
 func (mr *MockInventoryServiceServerMockRecorder) BatchProcessLoanDeliveries(ctx, in interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchProcessLoanDeliveries", reflect.TypeOf((*MockInventoryServiceServer)(nil).BatchProcessLoanDeliveries), ctx, in)
+}
+
+// ConfirmBorrowRecall mocks base method.
+func (m *MockInventoryServiceServer) ConfirmBorrowRecall(ctx context.Context, in *ConfirmBorrowRecallRequest) (*ConfirmBorrowRecallResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ConfirmBorrowRecall", ctx, in)
+	ret0, _ := ret[0].(*ConfirmBorrowRecallResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ConfirmBorrowRecall indicates an expected call of ConfirmBorrowRecall.
+func (mr *MockInventoryServiceServerMockRecorder) ConfirmBorrowRecall(ctx, in interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ConfirmBorrowRecall", reflect.TypeOf((*MockInventoryServiceServer)(nil).ConfirmBorrowRecall), ctx, in)
 }
 
 // GetInventory mocks base method.
