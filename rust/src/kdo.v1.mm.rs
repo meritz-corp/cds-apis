@@ -724,6 +724,17 @@ pub struct ListMarketMakingRequest {
     /// 페이지 토큰 (optional)
     #[prost(string, optional, tag="2")]
     pub page_token: ::core::option::Option<::prost::alloc::string::String>,
+    /// Available Sequence and Operator
+    /// * fund_code
+    ///    * `equal` — 여러 펀드는 OR 로 잇는다
+    ///
+    /// 빈 값이면 전체 펀드.
+    ///
+    /// Examples
+    /// * filter=fund_code="0159"
+    /// * filter=fund_code="0159" OR fund_code="0763"
+    #[prost(string, tag="3")]
+    pub filter: ::prost::alloc::string::String,
 }
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]

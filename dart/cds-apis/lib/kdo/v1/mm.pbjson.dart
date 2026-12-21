@@ -747,6 +747,7 @@ const ListMarketMakingRequest$json = {
   '2': [
     {'1': 'page_size', '3': 1, '4': 1, '5': 13, '9': 0, '10': 'pageSize', '17': true},
     {'1': 'page_token', '3': 2, '4': 1, '5': 9, '9': 1, '10': 'pageToken', '17': true},
+    {'1': 'filter', '3': 3, '4': 1, '5': 9, '10': 'filter'},
   ],
   '8': [
     {'1': '_page_size'},
@@ -757,8 +758,8 @@ const ListMarketMakingRequest$json = {
 /// Descriptor for `ListMarketMakingRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List listMarketMakingRequestDescriptor = $convert.base64Decode(
     'ChdMaXN0TWFya2V0TWFraW5nUmVxdWVzdBIgCglwYWdlX3NpemUYASABKA1IAFIIcGFnZVNpem'
-    'WIAQESIgoKcGFnZV90b2tlbhgCIAEoCUgBUglwYWdlVG9rZW6IAQFCDAoKX3BhZ2Vfc2l6ZUIN'
-    'CgtfcGFnZV90b2tlbg==');
+    'WIAQESIgoKcGFnZV90b2tlbhgCIAEoCUgBUglwYWdlVG9rZW6IAQESFgoGZmlsdGVyGAMgASgJ'
+    'UgZmaWx0ZXJCDAoKX3BhZ2Vfc2l6ZUINCgtfcGFnZV90b2tlbg==');
 
 @$core.Deprecated('Use listMarketMakingResponseDescriptor instead')
 const ListMarketMakingResponse$json = {

@@ -49,6 +49,13 @@
             "in": "query",
             "required": false,
             "type": "string"
+          },
+          {
+            "name": "filter",
+            "description": "Available Sequence and Operator\n* fund_code\n  * `equal` — 여러 펀드는 OR 로 잇는다\n\n빈 값이면 전체 펀드.\n\nExamples\n* filter=fund_code=\"0159\"\n* filter=fund_code=\"0159\" OR fund_code=\"0763\"",
+            "in": "query",
+            "required": false,
+            "type": "string"
           }
         ],
         "tags": [

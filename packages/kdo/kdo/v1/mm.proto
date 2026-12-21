@@ -873,6 +873,17 @@ message ListMarketMakingRequest {
 
   // 페이지 토큰 (optional)
   optional string page_token = 2;
+
+  // Available Sequence and Operator
+  // * fund_code
+  //   * `equal` — 여러 펀드는 OR 로 잇는다
+  //
+  // 빈 값이면 전체 펀드.
+  //
+  // Examples
+  // * filter=fund_code="0159"
+  // * filter=fund_code="0159" OR fund_code="0763"
+  string filter = 3;
 }
 
 message ListMarketMakingResponse {
