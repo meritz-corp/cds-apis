@@ -7481,12 +7481,18 @@ impl serde::Serialize for SyncInventoryFromLedgerRequest {
         if true {
             len += 1;
         }
+        if true {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kdo.v1.inventory.SyncInventoryFromLedgerRequest", len)?;
         if true {
             struct_ser.serialize_field("fund", &self.fund)?;
         }
         if true {
             struct_ser.serialize_field("symbols", &self.symbols)?;
+        }
+        if true {
+            struct_ser.serialize_field("overwrite", &self.overwrite)?;
         }
         struct_ser.end()
     }
@@ -7500,12 +7506,14 @@ impl<'de> serde::Deserialize<'de> for SyncInventoryFromLedgerRequest {
         const FIELDS: &[&str] = &[
             "fund",
             "symbols",
+            "overwrite",
         ];
 
         #[allow(clippy::enum_variant_names)]
         enum GeneratedField {
             Fund,
             Symbols,
+            Overwrite,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -7530,6 +7538,7 @@ impl<'de> serde::Deserialize<'de> for SyncInventoryFromLedgerRequest {
                         match value {
                             "fund" => Ok(GeneratedField::Fund),
                             "symbols" => Ok(GeneratedField::Symbols),
+                            "overwrite" => Ok(GeneratedField::Overwrite),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -7551,6 +7560,7 @@ impl<'de> serde::Deserialize<'de> for SyncInventoryFromLedgerRequest {
             {
                 let mut fund__ = None;
                 let mut symbols__ = None;
+                let mut overwrite__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Fund => {
@@ -7565,6 +7575,12 @@ impl<'de> serde::Deserialize<'de> for SyncInventoryFromLedgerRequest {
                             }
                             symbols__ = Some(map_.next_value()?);
                         }
+                        GeneratedField::Overwrite => {
+                            if overwrite__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("overwrite"));
+                            }
+                            overwrite__ = Some(map_.next_value()?);
+                        }
                         GeneratedField::__SkipField__ => {
                             let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                         }
@@ -7573,6 +7589,7 @@ impl<'de> serde::Deserialize<'de> for SyncInventoryFromLedgerRequest {
                 Ok(SyncInventoryFromLedgerRequest {
                     fund: fund__.unwrap_or_default(),
                     symbols: symbols__.unwrap_or_default(),
+                    overwrite: overwrite__.unwrap_or_default(),
                 })
             }
         }

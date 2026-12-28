@@ -527,6 +527,14 @@ message SyncInventoryFromLedgerRequest {
   repeated string symbols = 2 [
     (google.api.field_behavior) = OPTIONAL
   ];
+
+  // 선택 종목 덮어쓰기 — true 면 symbols 에 적은 주식 종목만 민츠 값으로 맞춘다(민츠가 더 크면 올리고, 민츠에 없으면 0).
+  // 매도 미체결·세션(LP·MM) 배정이 있는 종목이 하나라도 있으면 아무것도 바꾸지 않고 FAILED_PRECONDITION.
+  // symbols 가 비었거나 "*" 이면 FAILED_PRECONDITION.
+  // false(기본)는 지금처럼 민츠가 더 작을 때만 낮춘다.
+  bool overwrite = 3 [
+    (google.api.field_behavior) = OPTIONAL
+  ];
 }
 
 // ListLedgerInventories 요청

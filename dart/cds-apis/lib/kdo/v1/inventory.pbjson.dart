@@ -370,6 +370,7 @@ const SyncInventoryFromLedgerRequest$json = {
   '2': [
     {'1': 'fund', '3': 1, '4': 1, '5': 9, '8': {}, '10': 'fund'},
     {'1': 'symbols', '3': 2, '4': 3, '5': 9, '8': {}, '10': 'symbols'},
+    {'1': 'overwrite', '3': 3, '4': 1, '5': 8, '8': {}, '10': 'overwrite'},
   ],
 };
 
@@ -377,7 +378,7 @@ const SyncInventoryFromLedgerRequest$json = {
 final $typed_data.Uint8List syncInventoryFromLedgerRequestDescriptor = $convert.base64Decode(
     'Ch5TeW5jSW52ZW50b3J5RnJvbUxlZGdlclJlcXVlc3QSMQoEZnVuZBgBIAEoCUId4kEBAvpBFg'
     'oUa2RvLmNkc2FwaXMueHl6L0Z1bmRSBGZ1bmQSHgoHc3ltYm9scxgCIAMoCUIE4kEBAVIHc3lt'
-    'Ym9scw==');
+    'Ym9scxIiCglvdmVyd3JpdGUYAyABKAhCBOJBAQFSCW92ZXJ3cml0ZQ==');
 
 @$core.Deprecated('Use listLedgerInventoriesRequestDescriptor instead')
 const ListLedgerInventoriesRequest$json = {

@@ -336,6 +336,12 @@ pub struct SyncInventoryFromLedgerRequest {
     /// "*" 입력 시 전체 종목 동기화
     #[prost(string, repeated, tag="2")]
     pub symbols: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// 선택 종목 덮어쓰기 — true 면 symbols 에 적은 주식 종목만 민츠 값으로 맞춘다(민츠가 더 크면 올리고, 민츠에 없으면 0).
+    /// 매도 미체결·세션(LP·MM) 배정이 있는 종목이 하나라도 있으면 아무것도 바꾸지 않고 FAILED_PRECONDITION.
+    /// symbols 가 비었거나 "*" 이면 FAILED_PRECONDITION.
+    /// false(기본)는 지금처럼 민츠가 더 작을 때만 낮춘다.
+    #[prost(bool, tag="3")]
+    pub overwrite: bool,
 }
 /// ListLedgerInventories 요청
 #[allow(clippy::derive_partial_eq_without_eq)]

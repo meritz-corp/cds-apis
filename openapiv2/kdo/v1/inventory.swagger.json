@@ -1167,6 +1167,10 @@
                     "type": "string"
                   },
                   "title": "동기화할 종목 코드 목록 (비어있을 경우 전체 종목 동기화)\n예: [\"005930\", \"000660\"]\n\"*\" 입력 시 전체 종목 동기화"
+                },
+                "overwrite": {
+                  "type": "boolean",
+                  "description": "선택 종목 덮어쓰기 — true 면 symbols 에 적은 주식 종목만 민츠 값으로 맞춘다(민츠가 더 크면 올리고, 민츠에 없으면 0).\n매도 미체결·세션(LP·MM) 배정이 있는 종목이 하나라도 있으면 아무것도 바꾸지 않고 FAILED_PRECONDITION.\nsymbols 가 비었거나 \"*\" 이면 FAILED_PRECONDITION.\nfalse(기본)는 지금처럼 민츠가 더 작을 때만 낮춘다."
                 }
               },
               "title": "SyncInventoryFromLedger 요청"

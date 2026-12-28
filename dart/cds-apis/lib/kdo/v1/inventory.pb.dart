@@ -1399,10 +1399,12 @@ class SyncInventoryFromLedgerRequest extends $pb.GeneratedMessage {
   factory SyncInventoryFromLedgerRequest({
     $core.String? fund,
     $core.Iterable<$core.String>? symbols,
+    $core.bool? overwrite,
   }) {
     final result = create();
     if (fund != null) result.fund = fund;
     if (symbols != null) result.symbols.addAll(symbols);
+    if (overwrite != null) result.overwrite = overwrite;
     return result;
   }
 
@@ -1414,6 +1416,7 @@ class SyncInventoryFromLedgerRequest extends $pb.GeneratedMessage {
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'SyncInventoryFromLedgerRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.inventory'), createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'fund')
     ..pPS(2, _omitFieldNames ? '' : 'symbols')
+    ..aOB(3, _omitFieldNames ? '' : 'overwrite')
     ..hasRequiredFields = false
   ;
 
@@ -1448,6 +1451,19 @@ class SyncInventoryFromLedgerRequest extends $pb.GeneratedMessage {
   /// "*" 입력 시 전체 종목 동기화
   @$pb.TagNumber(2)
   $pb.PbList<$core.String> get symbols => $_getList(1);
+
+  /// 선택 종목 덮어쓰기 — true 면 symbols 에 적은 주식 종목만 민츠 값으로 맞춘다(민츠가 더 크면 올리고, 민츠에 없으면 0).
+  /// 매도 미체결·세션(LP·MM) 배정이 있는 종목이 하나라도 있으면 아무것도 바꾸지 않고 FAILED_PRECONDITION.
+  /// symbols 가 비었거나 "*" 이면 FAILED_PRECONDITION.
+  /// false(기본)는 지금처럼 민츠가 더 작을 때만 낮춘다.
+  @$pb.TagNumber(3)
+  $core.bool get overwrite => $_getBF(2);
+  @$pb.TagNumber(3)
+  set overwrite($core.bool value) => $_setBool(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasOverwrite() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearOverwrite() => $_clearField(3);
 }
 
 /// ListLedgerInventories 요청
