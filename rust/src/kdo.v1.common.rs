@@ -4,7 +4,7 @@
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EtfPricing {
-    #[prost(oneof="etf_pricing::Method", tags="1, 2, 3, 4, 5")]
+    #[prost(oneof="etf_pricing::Method", tags="1, 2, 3, 4, 5, 6")]
     pub method: ::core::option::Option<etf_pricing::Method>,
 }
 /// Nested message and enum types in `EtfPricing`.
@@ -26,6 +26,9 @@ pub mod etf_pricing {
         /// PDF 재귀 분해 헷지 방식: leaf가 단일 종목으로 귀결되는 ETF에 대한 프라이싱
         #[prost(message, tag="5")]
         PdfDecomposeHedge(super::PdfDecomposeHedgePricing),
+        /// PDF 현물 치환 방식: 주식선물은 기초주식, 섹터지수선물은 지수 구성종목(비중)으로 바꿔 평가
+        #[prost(message, tag="6")]
+        PdfNavHedgeOnlySpot(super::PdfNavHedgeOnlySpotPricing),
     }
 }
 /// 분해 헷지 가격 산출 (추가 파라미터 없음)
@@ -60,6 +63,13 @@ pub struct LeverageFuturePricing {
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
 pub struct PdfDecomposeHedgePricing {
+}
+/// PDF 현물 치환 가격 산출 (파라미터 없음)
+/// 주식선물은 기초주식 (수량×승수)주, 섹터지수선물은 지수 구성종목을 비중대로 바꿔 넣고 PdfNavHedge 와 같은 공식으로 NAV 를 계산한다.
+/// 하위 ETF·그 밖의 선물·현금은 그대로 두며, 바꾼 뒤 음수 수량(인버스)이 생기면 시작을 거부한다.
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct PdfNavHedgeOnlySpotPricing {
 }
 /// 주문 방향
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]

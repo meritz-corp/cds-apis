@@ -24,6 +24,7 @@ enum EtfPricing_Method {
   futureBasis, 
   leverageFuture, 
   pdfDecomposeHedge, 
+  pdfNavHedgeOnlySpot, 
   notSet
 }
 
@@ -35,6 +36,7 @@ class EtfPricing extends $pb.GeneratedMessage {
     FutureBasis? futureBasis,
     LeverageFuturePricing? leverageFuture,
     PdfDecomposeHedgePricing? pdfDecomposeHedge,
+    PdfNavHedgeOnlySpotPricing? pdfNavHedgeOnlySpot,
   }) {
     final result = create();
     if (pdfNavHedge != null) result.pdfNavHedge = pdfNavHedge;
@@ -42,6 +44,7 @@ class EtfPricing extends $pb.GeneratedMessage {
     if (futureBasis != null) result.futureBasis = futureBasis;
     if (leverageFuture != null) result.leverageFuture = leverageFuture;
     if (pdfDecomposeHedge != null) result.pdfDecomposeHedge = pdfDecomposeHedge;
+    if (pdfNavHedgeOnlySpot != null) result.pdfNavHedgeOnlySpot = pdfNavHedgeOnlySpot;
     return result;
   }
 
@@ -56,15 +59,17 @@ class EtfPricing extends $pb.GeneratedMessage {
     3 : EtfPricing_Method.futureBasis,
     4 : EtfPricing_Method.leverageFuture,
     5 : EtfPricing_Method.pdfDecomposeHedge,
+    6 : EtfPricing_Method.pdfNavHedgeOnlySpot,
     0 : EtfPricing_Method.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'EtfPricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.common'), createEmptyInstance: create)
-    ..oo(0, [1, 2, 3, 4, 5])
+    ..oo(0, [1, 2, 3, 4, 5, 6])
     ..aOM<PdfNavHedgePricing>(1, _omitFieldNames ? '' : 'pdfNavHedge', subBuilder: PdfNavHedgePricing.create)
     ..aOM<IndexTrackingHedgePricing>(2, _omitFieldNames ? '' : 'indexTrackingHedge', subBuilder: IndexTrackingHedgePricing.create)
     ..aOM<FutureBasis>(3, _omitFieldNames ? '' : 'futureBasis', subBuilder: FutureBasis.create)
     ..aOM<LeverageFuturePricing>(4, _omitFieldNames ? '' : 'leverageFuture', subBuilder: LeverageFuturePricing.create)
     ..aOM<PdfDecomposeHedgePricing>(5, _omitFieldNames ? '' : 'pdfDecomposeHedge', subBuilder: PdfDecomposeHedgePricing.create)
+    ..aOM<PdfNavHedgeOnlySpotPricing>(6, _omitFieldNames ? '' : 'pdfNavHedgeOnlySpot', subBuilder: PdfNavHedgeOnlySpotPricing.create)
     ..hasRequiredFields = false
   ;
 
@@ -146,6 +151,18 @@ class EtfPricing extends $pb.GeneratedMessage {
   void clearPdfDecomposeHedge() => $_clearField(5);
   @$pb.TagNumber(5)
   PdfDecomposeHedgePricing ensurePdfDecomposeHedge() => $_ensure(4);
+
+  /// PDF 현물 치환 방식: 주식선물은 기초주식, 섹터지수선물은 지수 구성종목(비중)으로 바꿔 평가
+  @$pb.TagNumber(6)
+  PdfNavHedgeOnlySpotPricing get pdfNavHedgeOnlySpot => $_getN(5);
+  @$pb.TagNumber(6)
+  set pdfNavHedgeOnlySpot(PdfNavHedgeOnlySpotPricing value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasPdfNavHedgeOnlySpot() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearPdfNavHedgeOnlySpot() => $_clearField(6);
+  @$pb.TagNumber(6)
+  PdfNavHedgeOnlySpotPricing ensurePdfNavHedgeOnlySpot() => $_ensure(5);
 }
 
 /// 분해 헷지 가격 산출 (추가 파라미터 없음)
@@ -347,6 +364,39 @@ class PdfDecomposeHedgePricing extends $pb.GeneratedMessage {
   @$core.pragma('dart2js:noInline')
   static PdfDecomposeHedgePricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PdfDecomposeHedgePricing>(create);
   static PdfDecomposeHedgePricing? _defaultInstance;
+}
+
+/// PDF 현물 치환 가격 산출 (파라미터 없음)
+/// 주식선물은 기초주식 (수량×승수)주, 섹터지수선물은 지수 구성종목을 비중대로 바꿔 넣고 PdfNavHedge 와 같은 공식으로 NAV 를 계산한다.
+/// 하위 ETF·그 밖의 선물·현금은 그대로 두며, 바꾼 뒤 음수 수량(인버스)이 생기면 시작을 거부한다.
+class PdfNavHedgeOnlySpotPricing extends $pb.GeneratedMessage {
+  factory PdfNavHedgeOnlySpotPricing() => create();
+
+  PdfNavHedgeOnlySpotPricing._();
+
+  factory PdfNavHedgeOnlySpotPricing.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PdfNavHedgeOnlySpotPricing.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PdfNavHedgeOnlySpotPricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.common'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PdfNavHedgeOnlySpotPricing clone() => PdfNavHedgeOnlySpotPricing()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PdfNavHedgeOnlySpotPricing copyWith(void Function(PdfNavHedgeOnlySpotPricing) updates) => super.copyWith((message) => updates(message as PdfNavHedgeOnlySpotPricing)) as PdfNavHedgeOnlySpotPricing;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PdfNavHedgeOnlySpotPricing create() => PdfNavHedgeOnlySpotPricing._();
+  @$core.override
+  PdfNavHedgeOnlySpotPricing createEmptyInstance() => create();
+  static $pb.PbList<PdfNavHedgeOnlySpotPricing> createRepeated() => $pb.PbList<PdfNavHedgeOnlySpotPricing>();
+  @$core.pragma('dart2js:noInline')
+  static PdfNavHedgeOnlySpotPricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PdfNavHedgeOnlySpotPricing>(create);
+  static PdfNavHedgeOnlySpotPricing? _defaultInstance;
 }
 
 
