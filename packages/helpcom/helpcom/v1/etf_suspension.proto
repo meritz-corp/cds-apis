@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package helpcom.v1.etf_suspension;
+
+import "google/api/annotations.proto";
+import "google/api/client.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/meritz-corp/cds-apis/go/helpcom/v1;helpcom";
+
+// EtfSuspensionService - ETF 설정·환매 중지 예정 조회 서비스
+//
+// 한국거래소 공시(설정/환매 접수 일시중지)에 적힌 중지 종목과 기간을 제공합니다.
+// 공시에 적힌 예정이며, 실제 접수 가능 여부를 판정하지 않습니다.
+service EtfSuspensionService {
+  // 중지 예정 목록 조회
+  //
+  // 종료일이 기준 날짜(미지정 시 오늘) 이후인 중지를 반환합니다. 시작 전인 것도 포함합니다.
+  rpc ListEtfSuspensions(ListEtfSuspensionsRequest) returns (ListEtfSuspensionsResponse) {
+    option (google.api.http) = {
+      get: "/v1/etfSuspensions"
+    };
+    option (google.api.method_signature) = "";
+  }
+
+  // 중지 예정 구독
+  //
+  // 연결하면 현재 목록(SNAPSHOT)을 나누어 보내고 SNAPSHOT_END로 끝을 알립니다.
+  // 이후 바뀐 중지만 CHANGED로 보내고, 5초마다 HEARTBEAT를 보냅니다.
+  // 다시 연결하면 SNAPSHOT부터 다시 받습니다.
+  rpc StreamEtfSuspensions(StreamEtfSuspensionsRequest) returns (stream StreamEtfSuspensionsResponse) {
+    option (google.api.http) = {
+      get: "/v1/etfSuspensions:stream"
+    };
+  }
+}
+
+// ============================================================================
+// EtfSuspension Entity
+// ============================================================================
+
+// ETF 설정·환매 중지 - 공시 종목표의 한 줄
+//
+// 한 종목에 여러 공시의 중지가 있으면 공시마다 하나씩 있습니다.
+// 한 공시에서 설정과 환매의 기간이 다르면 설정과 환매가 각각 있습니다.
+message EtfSuspension {
+  option (google.api.resource) = {
+    type: "helpcom.cdsapis.xyz/EtfSuspension"
+    pattern: "disclosures/{disclosure}/etfSuspensions/{suspension}"
+  };
+
+  // 리소스 이름 (disclosures/{disclosure}/etfSuspensions/{symbol}-{side}-{start_date})
+  //
+  // side는 both, creation, redemption 중 하나입니다.
+  string name = 1;
+
+  // 종목 심볼 (ISIN 코드)
+  string symbol = 2;
+
+  // 종목 코드 (예: "A494890")
+  string code = 3;
+
+  // 종목명
+  string display_name = 4;
+
+  // 중지 대상
+  SuspensionSide side = 5;
+
+  // 중지 시작일 (YYYYMMDD)
+  string start_date = 6;
+
+  // 중지 종료일 (YYYYMMDD). 공시에 적힌 날짜 그대로입니다.
+  string end_date = 7;
+
+  // 중지 사유
+  string reason = 8;
+
+  // 공시 번호
+  string disclosure_no = 9;
+
+  // 공시 시각
+  google.protobuf.Timestamp disclosed_time = 10;
+
+  // 정정 공시의 내용인지 여부
+  bool corrected = 11;
+
+  // 정정한 원공시 번호. 정정 공시가 아니거나 원공시를 하나로 정할 수 없으면 빈 문자열
+  string original_disclosure_no = 12;
+
+  // 정정으로 중지 대상에서 빠졌는지 여부
+  bool withdrawn = 13;
+
+  // 정정 공시의 정정표와 종목표가 서로 다른지 여부. 공시 원문 확인이 필요합니다.
+  bool conflict = 14;
+
+  // 이 공시의 내용을 바꾼 정정 공시 번호. 없으면 빈 문자열
+  //
+  // 채워진 중지는 CHANGED로 한 번 보내고, 이후 목록에는 넣지 않습니다.
+  string superseded_by_disclosure_no = 15;
+}
+
+// 중지 대상
+enum SuspensionSide {
+  SUSPENSION_SIDE_UNSPECIFIED = 0;
+  // 설정과 환매
+  SUSPENSION_SIDE_BOTH = 1;
+  // 설정만
+  SUSPENSION_SIDE_CREATION = 2;
+  // 환매만
+  SUSPENSION_SIDE_REDEMPTION = 3;
+}
+
+// 공시 수신 상태
+message EtfSuspensionFeedStatus {
+  // 상태
+  State state = 1;
+
+  // 거래소 공시를 마지막으로 받은 시각
+  google.protobuf.Timestamp last_received_time = 2;
+
+  // 내용을 읽지 못해 목록에 넣지 못한 공시 번호
+  repeated string unreadable_disclosure_nos = 3;
+
+  // 공시 수신 상태
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    // 받는 중
+    STATE_RECEIVING = 1;
+    // 지난 공시를 읽는 중. 목록이 아직 완전하지 않습니다.
+    STATE_LOADING = 2;
+    // 수신이 끊김
+    STATE_DISCONNECTED = 3;
+  }
+}
+
+// ============================================================================
+// Request/Response Messages
+// ============================================================================
+
+message ListEtfSuspensionsRequest {
+  // 페이지 크기 (optional). 미지정 시 전체를 반환합니다.
+  optional int32 page_size = 1;
+
+  // 페이지 토큰 (optional, for pagination)
+  optional string page_token = 2;
+
+  // 종목 코드 목록 (예: "A494890"). 미지정 시 전체 종목
+  repeated string codes = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // 기준 날짜 (YYYYMMDD). 미지정 시 오늘 날짜 기준
+  optional string as_of_date = 4 [(google.api.field_behavior) = OPTIONAL];
+
+  // 정정으로 빠진 중지도 포함할지 여부
+  bool show_withdrawn = 5 [(google.api.field_behavior) = OPTIONAL];
+}
+
+message ListEtfSuspensionsResponse {
+  // 중지 목록 (시작일, 종목 코드, 공시 번호 순)
+  repeated EtfSuspension etf_suspensions = 1;
+
+  // 다음 페이지 토큰
+  string next_page_token = 2;
+
+  // 공시 수신 상태
+  EtfSuspensionFeedStatus status = 3;
+}
+
+message StreamEtfSuspensionsRequest {
+  // 종목 코드 목록 (예: "A494890"). 미지정 시 전체 종목
+  repeated string codes = 1 [(google.api.field_behavior) = OPTIONAL];
+}
+
+message StreamEtfSuspensionsResponse {
+  // 메시지 종류
+  EventType event_type = 1;
+
+  // 중지 목록 (SNAPSHOT, CHANGED). 정정으로 빠진 중지는 CHANGED에서 withdrawn=true로 한 번 보냅니다.
+  repeated EtfSuspension etf_suspensions = 2;
+
+  // 공시 수신 상태
+  EtfSuspensionFeedStatus status = 3;
+
+  // 메시지 종류
+  enum EventType {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    // 현재 목록의 일부
+    EVENT_TYPE_SNAPSHOT = 1;
+    // 현재 목록의 끝
+    EVENT_TYPE_SNAPSHOT_END = 2;
+    // 새로 생기거나 바뀐 중지
+    EVENT_TYPE_CHANGED = 3;
+    // 연결 확인
+    EVENT_TYPE_HEARTBEAT = 4;
+  }
+}

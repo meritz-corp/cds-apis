@@ -1,0 +1,391 @@
+syntax = "proto3";
+
+package helpcom.v1.arb_disclosure;
+
+import "google/api/annotations.proto";
+import "google/api/client.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/meritz-corp/cds-apis/go/helpcom/v1;helpcom";
+
+// ArbDisclosureService - 주식선물 차익거래용 공시 조회 서비스
+//
+// 한국거래소 공시 가운데 주식과 주식선물의 가격 차이나 매매에 영향을 주는 공시를
+// 갈래와 적용일을 붙여 제공합니다. 종목은 공시에 적힌 종목 코드로만 정합니다.
+service ArbDisclosureService {
+  // 공시 목록 조회
+  rpc ListArbDisclosures(ListArbDisclosuresRequest) returns (ListArbDisclosuresResponse) {
+    option (google.api.http) = {
+      get: "/v1/arbDisclosures"
+    };
+    option (google.api.method_signature) = "";
+  }
+
+  // 공시 구독
+  //
+  // 연결하면 현재 목록(SNAPSHOT)을 나누어 보내고 SNAPSHOT_END로 끝을 알립니다.
+  // 이후 새로 오거나 바뀐 공시만 CHANGED로 보내고, 5초마다 HEARTBEAT를 보냅니다.
+  // 다시 연결하면 SNAPSHOT부터 다시 받습니다.
+  rpc StreamArbDisclosures(StreamArbDisclosuresRequest) returns (stream StreamArbDisclosuresResponse) {
+    option (google.api.http) = {
+      get: "/v1/arbDisclosures:stream"
+    };
+  }
+}
+
+// ============================================================================
+// ArbDisclosure Entity
+// ============================================================================
+
+// 차익거래용 공시 - 공시 한 건의 종목 하나
+//
+// 공시 한 건에 종목이 여럿이면 종목마다 하나씩 있습니다.
+message ArbDisclosure {
+  option (google.api.resource) = {
+    type: "helpcom.cdsapis.xyz/ArbDisclosure"
+    pattern: "disclosures/{disclosure}/arbDisclosures/{symbol}"
+  };
+
+  // 리소스 이름 (disclosures/{disclosure}/arbDisclosures/{symbol})
+  string name = 1;
+
+  // 공시 번호
+  string disclosure_no = 2;
+
+  // 공시 시각
+  google.protobuf.Timestamp disclosed_time = 3;
+
+  // 종목 심볼 (ISIN 코드)
+  string symbol = 4;
+
+  // 종목 코드 (예: "A005930")
+  string code = 5;
+
+  // 종목명
+  string display_name = 6;
+
+  // 공시 제목
+  string title = 7;
+
+  // 공시 갈래
+  DisclosureCategory category = 8;
+
+  // 공시 갈래 이름 (예: "유상증자")
+  string category_display_name = 9;
+
+  // 참고 갈래인지 여부. 거짓이면 차익거래에 직접 영향을 주는 갈래입니다.
+  bool reference_only = 10;
+
+  // 자회사의 공시인지 여부
+  bool subsidiary = 11;
+
+  // 정정 공시인지 여부
+  bool corrected = 12;
+
+  // 철회 여부. 철회를 알리는 공시, 철회된 원공시, 거래소가 삭제한 공시가 참입니다.
+  bool withdrawn = 13;
+
+  // 정정하거나 철회한 원공시 번호. 원공시를 하나로 정할 수 없으면 빈 문자열
+  string original_disclosure_no = 14;
+
+  // 적용 시작일 (YYYYMMDD). 갈래별 뜻은 DisclosureCategory를 참고하세요. 공시에 없으면 빈 문자열
+  string start_date = 15;
+
+  // 적용 종료일 (YYYYMMDD). 하루짜리는 시작일과 같습니다. 공시에 없으면 빈 문자열
+  string end_date = 16;
+
+  // 사유. 공시에 없으면 빈 문자열
+  string reason = 17;
+
+  // 갈래별 내용. 공시에서 읽은 값이 없으면 비어 있습니다.
+  oneof detail {
+    // 배당, 배당기준일, 배당계획, 주식배당
+    DividendDetail dividend = 18;
+    // 유상증자, 무상증자
+    CapitalIncreaseDetail capital_increase = 19;
+    // 액면분할·병합, 합병·분할, 감자
+    ShareChangeDetail share_change = 20;
+    // 거래정지·재개, 정지예정
+    TradingHaltDetail trading_halt = 21;
+    // 배당락·권리락
+    ExRightsDetail ex_rights = 22;
+    // 선물 상하한 확대
+    PriceLimitDetail price_limit = 23;
+  }
+
+  // 이 공시를 정정하거나 철회한 뒤 공시 번호. 없으면 빈 문자열
+  //
+  // 채워진 공시는 CHANGED로 한 번 보내고, 이후 목록에는 넣지 않습니다.
+  string superseded_by_disclosure_no = 24;
+}
+
+// 공시 갈래
+//
+// 주석의 '적용일'은 start_date와 end_date에 들어가는 값입니다. 적지 않은 갈래는 비어 있습니다.
+enum DisclosureCategory {
+  DISCLOSURE_CATEGORY_UNSPECIFIED = 0;
+  // 배당 결정. 적용일: 배당락일
+  DISCLOSURE_CATEGORY_DIVIDEND = 1;
+  // 배당기준일 결정·안내. 적용일: 배당락일
+  DISCLOSURE_CATEGORY_DIVIDEND_RECORD_DATE = 2;
+  // 배당 계획. 적용일: 배당락일
+  DISCLOSURE_CATEGORY_DIVIDEND_PLAN = 3;
+  // 주식배당 결정. 적용일: 배당락일
+  DISCLOSURE_CATEGORY_STOCK_DIVIDEND = 4;
+  // 배당락·권리락. 적용일: 실시일
+  DISCLOSURE_CATEGORY_EX_RIGHTS = 5;
+  // 유상증자 결정. 적용일: 신주배정기준일 (제3자배정·일반공모는 없음)
+  DISCLOSURE_CATEGORY_RIGHTS_OFFERING = 6;
+  // 무상증자 결정. 적용일: 신주배정기준일
+  DISCLOSURE_CATEGORY_BONUS_ISSUE = 7;
+  // 액면분할·병합. 적용일: 매매거래 정지 예정 기간
+  DISCLOSURE_CATEGORY_SHARE_SPLIT = 8;
+  // 합병·분할, 주식교환·이전. 적용일: 매매거래 정지 예정 기간
+  DISCLOSURE_CATEGORY_MERGER = 9;
+  // 감자. 적용일: 매매거래 정지 예정 기간
+  DISCLOSURE_CATEGORY_CAPITAL_REDUCTION = 10;
+  // 거래정지·재개. 적용일: 정지일과 재개일
+  DISCLOSURE_CATEGORY_TRADING_HALT = 11;
+  // 거래정지 예고. 주가 조건을 채우면 정지된다는 예고이며 확정된 정지가 아닙니다. 적용일: 조건을 채웠을 때의 정지일
+  DISCLOSURE_CATEGORY_TRADING_HALT_NOTICE = 12;
+  // 상장폐지·관리종목
+  DISCLOSURE_CATEGORY_DELISTING = 13;
+  // 공매도 과열종목. 적용일: 공매도 금지일
+  DISCLOSURE_CATEGORY_SHORT_SELLING = 14;
+  // 주식선물 시장조치
+  DISCLOSURE_CATEGORY_FUTURES_MEASURE = 15;
+  // 주식선물 가격제한폭 확대. 적용일: 확대일
+  DISCLOSURE_CATEGORY_FUTURES_PRICE_LIMIT = 16;
+  // 단기과열종목 (참고). 적용일: 단일가매매 기간
+  DISCLOSURE_CATEGORY_SHORT_TERM_OVERHEATED = 17;
+  // 투자주의·경고·위험종목 (참고). 적용일: 지정일
+  DISCLOSURE_CATEGORY_INVESTMENT_WARNING = 18;
+  // 주주명부 기준일 (참고). 적용일: 기준일 또는 폐쇄 기간
+  DISCLOSURE_CATEGORY_SHAREHOLDER_RECORD_DATE = 19;
+  // 자기주식 취득·처분·소각 (참고)
+  DISCLOSURE_CATEGORY_TREASURY_STOCK = 20;
+  // 잠정실적 (참고)
+  DISCLOSURE_CATEGORY_EARNINGS = 21;
+  // 전환사채 등 (참고)
+  DISCLOSURE_CATEGORY_CONVERTIBLE_BOND = 22;
+}
+
+// 배당 내용
+message DividendDetail {
+  // 배당기준일 (YYYYMMDD). 정해지지 않았으면 빈 문자열
+  string record_date = 1;
+
+  // 배당락일 (YYYYMMDD). 배당기준일과 휴장일로 계산한 값입니다.
+  string ex_date = 2;
+
+  // 보통주 1주당 현금 배당금 (원)
+  optional string cash_amount = 3;
+
+  // 보통주 1주당 배당 주식 수
+  optional string stock_ratio = 4;
+
+  // 배당 구분
+  Period period = 5;
+
+  // 배당금이 결정되었는지 여부. 배당 계획과 배당기준일 공시는 거짓입니다.
+  bool confirmed = 6;
+
+  // 배당 구분
+  enum Period {
+    PERIOD_UNSPECIFIED = 0;
+    // 결산배당
+    PERIOD_FINAL = 1;
+    // 중간배당
+    PERIOD_INTERIM = 2;
+    // 분기배당
+    PERIOD_QUARTERLY = 3;
+  }
+}
+
+// 증자 내용
+message CapitalIncreaseDetail {
+  // 배정 방식 (예: "제3자배정", "주주배정", "주주배정후 실권주 일반공모", "일반공모")
+  string allocation_method = 1;
+
+  // 신주배정기준일 (YYYYMMDD). 없으면 빈 문자열
+  string record_date = 2;
+
+  // 보통주 1주당 신주배정 주식 수
+  optional string allocation_ratio = 3;
+}
+
+// 주식 수 변경 내용
+message ShareChangeDetail {
+  // 변경 전 1주당 액면가 (원). 액면분할·병합에만 있습니다.
+  optional string par_value_before = 1;
+
+  // 변경 후 1주당 액면가 (원). 액면분할·병합에만 있습니다.
+  optional string par_value_after = 2;
+
+  // 효력발생일 (YYYYMMDD). 없으면 빈 문자열
+  string effective_date = 3;
+
+  // 매매거래 정지 시작일 (YYYYMMDD). 없으면 빈 문자열
+  string halt_start_date = 4;
+
+  // 매매거래 정지 종료일 (YYYYMMDD). 없으면 빈 문자열
+  string halt_end_date = 5;
+}
+
+// 거래정지 내용
+message TradingHaltDetail {
+  // 구분
+  HaltType halt_type = 1;
+
+  // 정지 시각
+  google.protobuf.Timestamp halt_time = 2;
+
+  // 재개 시각. 공시에 시각으로 적힌 경우에만 있습니다.
+  google.protobuf.Timestamp resume_time = 3;
+
+  // 구분
+  enum HaltType {
+    HALT_TYPE_UNSPECIFIED = 0;
+    // 정지
+    HALT_TYPE_HALTED = 1;
+    // 재개
+    HALT_TYPE_RESUMED = 2;
+    // 정지와 재개를 함께 알림
+    HALT_TYPE_HALTED_AND_RESUMED = 3;
+    // 정지 기간 변경
+    HALT_TYPE_PERIOD_CHANGED = 4;
+    // 조건부 예고. 확정된 정지가 아닙니다.
+    HALT_TYPE_NOTICE = 5;
+  }
+}
+
+// 배당락·권리락 내용
+message ExRightsDetail {
+  // 실시일 (YYYYMMDD)
+  string ex_date = 1;
+
+  // 기준가 (원)
+  optional string base_price = 2;
+}
+
+// 가격제한폭 확대 내용
+message PriceLimitDetail {
+  // 확대 단계
+  int32 step = 1;
+
+  // 방향
+  Direction direction = 2;
+
+  // 확대 예정 시각
+  google.protobuf.Timestamp expansion_time = 3;
+
+  // 확대 후 가격제한폭 (%)
+  optional string limit_percent = 4;
+
+  // 방향
+  enum Direction {
+    DIRECTION_UNSPECIFIED = 0;
+    // 상승
+    DIRECTION_UP = 1;
+    // 하락
+    DIRECTION_DOWN = 2;
+  }
+}
+
+// 공시 수신 상태
+message ArbDisclosureFeedStatus {
+  // 상태
+  State state = 1;
+
+  // 거래소 공시를 마지막으로 받은 시각
+  google.protobuf.Timestamp last_received_time = 2;
+
+  // 내용을 다 읽지 못한 공시 번호. 목록에는 읽은 값까지 들어 있습니다.
+  repeated string unreadable_disclosure_nos = 3;
+
+  // 공시 수신 상태
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    // 받는 중
+    STATE_RECEIVING = 1;
+    // 지난 공시를 읽는 중. 목록이 아직 완전하지 않습니다.
+    STATE_LOADING = 2;
+    // 수신이 끊김
+    STATE_DISCONNECTED = 3;
+  }
+}
+
+// ============================================================================
+// Request/Response Messages
+// ============================================================================
+
+message ListArbDisclosuresRequest {
+  // 페이지 크기 (optional). 미지정 시 전체를 반환합니다.
+  optional int32 page_size = 1;
+
+  // 페이지 토큰 (optional, for pagination)
+  optional string page_token = 2;
+
+  // 종목 코드 목록 (예: "A005930"). 미지정 시 전체 종목
+  repeated string codes = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // 조회 시작 시각. 미지정 시 전 영업일 15:30. 2026-12-15 이후의 공시를 조회할 수 있습니다.
+  google.protobuf.Timestamp start_time = 4 [(google.api.field_behavior) = OPTIONAL];
+
+  // 참고 갈래도 포함할지 여부
+  bool show_reference = 5 [(google.api.field_behavior) = OPTIONAL];
+
+  // 자회사의 공시도 포함할지 여부
+  bool show_subsidiaries = 6 [(google.api.field_behavior) = OPTIONAL];
+}
+
+message ListArbDisclosuresResponse {
+  // 공시 목록 (최근 공시 순)
+  repeated ArbDisclosure arb_disclosures = 1;
+
+  // 다음 페이지 토큰
+  string next_page_token = 2;
+
+  // 공시 수신 상태
+  ArbDisclosureFeedStatus status = 3;
+}
+
+message StreamArbDisclosuresRequest {
+  // 종목 코드 목록 (예: "A005930"). 미지정 시 전체 종목
+  repeated string codes = 1 [(google.api.field_behavior) = OPTIONAL];
+
+  // 처음 보낼 목록의 시작 시각. 미지정 시 전 영업일 15:30
+  google.protobuf.Timestamp start_time = 2 [(google.api.field_behavior) = OPTIONAL];
+
+  // 참고 갈래도 포함할지 여부
+  bool show_reference = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // 자회사의 공시도 포함할지 여부
+  bool show_subsidiaries = 4 [(google.api.field_behavior) = OPTIONAL];
+}
+
+message StreamArbDisclosuresResponse {
+  // 메시지 종류
+  EventType event_type = 1;
+
+  // 공시 목록 (SNAPSHOT, CHANGED)
+  repeated ArbDisclosure arb_disclosures = 2;
+
+  // 공시 수신 상태
+  ArbDisclosureFeedStatus status = 3;
+
+  // 메시지 종류
+  enum EventType {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    // 현재 목록의 일부
+    EVENT_TYPE_SNAPSHOT = 1;
+    // 현재 목록의 끝
+    EVENT_TYPE_SNAPSHOT_END = 2;
+    // 새로 오거나 바뀐 공시
+    EVENT_TYPE_CHANGED = 3;
+    // 연결 확인
+    EVENT_TYPE_HEARTBEAT = 4;
+  }
+}

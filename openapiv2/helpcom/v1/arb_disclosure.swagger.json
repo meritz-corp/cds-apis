@@ -1,0 +1,582 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "helpcom/v1/arb_disclosure.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "ArbDisclosureService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/arbDisclosures": {
+      "get": {
+        "summary": "공시 목록 조회",
+        "operationId": "ArbDisclosureService_ListArbDisclosures",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/arb_disclosureListArbDisclosuresResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pageSize",
+            "description": "페이지 크기 (optional). 미지정 시 전체를 반환합니다.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "페이지 토큰 (optional, for pagination)",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "codes",
+            "description": "종목 코드 목록 (예: \"A005930\"). 미지정 시 전체 종목",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "startTime",
+            "description": "조회 시작 시각. 미지정 시 전 영업일 15:30. 2026-12-15 이후의 공시를 조회할 수 있습니다.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "showReference",
+            "description": "참고 갈래도 포함할지 여부",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "showSubsidiaries",
+            "description": "자회사의 공시도 포함할지 여부",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "ArbDisclosureService"
+        ]
+      }
+    },
+    "/v1/arbDisclosures:stream": {
+      "get": {
+        "summary": "공시 구독",
+        "description": "연결하면 현재 목록(SNAPSHOT)을 나누어 보내고 SNAPSHOT_END로 끝을 알립니다.\n이후 새로 오거나 바뀐 공시만 CHANGED로 보내고, 5초마다 HEARTBEAT를 보냅니다.\n다시 연결하면 SNAPSHOT부터 다시 받습니다.",
+        "operationId": "ArbDisclosureService_StreamArbDisclosures",
+        "responses": {
+          "200": {
+            "description": "A successful response.(streaming responses)",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "$ref": "#/definitions/arb_disclosureStreamArbDisclosuresResponse"
+                },
+                "error": {
+                  "$ref": "#/definitions/rpcStatus"
+                }
+              },
+              "title": "Stream result of arb_disclosureStreamArbDisclosuresResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codes",
+            "description": "종목 코드 목록 (예: \"A005930\"). 미지정 시 전체 종목",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "startTime",
+            "description": "처음 보낼 목록의 시작 시각. 미지정 시 전 영업일 15:30",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "name": "showReference",
+            "description": "참고 갈래도 포함할지 여부",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "showSubsidiaries",
+            "description": "자회사의 공시도 포함할지 여부",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "ArbDisclosureService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "DividendDetailPeriod": {
+      "type": "string",
+      "enum": [
+        "PERIOD_UNSPECIFIED",
+        "PERIOD_FINAL",
+        "PERIOD_INTERIM",
+        "PERIOD_QUARTERLY"
+      ],
+      "default": "PERIOD_UNSPECIFIED",
+      "description": "- PERIOD_FINAL: 결산배당\n - PERIOD_INTERIM: 중간배당\n - PERIOD_QUARTERLY: 분기배당",
+      "title": "배당 구분"
+    },
+    "PriceLimitDetailDirection": {
+      "type": "string",
+      "enum": [
+        "DIRECTION_UNSPECIFIED",
+        "DIRECTION_UP",
+        "DIRECTION_DOWN"
+      ],
+      "default": "DIRECTION_UNSPECIFIED",
+      "description": "- DIRECTION_UP: 상승\n - DIRECTION_DOWN: 하락",
+      "title": "방향"
+    },
+    "TradingHaltDetailHaltType": {
+      "type": "string",
+      "enum": [
+        "HALT_TYPE_UNSPECIFIED",
+        "HALT_TYPE_HALTED",
+        "HALT_TYPE_RESUMED",
+        "HALT_TYPE_HALTED_AND_RESUMED",
+        "HALT_TYPE_PERIOD_CHANGED",
+        "HALT_TYPE_NOTICE"
+      ],
+      "default": "HALT_TYPE_UNSPECIFIED",
+      "description": "- HALT_TYPE_HALTED: 정지\n - HALT_TYPE_RESUMED: 재개\n - HALT_TYPE_HALTED_AND_RESUMED: 정지와 재개를 함께 알림\n - HALT_TYPE_PERIOD_CHANGED: 정지 기간 변경\n - HALT_TYPE_NOTICE: 조건부 예고. 확정된 정지가 아닙니다.",
+      "title": "구분"
+    },
+    "arb_disclosureArbDisclosure": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "리소스 이름 (disclosures/{disclosure}/arbDisclosures/{symbol})"
+        },
+        "disclosureNo": {
+          "type": "string",
+          "title": "공시 번호"
+        },
+        "disclosedTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "공시 시각"
+        },
+        "symbol": {
+          "type": "string",
+          "title": "종목 심볼 (ISIN 코드)"
+        },
+        "code": {
+          "type": "string",
+          "title": "종목 코드 (예: \"A005930\")"
+        },
+        "displayName": {
+          "type": "string",
+          "title": "종목명"
+        },
+        "title": {
+          "type": "string",
+          "title": "공시 제목"
+        },
+        "category": {
+          "$ref": "#/definitions/arb_disclosureDisclosureCategory",
+          "title": "공시 갈래"
+        },
+        "categoryDisplayName": {
+          "type": "string",
+          "title": "공시 갈래 이름 (예: \"유상증자\")"
+        },
+        "referenceOnly": {
+          "type": "boolean",
+          "description": "참고 갈래인지 여부. 거짓이면 차익거래에 직접 영향을 주는 갈래입니다."
+        },
+        "subsidiary": {
+          "type": "boolean",
+          "title": "자회사의 공시인지 여부"
+        },
+        "corrected": {
+          "type": "boolean",
+          "title": "정정 공시인지 여부"
+        },
+        "withdrawn": {
+          "type": "boolean",
+          "description": "철회 여부. 철회를 알리는 공시, 철회된 원공시, 거래소가 삭제한 공시가 참입니다."
+        },
+        "originalDisclosureNo": {
+          "type": "string",
+          "title": "정정하거나 철회한 원공시 번호. 원공시를 하나로 정할 수 없으면 빈 문자열"
+        },
+        "startDate": {
+          "type": "string",
+          "title": "적용 시작일 (YYYYMMDD). 갈래별 뜻은 DisclosureCategory를 참고하세요. 공시에 없으면 빈 문자열"
+        },
+        "endDate": {
+          "type": "string",
+          "title": "적용 종료일 (YYYYMMDD). 하루짜리는 시작일과 같습니다. 공시에 없으면 빈 문자열"
+        },
+        "reason": {
+          "type": "string",
+          "title": "사유. 공시에 없으면 빈 문자열"
+        },
+        "dividend": {
+          "$ref": "#/definitions/arb_disclosureDividendDetail",
+          "title": "배당, 배당기준일, 배당계획, 주식배당"
+        },
+        "capitalIncrease": {
+          "$ref": "#/definitions/arb_disclosureCapitalIncreaseDetail",
+          "title": "유상증자, 무상증자"
+        },
+        "shareChange": {
+          "$ref": "#/definitions/arb_disclosureShareChangeDetail",
+          "title": "액면분할·병합, 합병·분할, 감자"
+        },
+        "tradingHalt": {
+          "$ref": "#/definitions/arb_disclosureTradingHaltDetail",
+          "title": "거래정지·재개, 정지예정"
+        },
+        "exRights": {
+          "$ref": "#/definitions/arb_disclosureExRightsDetail",
+          "title": "배당락·권리락"
+        },
+        "priceLimit": {
+          "$ref": "#/definitions/arb_disclosurePriceLimitDetail",
+          "title": "선물 상하한 확대"
+        },
+        "supersededByDisclosureNo": {
+          "type": "string",
+          "description": "채워진 공시는 CHANGED로 한 번 보내고, 이후 목록에는 넣지 않습니다.",
+          "title": "이 공시를 정정하거나 철회한 뒤 공시 번호. 없으면 빈 문자열"
+        }
+      },
+      "description": "공시 한 건에 종목이 여럿이면 종목마다 하나씩 있습니다.",
+      "title": "차익거래용 공시 - 공시 한 건의 종목 하나"
+    },
+    "arb_disclosureArbDisclosureFeedStatus": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/definitions/arb_disclosureArbDisclosureFeedStatusState",
+          "title": "상태"
+        },
+        "lastReceivedTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "거래소 공시를 마지막으로 받은 시각"
+        },
+        "unreadableDisclosureNos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "내용을 다 읽지 못한 공시 번호. 목록에는 읽은 값까지 들어 있습니다."
+        }
+      },
+      "title": "공시 수신 상태"
+    },
+    "arb_disclosureArbDisclosureFeedStatusState": {
+      "type": "string",
+      "enum": [
+        "STATE_UNSPECIFIED",
+        "STATE_RECEIVING",
+        "STATE_LOADING",
+        "STATE_DISCONNECTED"
+      ],
+      "default": "STATE_UNSPECIFIED",
+      "description": "- STATE_RECEIVING: 받는 중\n - STATE_LOADING: 지난 공시를 읽는 중. 목록이 아직 완전하지 않습니다.\n - STATE_DISCONNECTED: 수신이 끊김",
+      "title": "공시 수신 상태"
+    },
+    "arb_disclosureCapitalIncreaseDetail": {
+      "type": "object",
+      "properties": {
+        "allocationMethod": {
+          "type": "string",
+          "title": "배정 방식 (예: \"제3자배정\", \"주주배정\", \"주주배정후 실권주 일반공모\", \"일반공모\")"
+        },
+        "recordDate": {
+          "type": "string",
+          "title": "신주배정기준일 (YYYYMMDD). 없으면 빈 문자열"
+        },
+        "allocationRatio": {
+          "type": "string",
+          "title": "보통주 1주당 신주배정 주식 수"
+        }
+      },
+      "title": "증자 내용"
+    },
+    "arb_disclosureDisclosureCategory": {
+      "type": "string",
+      "enum": [
+        "DISCLOSURE_CATEGORY_UNSPECIFIED",
+        "DISCLOSURE_CATEGORY_DIVIDEND",
+        "DISCLOSURE_CATEGORY_DIVIDEND_RECORD_DATE",
+        "DISCLOSURE_CATEGORY_DIVIDEND_PLAN",
+        "DISCLOSURE_CATEGORY_STOCK_DIVIDEND",
+        "DISCLOSURE_CATEGORY_EX_RIGHTS",
+        "DISCLOSURE_CATEGORY_RIGHTS_OFFERING",
+        "DISCLOSURE_CATEGORY_BONUS_ISSUE",
+        "DISCLOSURE_CATEGORY_SHARE_SPLIT",
+        "DISCLOSURE_CATEGORY_MERGER",
+        "DISCLOSURE_CATEGORY_CAPITAL_REDUCTION",
+        "DISCLOSURE_CATEGORY_TRADING_HALT",
+        "DISCLOSURE_CATEGORY_TRADING_HALT_NOTICE",
+        "DISCLOSURE_CATEGORY_DELISTING",
+        "DISCLOSURE_CATEGORY_SHORT_SELLING",
+        "DISCLOSURE_CATEGORY_FUTURES_MEASURE",
+        "DISCLOSURE_CATEGORY_FUTURES_PRICE_LIMIT",
+        "DISCLOSURE_CATEGORY_SHORT_TERM_OVERHEATED",
+        "DISCLOSURE_CATEGORY_INVESTMENT_WARNING",
+        "DISCLOSURE_CATEGORY_SHAREHOLDER_RECORD_DATE",
+        "DISCLOSURE_CATEGORY_TREASURY_STOCK",
+        "DISCLOSURE_CATEGORY_EARNINGS",
+        "DISCLOSURE_CATEGORY_CONVERTIBLE_BOND"
+      ],
+      "default": "DISCLOSURE_CATEGORY_UNSPECIFIED",
+      "description": "주석의 '적용일'은 start_date와 end_date에 들어가는 값입니다. 적지 않은 갈래는 비어 있습니다.\n\n - DISCLOSURE_CATEGORY_DIVIDEND: 배당 결정. 적용일: 배당락일\n - DISCLOSURE_CATEGORY_DIVIDEND_RECORD_DATE: 배당기준일 결정·안내. 적용일: 배당락일\n - DISCLOSURE_CATEGORY_DIVIDEND_PLAN: 배당 계획. 적용일: 배당락일\n - DISCLOSURE_CATEGORY_STOCK_DIVIDEND: 주식배당 결정. 적용일: 배당락일\n - DISCLOSURE_CATEGORY_EX_RIGHTS: 배당락·권리락. 적용일: 실시일\n - DISCLOSURE_CATEGORY_RIGHTS_OFFERING: 유상증자 결정. 적용일: 신주배정기준일 (제3자배정·일반공모는 없음)\n - DISCLOSURE_CATEGORY_BONUS_ISSUE: 무상증자 결정. 적용일: 신주배정기준일\n - DISCLOSURE_CATEGORY_SHARE_SPLIT: 액면분할·병합. 적용일: 매매거래 정지 예정 기간\n - DISCLOSURE_CATEGORY_MERGER: 합병·분할, 주식교환·이전. 적용일: 매매거래 정지 예정 기간\n - DISCLOSURE_CATEGORY_CAPITAL_REDUCTION: 감자. 적용일: 매매거래 정지 예정 기간\n - DISCLOSURE_CATEGORY_TRADING_HALT: 거래정지·재개. 적용일: 정지일과 재개일\n - DISCLOSURE_CATEGORY_TRADING_HALT_NOTICE: 거래정지 예고. 주가 조건을 채우면 정지된다는 예고이며 확정된 정지가 아닙니다. 적용일: 조건을 채웠을 때의 정지일\n - DISCLOSURE_CATEGORY_DELISTING: 상장폐지·관리종목\n - DISCLOSURE_CATEGORY_SHORT_SELLING: 공매도 과열종목. 적용일: 공매도 금지일\n - DISCLOSURE_CATEGORY_FUTURES_MEASURE: 주식선물 시장조치\n - DISCLOSURE_CATEGORY_FUTURES_PRICE_LIMIT: 주식선물 가격제한폭 확대. 적용일: 확대일\n - DISCLOSURE_CATEGORY_SHORT_TERM_OVERHEATED: 단기과열종목 (참고). 적용일: 단일가매매 기간\n - DISCLOSURE_CATEGORY_INVESTMENT_WARNING: 투자주의·경고·위험종목 (참고). 적용일: 지정일\n - DISCLOSURE_CATEGORY_SHAREHOLDER_RECORD_DATE: 주주명부 기준일 (참고). 적용일: 기준일 또는 폐쇄 기간\n - DISCLOSURE_CATEGORY_TREASURY_STOCK: 자기주식 취득·처분·소각 (참고)\n - DISCLOSURE_CATEGORY_EARNINGS: 잠정실적 (참고)\n - DISCLOSURE_CATEGORY_CONVERTIBLE_BOND: 전환사채 등 (참고)",
+      "title": "공시 갈래"
+    },
+    "arb_disclosureDividendDetail": {
+      "type": "object",
+      "properties": {
+        "recordDate": {
+          "type": "string",
+          "title": "배당기준일 (YYYYMMDD). 정해지지 않았으면 빈 문자열"
+        },
+        "exDate": {
+          "type": "string",
+          "description": "배당락일 (YYYYMMDD). 배당기준일과 휴장일로 계산한 값입니다."
+        },
+        "cashAmount": {
+          "type": "string",
+          "title": "보통주 1주당 현금 배당금 (원)"
+        },
+        "stockRatio": {
+          "type": "string",
+          "title": "보통주 1주당 배당 주식 수"
+        },
+        "period": {
+          "$ref": "#/definitions/DividendDetailPeriod",
+          "title": "배당 구분"
+        },
+        "confirmed": {
+          "type": "boolean",
+          "description": "배당금이 결정되었는지 여부. 배당 계획과 배당기준일 공시는 거짓입니다."
+        }
+      },
+      "title": "배당 내용"
+    },
+    "arb_disclosureExRightsDetail": {
+      "type": "object",
+      "properties": {
+        "exDate": {
+          "type": "string",
+          "title": "실시일 (YYYYMMDD)"
+        },
+        "basePrice": {
+          "type": "string",
+          "title": "기준가 (원)"
+        }
+      },
+      "title": "배당락·권리락 내용"
+    },
+    "arb_disclosureListArbDisclosuresResponse": {
+      "type": "object",
+      "properties": {
+        "arbDisclosures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/arb_disclosureArbDisclosure"
+          },
+          "title": "공시 목록 (최근 공시 순)"
+        },
+        "nextPageToken": {
+          "type": "string",
+          "title": "다음 페이지 토큰"
+        },
+        "status": {
+          "$ref": "#/definitions/arb_disclosureArbDisclosureFeedStatus",
+          "title": "공시 수신 상태"
+        }
+      }
+    },
+    "arb_disclosurePriceLimitDetail": {
+      "type": "object",
+      "properties": {
+        "step": {
+          "type": "integer",
+          "format": "int32",
+          "title": "확대 단계"
+        },
+        "direction": {
+          "$ref": "#/definitions/PriceLimitDetailDirection",
+          "title": "방향"
+        },
+        "expansionTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "확대 예정 시각"
+        },
+        "limitPercent": {
+          "type": "string",
+          "title": "확대 후 가격제한폭 (%)"
+        }
+      },
+      "title": "가격제한폭 확대 내용"
+    },
+    "arb_disclosureShareChangeDetail": {
+      "type": "object",
+      "properties": {
+        "parValueBefore": {
+          "type": "string",
+          "description": "변경 전 1주당 액면가 (원). 액면분할·병합에만 있습니다."
+        },
+        "parValueAfter": {
+          "type": "string",
+          "description": "변경 후 1주당 액면가 (원). 액면분할·병합에만 있습니다."
+        },
+        "effectiveDate": {
+          "type": "string",
+          "title": "효력발생일 (YYYYMMDD). 없으면 빈 문자열"
+        },
+        "haltStartDate": {
+          "type": "string",
+          "title": "매매거래 정지 시작일 (YYYYMMDD). 없으면 빈 문자열"
+        },
+        "haltEndDate": {
+          "type": "string",
+          "title": "매매거래 정지 종료일 (YYYYMMDD). 없으면 빈 문자열"
+        }
+      },
+      "title": "주식 수 변경 내용"
+    },
+    "arb_disclosureStreamArbDisclosuresResponse": {
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "$ref": "#/definitions/arb_disclosureStreamArbDisclosuresResponseEventType",
+          "title": "메시지 종류"
+        },
+        "arbDisclosures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/arb_disclosureArbDisclosure"
+          },
+          "title": "공시 목록 (SNAPSHOT, CHANGED)"
+        },
+        "status": {
+          "$ref": "#/definitions/arb_disclosureArbDisclosureFeedStatus",
+          "title": "공시 수신 상태"
+        }
+      }
+    },
+    "arb_disclosureStreamArbDisclosuresResponseEventType": {
+      "type": "string",
+      "enum": [
+        "EVENT_TYPE_UNSPECIFIED",
+        "EVENT_TYPE_SNAPSHOT",
+        "EVENT_TYPE_SNAPSHOT_END",
+        "EVENT_TYPE_CHANGED",
+        "EVENT_TYPE_HEARTBEAT"
+      ],
+      "default": "EVENT_TYPE_UNSPECIFIED",
+      "description": "- EVENT_TYPE_SNAPSHOT: 현재 목록의 일부\n - EVENT_TYPE_SNAPSHOT_END: 현재 목록의 끝\n - EVENT_TYPE_CHANGED: 새로 오거나 바뀐 공시\n - EVENT_TYPE_HEARTBEAT: 연결 확인",
+      "title": "메시지 종류"
+    },
+    "arb_disclosureTradingHaltDetail": {
+      "type": "object",
+      "properties": {
+        "haltType": {
+          "$ref": "#/definitions/TradingHaltDetailHaltType",
+          "title": "구분"
+        },
+        "haltTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "정지 시각"
+        },
+        "resumeTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "재개 시각. 공시에 시각으로 적힌 경우에만 있습니다."
+        }
+      },
+      "title": "거래정지 내용"
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}

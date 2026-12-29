@@ -169,3 +169,23 @@ pub mod system_ops {
         }
     }
 }
+
+pub mod helpcom {
+    pub mod v1 {
+        pub mod arb_disclosure {
+            include!("helpcom.v1.arb_disclosure.rs");
+        }
+        pub mod disclosure {
+            include!("helpcom.v1.disclosure.rs");
+        }
+        pub mod etf_suspension {
+            include!("helpcom.v1.etf_suspension.rs");
+        }
+        pub mod holiday {
+            include!("helpcom.v1.holiday.rs");
+        }
+        pub mod index {
+            include!("helpcom.v1.index.rs");
+        }
+    }
+}

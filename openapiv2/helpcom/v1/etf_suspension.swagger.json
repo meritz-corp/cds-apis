@@ -1,0 +1,330 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "helpcom/v1/etf_suspension.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "EtfSuspensionService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/etfSuspensions": {
+      "get": {
+        "summary": "중지 예정 목록 조회",
+        "description": "종료일이 기준 날짜(미지정 시 오늘) 이후인 중지를 반환합니다. 시작 전인 것도 포함합니다.",
+        "operationId": "EtfSuspensionService_ListEtfSuspensions",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/etf_suspensionListEtfSuspensionsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pageSize",
+            "description": "페이지 크기 (optional). 미지정 시 전체를 반환합니다.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "페이지 토큰 (optional, for pagination)",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "codes",
+            "description": "종목 코드 목록 (예: \"A494890\"). 미지정 시 전체 종목",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "asOfDate",
+            "description": "기준 날짜 (YYYYMMDD). 미지정 시 오늘 날짜 기준",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "showWithdrawn",
+            "description": "정정으로 빠진 중지도 포함할지 여부",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "EtfSuspensionService"
+        ]
+      }
+    },
+    "/v1/etfSuspensions:stream": {
+      "get": {
+        "summary": "중지 예정 구독",
+        "description": "연결하면 현재 목록(SNAPSHOT)을 나누어 보내고 SNAPSHOT_END로 끝을 알립니다.\n이후 바뀐 중지만 CHANGED로 보내고, 5초마다 HEARTBEAT를 보냅니다.\n다시 연결하면 SNAPSHOT부터 다시 받습니다.",
+        "operationId": "EtfSuspensionService_StreamEtfSuspensions",
+        "responses": {
+          "200": {
+            "description": "A successful response.(streaming responses)",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "$ref": "#/definitions/etf_suspensionStreamEtfSuspensionsResponse"
+                },
+                "error": {
+                  "$ref": "#/definitions/rpcStatus"
+                }
+              },
+              "title": "Stream result of etf_suspensionStreamEtfSuspensionsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "codes",
+            "description": "종목 코드 목록 (예: \"A494890\"). 미지정 시 전체 종목",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "tags": [
+          "EtfSuspensionService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "etf_suspensionEtfSuspension": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "side는 both, creation, redemption 중 하나입니다.",
+          "title": "리소스 이름 (disclosures/{disclosure}/etfSuspensions/{symbol}-{side}-{start_date})"
+        },
+        "symbol": {
+          "type": "string",
+          "title": "종목 심볼 (ISIN 코드)"
+        },
+        "code": {
+          "type": "string",
+          "title": "종목 코드 (예: \"A494890\")"
+        },
+        "displayName": {
+          "type": "string",
+          "title": "종목명"
+        },
+        "side": {
+          "$ref": "#/definitions/etf_suspensionSuspensionSide",
+          "title": "중지 대상"
+        },
+        "startDate": {
+          "type": "string",
+          "title": "중지 시작일 (YYYYMMDD)"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "중지 종료일 (YYYYMMDD). 공시에 적힌 날짜 그대로입니다."
+        },
+        "reason": {
+          "type": "string",
+          "title": "중지 사유"
+        },
+        "disclosureNo": {
+          "type": "string",
+          "title": "공시 번호"
+        },
+        "disclosedTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "공시 시각"
+        },
+        "corrected": {
+          "type": "boolean",
+          "title": "정정 공시의 내용인지 여부"
+        },
+        "originalDisclosureNo": {
+          "type": "string",
+          "title": "정정한 원공시 번호. 정정 공시가 아니거나 원공시를 하나로 정할 수 없으면 빈 문자열"
+        },
+        "withdrawn": {
+          "type": "boolean",
+          "title": "정정으로 중지 대상에서 빠졌는지 여부"
+        },
+        "conflict": {
+          "type": "boolean",
+          "description": "정정 공시의 정정표와 종목표가 서로 다른지 여부. 공시 원문 확인이 필요합니다."
+        },
+        "supersededByDisclosureNo": {
+          "type": "string",
+          "description": "채워진 중지는 CHANGED로 한 번 보내고, 이후 목록에는 넣지 않습니다.",
+          "title": "이 공시의 내용을 바꾼 정정 공시 번호. 없으면 빈 문자열"
+        }
+      },
+      "description": "한 종목에 여러 공시의 중지가 있으면 공시마다 하나씩 있습니다.\n한 공시에서 설정과 환매의 기간이 다르면 설정과 환매가 각각 있습니다.",
+      "title": "ETF 설정·환매 중지 - 공시 종목표의 한 줄"
+    },
+    "etf_suspensionEtfSuspensionFeedStatus": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/definitions/etf_suspensionEtfSuspensionFeedStatusState",
+          "title": "상태"
+        },
+        "lastReceivedTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "거래소 공시를 마지막으로 받은 시각"
+        },
+        "unreadableDisclosureNos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "내용을 읽지 못해 목록에 넣지 못한 공시 번호"
+        }
+      },
+      "title": "공시 수신 상태"
+    },
+    "etf_suspensionEtfSuspensionFeedStatusState": {
+      "type": "string",
+      "enum": [
+        "STATE_UNSPECIFIED",
+        "STATE_RECEIVING",
+        "STATE_LOADING",
+        "STATE_DISCONNECTED"
+      ],
+      "default": "STATE_UNSPECIFIED",
+      "description": "- STATE_RECEIVING: 받는 중\n - STATE_LOADING: 지난 공시를 읽는 중. 목록이 아직 완전하지 않습니다.\n - STATE_DISCONNECTED: 수신이 끊김",
+      "title": "공시 수신 상태"
+    },
+    "etf_suspensionListEtfSuspensionsResponse": {
+      "type": "object",
+      "properties": {
+        "etfSuspensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/etf_suspensionEtfSuspension"
+          },
+          "title": "중지 목록 (시작일, 종목 코드, 공시 번호 순)"
+        },
+        "nextPageToken": {
+          "type": "string",
+          "title": "다음 페이지 토큰"
+        },
+        "status": {
+          "$ref": "#/definitions/etf_suspensionEtfSuspensionFeedStatus",
+          "title": "공시 수신 상태"
+        }
+      }
+    },
+    "etf_suspensionStreamEtfSuspensionsResponse": {
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "$ref": "#/definitions/etf_suspensionStreamEtfSuspensionsResponseEventType",
+          "title": "메시지 종류"
+        },
+        "etfSuspensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/etf_suspensionEtfSuspension"
+          },
+          "description": "중지 목록 (SNAPSHOT, CHANGED). 정정으로 빠진 중지는 CHANGED에서 withdrawn=true로 한 번 보냅니다."
+        },
+        "status": {
+          "$ref": "#/definitions/etf_suspensionEtfSuspensionFeedStatus",
+          "title": "공시 수신 상태"
+        }
+      }
+    },
+    "etf_suspensionStreamEtfSuspensionsResponseEventType": {
+      "type": "string",
+      "enum": [
+        "EVENT_TYPE_UNSPECIFIED",
+        "EVENT_TYPE_SNAPSHOT",
+        "EVENT_TYPE_SNAPSHOT_END",
+        "EVENT_TYPE_CHANGED",
+        "EVENT_TYPE_HEARTBEAT"
+      ],
+      "default": "EVENT_TYPE_UNSPECIFIED",
+      "description": "- EVENT_TYPE_SNAPSHOT: 현재 목록의 일부\n - EVENT_TYPE_SNAPSHOT_END: 현재 목록의 끝\n - EVENT_TYPE_CHANGED: 새로 생기거나 바뀐 중지\n - EVENT_TYPE_HEARTBEAT: 연결 확인",
+      "title": "메시지 종류"
+    },
+    "etf_suspensionSuspensionSide": {
+      "type": "string",
+      "enum": [
+        "SUSPENSION_SIDE_UNSPECIFIED",
+        "SUSPENSION_SIDE_BOTH",
+        "SUSPENSION_SIDE_CREATION",
+        "SUSPENSION_SIDE_REDEMPTION"
+      ],
+      "default": "SUSPENSION_SIDE_UNSPECIFIED",
+      "description": "- SUSPENSION_SIDE_BOTH: 설정과 환매\n - SUSPENSION_SIDE_CREATION: 설정만\n - SUSPENSION_SIDE_REDEMPTION: 환매만",
+      "title": "중지 대상"
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}
