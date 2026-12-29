@@ -635,7 +635,7 @@ class PairV2Basket extends $pb.GeneratedMessage {
   static PairV2Basket getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2Basket>(create);
   static PairV2Basket? _defaultInstance;
 
-  /// 구성을 불러온 ETF 심볼 (PDF 출처)
+  /// 구성을 불러온 ETF 심볼 (PDF 출처) 컨버전·리버설은 비운다.
   @$pb.TagNumber(1)
   $core.String get sourceEtf => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -645,7 +645,7 @@ class PairV2Basket extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearSourceEtf() => $_clearField(1);
 
-  /// 구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded).
+  /// 구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded). 컨버전·리버설은 콜·풋 두 종목이다.
   @$pb.TagNumber(2)
   $pb.PbList<PairV2BasketItem> get items => $_getList(1);
 
@@ -714,7 +714,7 @@ class PairV2BasketItem extends $pb.GeneratedMessage {
   static PairV2BasketItem getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2BasketItem>(create);
   static PairV2BasketItem? _defaultInstance;
 
-  /// 종목 심볼(주식)
+  /// 종목 심볼(주식, 컨버전·리버설은 지수옵션)
   @$pb.TagNumber(1)
   $core.String get symbol => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -725,7 +725,7 @@ class PairV2BasketItem extends $pb.GeneratedMessage {
   void clearSymbol() => $_clearField(1);
 
   /// 1단위(선물 1계약 상당)당 주식 수 = PDF 1CU 수량 × 선물승수 ÷ (ETF CU × ETF 추종배수). 소수다 — k회차까지 누적 목표는
-  /// round(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음).
+  /// round(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음). 컨버전·리버설은 1(옵션 1계약).
   @$pb.TagNumber(2)
   $core.double get unitQuantity => $_getN(1);
   @$pb.TagNumber(2)
@@ -1006,6 +1006,7 @@ enum PairV2Pricing_Kind {
   leverageFuture, 
   pdfDecompose, 
   futureSpot, 
+  conversionReversal, 
   notSet
 }
 
@@ -1023,6 +1024,7 @@ class PairV2Pricing extends $pb.GeneratedMessage {
     PairV2LeverageFuturePricing? leverageFuture,
     PairV2PdfDecomposePricing? pdfDecompose,
     PairV2FutureSpotPricing? futureSpot,
+    PairV2ConversionReversalPricing? conversionReversal,
   }) {
     final result = create();
     if (linear != null) result.linear = linear;
@@ -1030,6 +1032,7 @@ class PairV2Pricing extends $pb.GeneratedMessage {
     if (leverageFuture != null) result.leverageFuture = leverageFuture;
     if (pdfDecompose != null) result.pdfDecompose = pdfDecompose;
     if (futureSpot != null) result.futureSpot = futureSpot;
+    if (conversionReversal != null) result.conversionReversal = conversionReversal;
     return result;
   }
 
@@ -1044,15 +1047,17 @@ class PairV2Pricing extends $pb.GeneratedMessage {
     3 : PairV2Pricing_Kind.leverageFuture,
     4 : PairV2Pricing_Kind.pdfDecompose,
     5 : PairV2Pricing_Kind.futureSpot,
+    6 : PairV2Pricing_Kind.conversionReversal,
     0 : PairV2Pricing_Kind.notSet
   };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2Pricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
-    ..oo(0, [1, 2, 3, 4, 5])
+    ..oo(0, [1, 2, 3, 4, 5, 6])
     ..aOM<PairV2LinearPricing>(1, _omitFieldNames ? '' : 'linear', subBuilder: PairV2LinearPricing.create)
     ..aOM<PairV2IndexTrackingPricing>(2, _omitFieldNames ? '' : 'indexTracking', subBuilder: PairV2IndexTrackingPricing.create)
     ..aOM<PairV2LeverageFuturePricing>(3, _omitFieldNames ? '' : 'leverageFuture', subBuilder: PairV2LeverageFuturePricing.create)
     ..aOM<PairV2PdfDecomposePricing>(4, _omitFieldNames ? '' : 'pdfDecompose', subBuilder: PairV2PdfDecomposePricing.create)
     ..aOM<PairV2FutureSpotPricing>(5, _omitFieldNames ? '' : 'futureSpot', subBuilder: PairV2FutureSpotPricing.create)
+    ..aOM<PairV2ConversionReversalPricing>(6, _omitFieldNames ? '' : 'conversionReversal', subBuilder: PairV2ConversionReversalPricing.create)
     ..hasRequiredFields = false
   ;
 
@@ -1143,6 +1148,23 @@ class PairV2Pricing extends $pb.GeneratedMessage {
   void clearFutureSpot() => $_clearField(5);
   @$pb.TagNumber(5)
   PairV2FutureSpotPricing ensureFutureSpot() => $_ensure(4);
+
+  /// 컨버전·리버설 — 선물 다리와 콜·풋 바스켓 다리(합성선물)의 시장 basis(mmm BasisType::Conversion 과 같은 식):
+  /// 스프레드 = 선물 발주가 − (콜 발주가 − 풋 발주가 + 행사가). 단위 = 선물 가격 단위(포인트). 행사가는 콜 종목 마스터 값.
+  /// 바스켓 다리는 같은 행사가·만기의 지수옵션 콜 1개·풋 1개다(각 1계약 = 선물 1계약 상당). 바스켓 다리 방향은 합성선물 방향 —
+  /// 콜은 다리 방향, 풋은 반대 방향으로 낸다(서버가 정한다). 선물 매수 + 합성 매도 = 컨버전, 선물 매도 + 합성 매수 = 리버설이고
+  /// 두 다리 방향은 반대여야 한다. 부등호는 선물 다리 방향 — 선물 매도(리버설)는 "초과", 선물 매수(컨버전)는 "미만".
+  /// 콜·풋 중 하나라도 주문을 낼 수 없으면(발주 전 검사·주문 가격 없음·보류) 그 회차를 내지 않는다.
+  @$pb.TagNumber(6)
+  PairV2ConversionReversalPricing get conversionReversal => $_getN(5);
+  @$pb.TagNumber(6)
+  set conversionReversal(PairV2ConversionReversalPricing value) => $_setField(6, value);
+  @$pb.TagNumber(6)
+  $core.bool hasConversionReversal() => $_has(5);
+  @$pb.TagNumber(6)
+  void clearConversionReversal() => $_clearField(6);
+  @$pb.TagNumber(6)
+  PairV2ConversionReversalPricing ensureConversionReversal() => $_ensure(5);
 }
 
 /// counter 가격 × k 선형 환산
@@ -1337,6 +1359,37 @@ class PairV2FutureSpotPricing extends $pb.GeneratedMessage {
   @$core.pragma('dart2js:noInline')
   static PairV2FutureSpotPricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2FutureSpotPricing>(create);
   static PairV2FutureSpotPricing? _defaultInstance;
+}
+
+/// 컨버전·리버설 pricing — 파라미터 없음.
+class PairV2ConversionReversalPricing extends $pb.GeneratedMessage {
+  factory PairV2ConversionReversalPricing() => create();
+
+  PairV2ConversionReversalPricing._();
+
+  factory PairV2ConversionReversalPricing.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2ConversionReversalPricing.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2ConversionReversalPricing', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2ConversionReversalPricing clone() => PairV2ConversionReversalPricing()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2ConversionReversalPricing copyWith(void Function(PairV2ConversionReversalPricing) updates) => super.copyWith((message) => updates(message as PairV2ConversionReversalPricing)) as PairV2ConversionReversalPricing;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2ConversionReversalPricing create() => PairV2ConversionReversalPricing._();
+  @$core.override
+  PairV2ConversionReversalPricing createEmptyInstance() => create();
+  static $pb.PbList<PairV2ConversionReversalPricing> createRepeated() => $pb.PbList<PairV2ConversionReversalPricing>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2ConversionReversalPricing getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2ConversionReversalPricing>(create);
+  static PairV2ConversionReversalPricing? _defaultInstance;
 }
 
 enum PairV2SpreadType_Kind {

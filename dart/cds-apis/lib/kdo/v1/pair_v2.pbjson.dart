@@ -374,6 +374,7 @@ const PairV2Pricing$json = {
     {'1': 'leverage_future', '3': 3, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2LeverageFuturePricing', '9': 0, '10': 'leverageFuture'},
     {'1': 'pdf_decompose', '3': 4, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2PdfDecomposePricing', '9': 0, '10': 'pdfDecompose'},
     {'1': 'future_spot', '3': 5, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2FutureSpotPricing', '9': 0, '10': 'futureSpot'},
+    {'1': 'conversion_reversal', '3': 6, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2ConversionReversalPricing', '9': 0, '10': 'conversionReversal'},
   ],
   '8': [
     {'1': 'kind'},
@@ -389,7 +390,9 @@ final $typed_data.Uint8List pairV2PricingDescriptor = $convert.base64Decode(
     'dHVyZVByaWNpbmdIAFIObGV2ZXJhZ2VGdXR1cmUSUAoNcGRmX2RlY29tcG9zZRgEIAEoCzIpLm'
     'tkby52MS5wYWlyX3YyLlBhaXJWMlBkZkRlY29tcG9zZVByaWNpbmdIAFIMcGRmRGVjb21wb3Nl'
     'EkoKC2Z1dHVyZV9zcG90GAUgASgLMicua2RvLnYxLnBhaXJfdjIuUGFpclYyRnV0dXJlU3BvdF'
-    'ByaWNpbmdIAFIKZnV0dXJlU3BvdEIGCgRraW5k');
+    'ByaWNpbmdIAFIKZnV0dXJlU3BvdBJiChNjb252ZXJzaW9uX3JldmVyc2FsGAYgASgLMi8ua2Rv'
+    'LnYxLnBhaXJfdjIuUGFpclYyQ29udmVyc2lvblJldmVyc2FsUHJpY2luZ0gAUhJjb252ZXJzaW'
+    '9uUmV2ZXJzYWxCBgoEa2luZA==');
 
 @$core.Deprecated('Use pairV2LinearPricingDescriptor instead')
 const PairV2LinearPricing$json = {
@@ -449,6 +452,15 @@ const PairV2FutureSpotPricing$json = {
 /// Descriptor for `PairV2FutureSpotPricing`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List pairV2FutureSpotPricingDescriptor = $convert.base64Decode(
     'ChdQYWlyVjJGdXR1cmVTcG90UHJpY2luZw==');
+
+@$core.Deprecated('Use pairV2ConversionReversalPricingDescriptor instead')
+const PairV2ConversionReversalPricing$json = {
+  '1': 'PairV2ConversionReversalPricing',
+};
+
+/// Descriptor for `PairV2ConversionReversalPricing`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2ConversionReversalPricingDescriptor = $convert.base64Decode(
+    'Ch9QYWlyVjJDb252ZXJzaW9uUmV2ZXJzYWxQcmljaW5n');
 
 @$core.Deprecated('Use pairV2SpreadTypeDescriptor instead')
 const PairV2SpreadType$json = {
