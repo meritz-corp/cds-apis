@@ -1,0 +1,321 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "helpcom/v1/index.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "IndexService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/indices": {
+      "get": {
+        "summary": "지수 목록 조회",
+        "operationId": "IndexService_ListIndices",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/indexListIndicesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pageSize",
+            "description": "페이지 크기 (optional). 미지정 시 전체를 반환합니다.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "페이지 토큰 (optional, for pagination)",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filter",
+            "description": "필터링 조건 (optional, AIP-160)\n\nAvailable Fields:\n* code - 지수 코드\n* display_name - 지수명 (문자열, 부분 일치)\n\nOperators:\n* = : 일치\n* != : 불일치\n* : : 포함 (문자열 부분 일치)\n\nExamples:\n* code=K2G01P\n* display_name:\"반도체\"",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asOfDate",
+            "description": "기준 날짜 (YYYYMMDD). 미지정 시 오늘 날짜 기준",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "IndexService"
+        ]
+      }
+    },
+    "/v1/{index}": {
+      "get": {
+        "summary": "지수 조회",
+        "description": "해당 지수가 없으면 NOT_FOUND를 반환합니다.",
+        "operationId": "IndexService_GetIndex",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/indexIndex"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "index",
+            "description": "리소스 이름 (indices/{code})",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "indices/[^/]+"
+          },
+          {
+            "name": "asOfDate",
+            "description": "기준 날짜 (YYYYMMDD). 미지정 시 오늘 날짜 기준",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "IndexService"
+        ]
+      }
+    },
+    "/v1/{parent}/constituents": {
+      "get": {
+        "summary": "지수 구성종목 목록 조회",
+        "description": "parent를 \"indices/-\"로 지정하면 전체 지수의 구성종목을 조회합니다 (AIP-159).",
+        "operationId": "IndexService_ListIndexConstituents",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/indexListIndexConstituentsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "parent",
+            "description": "부모 지수 (indices/{code}). 전체 조회는 \"indices/-\"",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "indices/[^/]+"
+          },
+          {
+            "name": "pageSize",
+            "description": "페이지 크기 (optional). 미지정 시 전체를 반환합니다.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "페이지 토큰 (optional, for pagination)",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "asOfDate",
+            "description": "기준 날짜 (YYYYMMDD). 미지정 시 오늘 날짜 기준",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "IndexService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "indexIndex": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "리소스 이름 (indices/{code})"
+        },
+        "code": {
+          "type": "string",
+          "title": "지수 코드 (예: 코스피200 \"K2G01P\", 코스닥150 \"Q5G01P\")"
+        },
+        "symbol": {
+          "type": "string",
+          "title": "지수 심볼 (ISIN 코드)"
+        },
+        "displayName": {
+          "type": "string",
+          "title": "지수명"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "title": "적용일 (YYYYMMDD)"
+        },
+        "prevClose": {
+          "type": "string",
+          "title": "전 영업일 지수 종가"
+        },
+        "constituentCount": {
+          "type": "integer",
+          "format": "int32",
+          "title": "구성종목 수"
+        },
+        "nextRebalanceDate": {
+          "type": "string",
+          "title": "다음 정기변경일 (YYYYMMDD). 정해지지 않았으면 빈 문자열"
+        }
+      },
+      "title": "지수"
+    },
+    "indexIndexConstituent": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "리소스 이름 (indices/{index}/constituents/{symbol})"
+        },
+        "symbol": {
+          "type": "string",
+          "title": "종목 심볼 (ISIN 코드)"
+        },
+        "code": {
+          "type": "string",
+          "title": "종목 코드 (6자리)"
+        },
+        "displayName": {
+          "type": "string",
+          "title": "종목명"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "title": "적용일 (YYYYMMDD)"
+        },
+        "weight": {
+          "type": "number",
+          "format": "double",
+          "title": "지수 내 비중 (%)"
+        },
+        "prevClose": {
+          "type": "string",
+          "title": "전 영업일 종가 (원)"
+        },
+        "listedShares": {
+          "type": "string",
+          "format": "int64",
+          "title": "상장 주식 수"
+        },
+        "freeFloatRatio": {
+          "type": "number",
+          "format": "double",
+          "title": "유동 비율 (0~1)"
+        },
+        "indexShares": {
+          "type": "number",
+          "format": "double",
+          "title": "지수 산출에 쓰는 주식 수 (유동 비율과 비중 상한 반영)"
+        }
+      },
+      "title": "지수 구성종목"
+    },
+    "indexListIndexConstituentsResponse": {
+      "type": "object",
+      "properties": {
+        "constituents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/indexIndexConstituent"
+          },
+          "title": "구성종목 목록 (지수 코드 순, 지수 안에서는 비중이 큰 순)"
+        },
+        "nextPageToken": {
+          "type": "string",
+          "title": "다음 페이지 토큰"
+        }
+      }
+    },
+    "indexListIndicesResponse": {
+      "type": "object",
+      "properties": {
+        "indices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/indexIndex"
+          },
+          "title": "지수 목록 (지수 코드 순)"
+        },
+        "nextPageToken": {
+          "type": "string",
+          "title": "다음 페이지 토큰"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}

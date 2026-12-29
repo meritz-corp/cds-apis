@@ -1,0 +1,114 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "helpcom/v1/disclosure.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "DisclosureService"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/{name}": {
+      "get": {
+        "summary": "공시 원문 조회",
+        "description": "해당 공시가 없으면 NOT_FOUND를 반환합니다.",
+        "operationId": "DisclosureService_GetDisclosure",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/disclosureDisclosure"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "description": "리소스 이름 (disclosures/{disclosure})",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "pattern": "disclosures/[^/]+"
+          }
+        ],
+        "tags": [
+          "DisclosureService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "disclosureDisclosure": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "리소스 이름 (disclosures/{disclosure})"
+        },
+        "disclosureNo": {
+          "type": "string",
+          "title": "공시 번호"
+        },
+        "title": {
+          "type": "string",
+          "title": "공시 제목"
+        },
+        "disclosedTime": {
+          "type": "string",
+          "format": "date-time",
+          "title": "공시 시각"
+        },
+        "bodyText": {
+          "type": "string",
+          "description": "본문. 표의 칸은 탭, 줄은 줄바꿈으로 나눕니다."
+        },
+        "bodyHtml": {
+          "type": "string",
+          "description": "표를 유지한 본문 (HTML). 스크립트, 스타일, 링크는 제거되어 있습니다."
+        }
+      },
+      "title": "공시 원문"
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package helpcom.v1.disclosure;
+
+import "google/api/annotations.proto";
+import "google/api/client.proto";
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/meritz-corp/cds-apis/go/helpcom/v1;helpcom";
+
+// DisclosureService - 공시 원문 조회 서비스
+//
+// EtfSuspensionService와 ArbDisclosureService가 제공하는 공시의 원문을 조회합니다.
+service DisclosureService {
+  // 공시 원문 조회
+  //
+  // 해당 공시가 없으면 NOT_FOUND를 반환합니다.
+  rpc GetDisclosure(GetDisclosureRequest) returns (Disclosure) {
+    option (google.api.http) = {
+      get: "/v1/{name=disclosures/*}"
+    };
+    option (google.api.method_signature) = "name";
+  }
+}
+
+// ============================================================================
+// Disclosure Entity
+// ============================================================================
+
+// 공시 원문
+message Disclosure {
+  option (google.api.resource) = {
+    type: "helpcom.cdsapis.xyz/Disclosure"
+    pattern: "disclosures/{disclosure}"
+  };
+
+  // 리소스 이름 (disclosures/{disclosure})
+  string name = 1;
+
+  // 공시 번호
+  string disclosure_no = 2;
+
+  // 공시 제목
+  string title = 3;
+
+  // 공시 시각
+  google.protobuf.Timestamp disclosed_time = 4;
+
+  // 본문. 표의 칸은 탭, 줄은 줄바꿈으로 나눕니다.
+  string body_text = 5;
+
+  // 표를 유지한 본문 (HTML). 스크립트, 스타일, 링크는 제거되어 있습니다.
+  string body_html = 6;
+}
+
+// ============================================================================
+// Request/Response Messages
+// ============================================================================
+
+message GetDisclosureRequest {
+  // 리소스 이름 (disclosures/{disclosure})
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {
+      type: "helpcom.cdsapis.xyz/Disclosure"
+    }
+  ];
+}
