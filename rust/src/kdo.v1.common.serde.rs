@@ -185,8 +185,8 @@ impl serde::Serialize for EtfPricing {
                 etf_pricing::Method::PdfDecomposeHedge(v) => {
                     struct_ser.serialize_field("pdf_decompose_hedge", v)?;
                 }
-                etf_pricing::Method::PdfNavHedgeOnlySpot(v) => {
-                    struct_ser.serialize_field("pdf_nav_hedge_only_spot", v)?;
+                etf_pricing::Method::PdfDecomposeOnlySpot(v) => {
+                    struct_ser.serialize_field("pdf_decompose_only_spot", v)?;
                 }
             }
         }
@@ -210,8 +210,8 @@ impl<'de> serde::Deserialize<'de> for EtfPricing {
             "leverageFuture",
             "pdf_decompose_hedge",
             "pdfDecomposeHedge",
-            "pdf_nav_hedge_only_spot",
-            "pdfNavHedgeOnlySpot",
+            "pdf_decompose_only_spot",
+            "pdfDecomposeOnlySpot",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -221,7 +221,7 @@ impl<'de> serde::Deserialize<'de> for EtfPricing {
             FutureBasis,
             LeverageFuture,
             PdfDecomposeHedge,
-            PdfNavHedgeOnlySpot,
+            PdfDecomposeOnlySpot,
             __SkipField__,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
@@ -249,7 +249,7 @@ impl<'de> serde::Deserialize<'de> for EtfPricing {
                             "futureBasis" | "future_basis" => Ok(GeneratedField::FutureBasis),
                             "leverageFuture" | "leverage_future" => Ok(GeneratedField::LeverageFuture),
                             "pdfDecomposeHedge" | "pdf_decompose_hedge" => Ok(GeneratedField::PdfDecomposeHedge),
-                            "pdfNavHedgeOnlySpot" | "pdf_nav_hedge_only_spot" => Ok(GeneratedField::PdfNavHedgeOnlySpot),
+                            "pdfDecomposeOnlySpot" | "pdf_decompose_only_spot" => Ok(GeneratedField::PdfDecomposeOnlySpot),
                             _ => Ok(GeneratedField::__SkipField__),
                         }
                     }
@@ -307,11 +307,11 @@ impl<'de> serde::Deserialize<'de> for EtfPricing {
                             method__ = map_.next_value::<::std::option::Option<_>>()?.map(etf_pricing::Method::PdfDecomposeHedge)
 ;
                         }
-                        GeneratedField::PdfNavHedgeOnlySpot => {
+                        GeneratedField::PdfDecomposeOnlySpot => {
                             if method__.is_some() {
-                                return Err(serde::de::Error::duplicate_field("pdfNavHedgeOnlySpot"));
+                                return Err(serde::de::Error::duplicate_field("pdfDecomposeOnlySpot"));
                             }
-                            method__ = map_.next_value::<::std::option::Option<_>>()?.map(etf_pricing::Method::PdfNavHedgeOnlySpot)
+                            method__ = map_.next_value::<::std::option::Option<_>>()?.map(etf_pricing::Method::PdfDecomposeOnlySpot)
 ;
                         }
                         GeneratedField::__SkipField__ => {
@@ -913,7 +913,7 @@ impl<'de> serde::Deserialize<'de> for PdfDecomposeHedgePricing {
         deserializer.deserialize_struct("kdo.v1.common.PdfDecomposeHedgePricing", FIELDS, GeneratedVisitor)
     }
 }
-impl serde::Serialize for PdfNavHedgeOnlySpotPricing {
+impl serde::Serialize for PdfDecomposeOnlySpotPricing {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
     where
@@ -921,11 +921,11 @@ impl serde::Serialize for PdfNavHedgeOnlySpotPricing {
     {
         use serde::ser::SerializeStruct;
         let len = 0;
-        let struct_ser = serializer.serialize_struct("kdo.v1.common.PdfNavHedgeOnlySpotPricing", len)?;
+        let struct_ser = serializer.serialize_struct("kdo.v1.common.PdfDecomposeOnlySpotPricing", len)?;
         struct_ser.end()
     }
 }
-impl<'de> serde::Deserialize<'de> for PdfNavHedgeOnlySpotPricing {
+impl<'de> serde::Deserialize<'de> for PdfDecomposeOnlySpotPricing {
     #[allow(deprecated)]
     fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
     where
@@ -965,24 +965,24 @@ impl<'de> serde::Deserialize<'de> for PdfNavHedgeOnlySpotPricing {
         }
         struct GeneratedVisitor;
         impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
-            type Value = PdfNavHedgeOnlySpotPricing;
+            type Value = PdfDecomposeOnlySpotPricing;
 
             fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-                formatter.write_str("struct kdo.v1.common.PdfNavHedgeOnlySpotPricing")
+                formatter.write_str("struct kdo.v1.common.PdfDecomposeOnlySpotPricing")
             }
 
-            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PdfNavHedgeOnlySpotPricing, V::Error>
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<PdfDecomposeOnlySpotPricing, V::Error>
                 where
                     V: serde::de::MapAccess<'de>,
             {
                 while map_.next_key::<GeneratedField>()?.is_some() {
                     let _ = map_.next_value::<serde::de::IgnoredAny>()?;
                 }
-                Ok(PdfNavHedgeOnlySpotPricing {
+                Ok(PdfDecomposeOnlySpotPricing {
                 })
             }
         }
-        deserializer.deserialize_struct("kdo.v1.common.PdfNavHedgeOnlySpotPricing", FIELDS, GeneratedVisitor)
+        deserializer.deserialize_struct("kdo.v1.common.PdfDecomposeOnlySpotPricing", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for PdfNavHedgePricing {

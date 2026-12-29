@@ -28,7 +28,7 @@ pub mod etf_pricing {
         PdfDecomposeHedge(super::PdfDecomposeHedgePricing),
         /// PDF 현물 치환 방식: 주식선물은 기초주식, 섹터지수선물은 지수 구성종목(비중)으로 바꿔 평가
         #[prost(message, tag="6")]
-        PdfNavHedgeOnlySpot(super::PdfNavHedgeOnlySpotPricing),
+        PdfDecomposeOnlySpot(super::PdfDecomposeOnlySpotPricing),
     }
 }
 /// 분해 헷지 가격 산출 (추가 파라미터 없음)
@@ -69,7 +69,7 @@ pub struct PdfDecomposeHedgePricing {
 /// 하위 ETF·그 밖의 선물·현금은 그대로 두며, 바꾼 뒤 음수 수량(인버스)이 생기면 시작을 거부한다.
 #[allow(clippy::derive_partial_eq_without_eq)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
-pub struct PdfNavHedgeOnlySpotPricing {
+pub struct PdfDecomposeOnlySpotPricing {
 }
 /// 주문 방향
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]

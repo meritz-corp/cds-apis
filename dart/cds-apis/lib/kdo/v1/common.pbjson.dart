@@ -222,7 +222,7 @@ const EtfPricing$json = {
     {'1': 'future_basis', '3': 3, '4': 1, '5': 11, '6': '.kdo.v1.common.FutureBasis', '9': 0, '10': 'futureBasis'},
     {'1': 'leverage_future', '3': 4, '4': 1, '5': 11, '6': '.kdo.v1.common.LeverageFuturePricing', '9': 0, '10': 'leverageFuture'},
     {'1': 'pdf_decompose_hedge', '3': 5, '4': 1, '5': 11, '6': '.kdo.v1.common.PdfDecomposeHedgePricing', '9': 0, '10': 'pdfDecomposeHedge'},
-    {'1': 'pdf_nav_hedge_only_spot', '3': 6, '4': 1, '5': 11, '6': '.kdo.v1.common.PdfNavHedgeOnlySpotPricing', '9': 0, '10': 'pdfNavHedgeOnlySpot'},
+    {'1': 'pdf_decompose_only_spot', '3': 6, '4': 1, '5': 11, '6': '.kdo.v1.common.PdfDecomposeOnlySpotPricing', '9': 0, '10': 'pdfDecomposeOnlySpot'},
   ],
   '8': [
     {'1': 'method'},
@@ -238,9 +238,9 @@ final $typed_data.Uint8List etfPricingDescriptor = $convert.base64Decode(
     'cmVCYXNpc0gAUgtmdXR1cmVCYXNpcxJPCg9sZXZlcmFnZV9mdXR1cmUYBCABKAsyJC5rZG8udj'
     'EuY29tbW9uLkxldmVyYWdlRnV0dXJlUHJpY2luZ0gAUg5sZXZlcmFnZUZ1dHVyZRJZChNwZGZf'
     'ZGVjb21wb3NlX2hlZGdlGAUgASgLMicua2RvLnYxLmNvbW1vbi5QZGZEZWNvbXBvc2VIZWRnZV'
-    'ByaWNpbmdIAFIRcGRmRGVjb21wb3NlSGVkZ2USYQoXcGRmX25hdl9oZWRnZV9vbmx5X3Nwb3QY'
-    'BiABKAsyKS5rZG8udjEuY29tbW9uLlBkZk5hdkhlZGdlT25seVNwb3RQcmljaW5nSABSE3BkZk'
-    '5hdkhlZGdlT25seVNwb3RCCAoGbWV0aG9k');
+    'ByaWNpbmdIAFIRcGRmRGVjb21wb3NlSGVkZ2USYwoXcGRmX2RlY29tcG9zZV9vbmx5X3Nwb3QY'
+    'BiABKAsyKi5rZG8udjEuY29tbW9uLlBkZkRlY29tcG9zZU9ubHlTcG90UHJpY2luZ0gAUhRwZG'
+    'ZEZWNvbXBvc2VPbmx5U3BvdEIICgZtZXRob2Q=');
 
 @$core.Deprecated('Use pdfNavHedgePricingDescriptor instead')
 const PdfNavHedgePricing$json = {
@@ -299,12 +299,12 @@ const PdfDecomposeHedgePricing$json = {
 final $typed_data.Uint8List pdfDecomposeHedgePricingDescriptor = $convert.base64Decode(
     'ChhQZGZEZWNvbXBvc2VIZWRnZVByaWNpbmdKBAgBEAJSD3JhdGlvX3Blcl9zaGFyZQ==');
 
-@$core.Deprecated('Use pdfNavHedgeOnlySpotPricingDescriptor instead')
-const PdfNavHedgeOnlySpotPricing$json = {
-  '1': 'PdfNavHedgeOnlySpotPricing',
+@$core.Deprecated('Use pdfDecomposeOnlySpotPricingDescriptor instead')
+const PdfDecomposeOnlySpotPricing$json = {
+  '1': 'PdfDecomposeOnlySpotPricing',
 };
 
-/// Descriptor for `PdfNavHedgeOnlySpotPricing`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List pdfNavHedgeOnlySpotPricingDescriptor = $convert.base64Decode(
-    'ChpQZGZOYXZIZWRnZU9ubHlTcG90UHJpY2luZw==');
+/// Descriptor for `PdfDecomposeOnlySpotPricing`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pdfDecomposeOnlySpotPricingDescriptor = $convert.base64Decode(
+    'ChtQZGZEZWNvbXBvc2VPbmx5U3BvdFByaWNpbmc=');
 
