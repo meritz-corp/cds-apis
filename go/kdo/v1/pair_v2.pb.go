@@ -753,12 +753,15 @@ type PairV2Entry struct {
 	// 이 다리 주문의 PT구분코드. 새로 만들 때 비우면 00(일반). 수정할 때 칸이 없으면 저장된 값을 그대로 둔다 —
 	// PT 를 모르는 구 클라이언트가 다리를 고쳐도 PT 가 00 으로 돌아가지 않게. 자동 발사·다리 수동 주문·자동취소분 재발주가 모두 이 값을 싣는다.
 	ProgramTrading *ProgramTrading `protobuf:"varint,8,opt,name=program_trading,json=programTrading,proto3,enum=kdo.v1.common.ProgramTrading,oneof" json:"program_trading,omitempty"`
-	// 바스켓 다리 — 있으면 이 다리는 주식 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot 일 때만 쓸 수 있고,
-	// 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
-	// 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
-	// SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
-	// 종목마다 호가 위치·tp_code·PT 를 따로 둘 수 있다(PairV2BasketItem — 미설정이면 이 다리 값). 이 셋은 구성이 아니라
-	// 다른 설정처럼 UpdatePairV2 로 바꾼다(실행 중이면 재시작).
+	// 바스켓 다리 — 있으면 이 다리는 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot·conversion_reversal 일
+	// 때만 쓸 수 있고, 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다.
+	//   - future_spot: 주식 바스켓. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로 만든 것을 그대로 싣는다.
+	//   - conversion_reversal: 같은 행사가·만기의 지수옵션 콜·풋 두 종목(각 1계약). 서버가 콜, 풋 순서로 맞추고 풋은 이 다리와
+	//     반대 방향으로 낸다.
+	//
+	// 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든 SetPairV2BasketHold 로 바꾸고,
+	// UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다). 종목마다 호가 위치·tp_code·PT 를 따로 둘 수
+	// 있다(PairV2BasketItem — 미설정이면 이 다리 값). 이 셋은 구성이 아니라 다른 설정처럼 UpdatePairV2 로 바꾼다(실행 중이면 재시작).
 	Basket *PairV2Basket `protobuf:"bytes,9,opt,name=basket,proto3" json:"basket,omitempty"`
 }
 
@@ -850,7 +853,8 @@ func (x *PairV2Entry) GetBasket() *PairV2Basket {
 	return nil
 }
 
-// 바스켓 다리 구성 — 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은 방식).
+// 바스켓 다리 구성 — future_spot 은 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은
+// 방식), conversion_reversal 은 지수옵션 콜·풋 두 종목이다.
 type PairV2Basket struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -860,7 +864,8 @@ type PairV2Basket struct {
 	SourceEtf string `protobuf:"bytes,1,opt,name=source_etf,json=sourceEtf,proto3" json:"source_etf,omitempty"`
 	// 구성종목 — 주식만. PDF 의 현금·선물·ETF·해외 항목은 넣지 않는다(PreviewPairV2BasketResponse.excluded). 컨버전·리버설은 콜·풋 두 종목이다.
 	Items []*PairV2BasketItem `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
-	// 구성을 불러온 시각 — 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+	// 구성을 불러온 시각 — future_spot 은 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+	// conversion_reversal 은 PDF 가 없어 참고용이다(비우면 서버가 받은 시각을 넣는다).
 	LoadedAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=loaded_at,json=loadedAt,proto3" json:"loaded_at,omitempty"`
 }
 
@@ -928,8 +933,8 @@ type PairV2BasketItem struct {
 	// 1단위(선물 1계약 상당)당 주식 수 = PDF 1CU 수량 × 선물승수 ÷ (ETF CU × ETF 추종배수). 소수다 — k회차까지 누적 목표는
 	// round(unit_quantity × 누적 단위 수)(0.5 는 올림)이고, 1회차 목표가 0 초과 1 미만이면 1주로 올린다(mmm 과 같음). 컨버전·리버설은 1(옵션 1계약).
 	UnitQuantity float64 `protobuf:"fixed64,2,opt,name=unit_quantity,json=unitQuantity,proto3" json:"unit_quantity,omitempty"`
-	// 보류 — 켜면 이 종목은 주문을 내지 않는다. 회차 목표는 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
-	// 합성지수(스프레드)에는 그대로 남는다.
+	// 보류 — 켜면 이 종목은 주문을 내지 않는다. future_spot 은 회차 목표가 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
+	// conversion_reversal 은 콜·풋 중 하나라도 보류면 그 회차를 내지 않는다. 합성지수(스프레드)에는 그대로 남는다.
 	Held bool `protobuf:"varint,3,opt,name=held,proto3" json:"held,omitempty"`
 	// 종목 호가 위치 — 이 종목의 합성지수 가격이자 발주 가격. 미설정이면 다리(PairV2Entry.price_source) 값을 쓴다.
 	PriceSource *RelativePriceSource `protobuf:"varint,4,opt,name=price_source,json=priceSource,proto3,enum=kdo.v1.common.RelativePriceSource,oneof" json:"price_source,omitempty"`
@@ -2324,10 +2329,10 @@ type PairV2ExecutionLog struct {
 	// Deprecated: Do not use.
 	CounterPrice int64 `protobuf:"varint,8,opt,name=counter_price,json=counterPrice,proto3" json:"counter_price,omitempty"`
 	// base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
-	// 바스켓 다리면 합성지수(포인트)
+	// 바스켓 다리면 합성지수(포인트). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
 	BaseOrderPrice float64 `protobuf:"fixed64,15,opt,name=base_order_price,json=baseOrderPrice,proto3" json:"base_order_price,omitempty"`
 	// counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
-	// 바스켓 다리면 합성지수(포인트)
+	// 바스켓 다리면 합성지수(포인트). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
 	CounterOrderPrice float64 `protobuf:"fixed64,16,opt,name=counter_order_price,json=counterOrderPrice,proto3" json:"counter_order_price,omitempty"`
 	// base 발주 수량. 바스켓 다리면 바스켓 단위 수
 	BaseQty int64 `protobuf:"varint,9,opt,name=base_qty,json=baseQty,proto3" json:"base_qty,omitempty"`
@@ -3600,7 +3605,7 @@ type PairV2StatusUpdate struct {
 	HeldCount uint32 `protobuf:"varint,15,opt,name=held_count,json=heldCount,proto3" json:"held_count,omitempty"`
 	// 바스켓 다리 — 보류 종목의 금액 비중 %(단위수량 × 기준가)
 	HeldAmountPct *float64 `protobuf:"fixed64,16,opt,name=held_amount_pct,json=heldAmountPct,proto3,oneof" json:"held_amount_pct,omitempty"`
-	// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가)
+	// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
 	BasketIndex *float64 `protobuf:"fixed64,17,opt,name=basket_index,json=basketIndex,proto3,oneof" json:"basket_index,omitempty"`
 }
 

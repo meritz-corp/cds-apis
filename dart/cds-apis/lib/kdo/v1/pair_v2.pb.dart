@@ -574,12 +574,14 @@ class PairV2Entry extends $pb.GeneratedMessage {
   @$pb.TagNumber(8)
   void clearProgramTrading() => $_clearField(8);
 
-  /// 바스켓 다리 — 있으면 이 다리는 주식 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot 일 때만 쓸 수 있고,
-  /// 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로
-  /// 만든 것을 그대로 싣는다. 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든
-  /// SetPairV2BasketHold 로 바꾸고, UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다).
-  /// 종목마다 호가 위치·tp_code·PT 를 따로 둘 수 있다(PairV2BasketItem — 미설정이면 이 다리 값). 이 셋은 구성이 아니라
-  /// 다른 설정처럼 UpdatePairV2 로 바꾼다(실행 중이면 재시작).
+  /// 바스켓 다리 — 있으면 이 다리는 여러 종목의 바스켓이다(symbol 은 비운다). pricing 이 future_spot·conversion_reversal 일
+  /// 때만 쓸 수 있고, 한 페어에 바스켓 다리는 하나뿐이며 상대 다리는 지수선물 1종목이다.
+  /// - future_spot: 주식 바스켓. 구성(종목·단위수량)은 PreviewPairV2Basket 이 ETF PDF 로 만든 것을 그대로 싣는다.
+  /// - conversion_reversal: 같은 행사가·만기의 지수옵션 콜·풋 두 종목(각 1계약). 서버가 콜, 풋 순서로 맞추고 풋은 이 다리와
+  ///   반대 방향으로 낸다.
+  /// 구성을 바꾸는 것은 다리 정체 변경이라 정지 + 빈 실행 세션에서만 된다. 종목 보류는 언제든 SetPairV2BasketHold 로 바꾸고,
+  /// UpdatePairV2 는 저장된 보류 값을 유지한다(CreatePairV2 는 실은 값을 쓴다). 종목마다 호가 위치·tp_code·PT 를 따로 둘 수
+  /// 있다(PairV2BasketItem — 미설정이면 이 다리 값). 이 셋은 구성이 아니라 다른 설정처럼 UpdatePairV2 로 바꾼다(실행 중이면 재시작).
   @$pb.TagNumber(9)
   PairV2Basket get basket => $_getN(7);
   @$pb.TagNumber(9)
@@ -592,7 +594,8 @@ class PairV2Entry extends $pb.GeneratedMessage {
   PairV2Basket ensureBasket() => $_ensure(7);
 }
 
-/// 바스켓 다리 구성 — 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은 방식).
+/// 바스켓 다리 구성 — future_spot 은 대표 ETF PDF 의 주식 구성종목을 선물 1계약 상당 단위로 환산한 것(mmm 현선물 바스켓과 같은
+/// 방식), conversion_reversal 은 지수옵션 콜·풋 두 종목이다.
 class PairV2Basket extends $pb.GeneratedMessage {
   factory PairV2Basket({
     $core.String? sourceEtf,
@@ -649,7 +652,8 @@ class PairV2Basket extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   $pb.PbList<PairV2BasketItem> get items => $_getList(1);
 
-  /// 구성을 불러온 시각 — 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+  /// 구성을 불러온 시각 — future_spot 은 이 시점 PDF 의 스냅샷이다. 이후 PDF 가 바뀌어도 자동으로 반영하지 않는다.
+  /// conversion_reversal 은 PDF 가 없어 참고용이다(비우면 서버가 받은 시각을 넣는다).
   @$pb.TagNumber(3)
   $2.Timestamp get loadedAt => $_getN(2);
   @$pb.TagNumber(3)
@@ -735,8 +739,8 @@ class PairV2BasketItem extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearUnitQuantity() => $_clearField(2);
 
-  /// 보류 — 켜면 이 종목은 주문을 내지 않는다. 회차 목표는 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
-  /// 합성지수(스프레드)에는 그대로 남는다.
+  /// 보류 — 켜면 이 종목은 주문을 내지 않는다. future_spot 은 회차 목표가 계속 쌓여, 풀면 다음 회차가 밀린 수량을 메운다.
+  /// conversion_reversal 은 콜·풋 중 하나라도 보류면 그 회차를 내지 않는다. 합성지수(스프레드)에는 그대로 남는다.
   @$pb.TagNumber(3)
   $core.bool get held => $_getBF(2);
   @$pb.TagNumber(3)
@@ -2327,7 +2331,7 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   void clearDetail() => $_clearField(14);
 
   /// base 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
-  /// 바스켓 다리면 합성지수(포인트)
+  /// 바스켓 다리면 합성지수(포인트). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
   @$pb.TagNumber(15)
   $core.double get baseOrderPrice => $_getN(14);
   @$pb.TagNumber(15)
@@ -2338,7 +2342,7 @@ class PairV2ExecutionLog extends $pb.GeneratedMessage {
   void clearBaseOrderPrice() => $_clearField(15);
 
   /// counter 발주가 = 스프레드 측정에 쓴 그 가격 (원, 소수 그대로 — 선물은 소수 둘째 자리까지, 예: 900.75).
-  /// 바스켓 다리면 합성지수(포인트)
+  /// 바스켓 다리면 합성지수(포인트). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
   @$pb.TagNumber(16)
   $core.double get counterOrderPrice => $_getN(15);
   @$pb.TagNumber(16)
@@ -3726,7 +3730,7 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
   @$pb.TagNumber(16)
   void clearHeldAmountPct() => $_clearField(16);
 
-  /// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가)
+  /// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
   @$pb.TagNumber(17)
   $core.double get basketIndex => $_getN(16);
   @$pb.TagNumber(17)
