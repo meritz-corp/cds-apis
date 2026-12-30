@@ -840,6 +840,27 @@ pub struct PairV2StatusUpdate {
     /// 바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)
     #[prost(double, optional, tag="17")]
     pub basket_index: ::core::option::Option<f64>,
+    /// 다리별 실행 세션 회차 진행 — 회차 장부 기준(세션 시작 이후 모든 날짜·다리 수동 주문 포함)이라 기준 영업일
+    /// 주문 추적 집계(PairV2LegSummary)와 다를 수 있다. 실행 세션이 없으면(ResetPairV2Session 직후 등) 0.
+    /// 바스켓 다리면 미설정 — 종목별 진행은 PairV2BasketItemState.
+    #[prost(message, optional, tag="18")]
+    pub base_progress: ::core::option::Option<PairV2LegProgress>,
+    #[prost(message, optional, tag="19")]
+    pub counter_progress: ::core::option::Option<PairV2LegProgress>,
+}
+/// 다리 하나의 실행 세션 회차 진행 (PairV2StatusUpdate.base_progress·counter_progress).
+#[allow(clippy::derive_partial_eq_without_eq)]
+#[derive(Clone, Copy, PartialEq, ::prost::Message)]
+pub struct PairV2LegProgress {
+    /// 실행 세션 체결 수량
+    #[prost(int64, tag="1")]
+    pub filled_quantity: i64,
+    /// 완료회차까지 누적 목표 수량
+    #[prost(int64, tag="2")]
+    pub target_quantity: i64,
+    /// 세션 체결이 다 채운 회차 수 (0 ~ 완료회차) — 회차별 누적 목표를 넘은 회차 수라 진행 중 1회 수량을 바꿔도 맞다
+    #[prost(uint32, tag="3")]
+    pub filled_rounds: u32,
 }
 /// 페어 주문 추적 행
 #[allow(clippy::derive_partial_eq_without_eq)]

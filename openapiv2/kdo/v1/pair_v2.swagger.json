@@ -1899,6 +1899,27 @@
       "type": "object",
       "description": "지수추종 NAV — nav = F × tracking_multiple. 파라미터 없음(basis 미적용)."
     },
+    "pair_v2PairV2LegProgress": {
+      "type": "object",
+      "properties": {
+        "filledQuantity": {
+          "type": "string",
+          "format": "int64",
+          "title": "실행 세션 체결 수량"
+        },
+        "targetQuantity": {
+          "type": "string",
+          "format": "int64",
+          "title": "완료회차까지 누적 목표 수량"
+        },
+        "filledRounds": {
+          "type": "integer",
+          "format": "int64",
+          "title": "세션 체결이 다 채운 회차 수 (0 ~ 완료회차) — 회차별 누적 목표를 넘은 회차 수라 진행 중 1회 수량을 바꿔도 맞다"
+        }
+      },
+      "description": "다리 하나의 실행 세션 회차 진행 (PairV2StatusUpdate.base_progress·counter_progress)."
+    },
     "pair_v2PairV2LegSummary": {
       "type": "object",
       "properties": {
@@ -2271,6 +2292,13 @@
           "type": "number",
           "format": "double",
           "title": "바스켓 다리 — 현재 합성지수(current_spread 와 같은 시점·호가). conversion_reversal 은 합성선물(콜 − 풋 + 행사가)"
+        },
+        "baseProgress": {
+          "$ref": "#/definitions/pair_v2PairV2LegProgress",
+          "description": "다리별 실행 세션 회차 진행 — 회차 장부 기준(세션 시작 이후 모든 날짜·다리 수동 주문 포함)이라 기준 영업일\n주문 추적 집계(PairV2LegSummary)와 다를 수 있다. 실행 세션이 없으면(ResetPairV2Session 직후 등) 0.\n바스켓 다리면 미설정 — 종목별 진행은 PairV2BasketItemState."
+        },
+        "counterProgress": {
+          "$ref": "#/definitions/pair_v2PairV2LegProgress"
         }
       },
       "title": "StreamPairV2Status 스트리밍 응답 — 운영 단계 변경 시마다 emit"

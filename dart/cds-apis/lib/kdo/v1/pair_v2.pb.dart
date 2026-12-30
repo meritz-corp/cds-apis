@@ -3507,6 +3507,8 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
     $core.int? heldCount,
     $core.double? heldAmountPct,
     $core.double? basketIndex,
+    PairV2LegProgress? baseProgress,
+    PairV2LegProgress? counterProgress,
   }) {
     final result = create();
     if (pairV2 != null) result.pairV2 = pairV2;
@@ -3526,6 +3528,8 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
     if (heldCount != null) result.heldCount = heldCount;
     if (heldAmountPct != null) result.heldAmountPct = heldAmountPct;
     if (basketIndex != null) result.basketIndex = basketIndex;
+    if (baseProgress != null) result.baseProgress = baseProgress;
+    if (counterProgress != null) result.counterProgress = counterProgress;
     return result;
   }
 
@@ -3552,6 +3556,8 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
     ..a<$core.int>(15, _omitFieldNames ? '' : 'heldCount', $pb.PbFieldType.OU3)
     ..a<$core.double>(16, _omitFieldNames ? '' : 'heldAmountPct', $pb.PbFieldType.OD)
     ..a<$core.double>(17, _omitFieldNames ? '' : 'basketIndex', $pb.PbFieldType.OD)
+    ..aOM<PairV2LegProgress>(18, _omitFieldNames ? '' : 'baseProgress', subBuilder: PairV2LegProgress.create)
+    ..aOM<PairV2LegProgress>(19, _omitFieldNames ? '' : 'counterProgress', subBuilder: PairV2LegProgress.create)
     ..hasRequiredFields = false
   ;
 
@@ -3739,6 +3745,105 @@ class PairV2StatusUpdate extends $pb.GeneratedMessage {
   $core.bool hasBasketIndex() => $_has(16);
   @$pb.TagNumber(17)
   void clearBasketIndex() => $_clearField(17);
+
+  /// 다리별 실행 세션 회차 진행 — 회차 장부 기준(세션 시작 이후 모든 날짜·다리 수동 주문 포함)이라 기준 영업일
+  /// 주문 추적 집계(PairV2LegSummary)와 다를 수 있다. 실행 세션이 없으면(ResetPairV2Session 직후 등) 0.
+  /// 바스켓 다리면 미설정 — 종목별 진행은 PairV2BasketItemState.
+  @$pb.TagNumber(18)
+  PairV2LegProgress get baseProgress => $_getN(17);
+  @$pb.TagNumber(18)
+  set baseProgress(PairV2LegProgress value) => $_setField(18, value);
+  @$pb.TagNumber(18)
+  $core.bool hasBaseProgress() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearBaseProgress() => $_clearField(18);
+  @$pb.TagNumber(18)
+  PairV2LegProgress ensureBaseProgress() => $_ensure(17);
+
+  @$pb.TagNumber(19)
+  PairV2LegProgress get counterProgress => $_getN(18);
+  @$pb.TagNumber(19)
+  set counterProgress(PairV2LegProgress value) => $_setField(19, value);
+  @$pb.TagNumber(19)
+  $core.bool hasCounterProgress() => $_has(18);
+  @$pb.TagNumber(19)
+  void clearCounterProgress() => $_clearField(19);
+  @$pb.TagNumber(19)
+  PairV2LegProgress ensureCounterProgress() => $_ensure(18);
+}
+
+/// 다리 하나의 실행 세션 회차 진행 (PairV2StatusUpdate.base_progress·counter_progress).
+class PairV2LegProgress extends $pb.GeneratedMessage {
+  factory PairV2LegProgress({
+    $fixnum.Int64? filledQuantity,
+    $fixnum.Int64? targetQuantity,
+    $core.int? filledRounds,
+  }) {
+    final result = create();
+    if (filledQuantity != null) result.filledQuantity = filledQuantity;
+    if (targetQuantity != null) result.targetQuantity = targetQuantity;
+    if (filledRounds != null) result.filledRounds = filledRounds;
+    return result;
+  }
+
+  PairV2LegProgress._();
+
+  factory PairV2LegProgress.fromBuffer($core.List<$core.int> data, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(data, registry);
+  factory PairV2LegProgress.fromJson($core.String json, [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'PairV2LegProgress', package: const $pb.PackageName(_omitMessageNames ? '' : 'kdo.v1.pair_v2'), createEmptyInstance: create)
+    ..aInt64(1, _omitFieldNames ? '' : 'filledQuantity')
+    ..aInt64(2, _omitFieldNames ? '' : 'targetQuantity')
+    ..a<$core.int>(3, _omitFieldNames ? '' : 'filledRounds', $pb.PbFieldType.OU3)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2LegProgress clone() => PairV2LegProgress()..mergeFromMessage(this);
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  PairV2LegProgress copyWith(void Function(PairV2LegProgress) updates) => super.copyWith((message) => updates(message as PairV2LegProgress)) as PairV2LegProgress;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static PairV2LegProgress create() => PairV2LegProgress._();
+  @$core.override
+  PairV2LegProgress createEmptyInstance() => create();
+  static $pb.PbList<PairV2LegProgress> createRepeated() => $pb.PbList<PairV2LegProgress>();
+  @$core.pragma('dart2js:noInline')
+  static PairV2LegProgress getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<PairV2LegProgress>(create);
+  static PairV2LegProgress? _defaultInstance;
+
+  /// 실행 세션 체결 수량
+  @$pb.TagNumber(1)
+  $fixnum.Int64 get filledQuantity => $_getI64(0);
+  @$pb.TagNumber(1)
+  set filledQuantity($fixnum.Int64 value) => $_setInt64(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasFilledQuantity() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearFilledQuantity() => $_clearField(1);
+
+  /// 완료회차까지 누적 목표 수량
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get targetQuantity => $_getI64(1);
+  @$pb.TagNumber(2)
+  set targetQuantity($fixnum.Int64 value) => $_setInt64(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasTargetQuantity() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTargetQuantity() => $_clearField(2);
+
+  /// 세션 체결이 다 채운 회차 수 (0 ~ 완료회차) — 회차별 누적 목표를 넘은 회차 수라 진행 중 1회 수량을 바꿔도 맞다
+  @$pb.TagNumber(3)
+  $core.int get filledRounds => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set filledRounds($core.int value) => $_setUnsignedInt32(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasFilledRounds() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearFilledRounds() => $_clearField(3);
 }
 
 /// 페어 주문 추적 행

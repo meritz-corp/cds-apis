@@ -1001,6 +1001,8 @@ const PairV2StatusUpdate$json = {
     {'1': 'held_count', '3': 15, '4': 1, '5': 13, '10': 'heldCount'},
     {'1': 'held_amount_pct', '3': 16, '4': 1, '5': 1, '9': 7, '10': 'heldAmountPct', '17': true},
     {'1': 'basket_index', '3': 17, '4': 1, '5': 1, '9': 8, '10': 'basketIndex', '17': true},
+    {'1': 'base_progress', '3': 18, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2LegProgress', '10': 'baseProgress'},
+    {'1': 'counter_progress', '3': 19, '4': 1, '5': 11, '6': '.kdo.v1.pair_v2.PairV2LegProgress', '10': 'counterProgress'},
   ],
   '8': [
     {'1': '_current_spread'},
@@ -1032,11 +1034,30 @@ final $typed_data.Uint8List pairV2StatusUpdateDescriptor = $convert.base64Decode
     'eRgNIAEoA0gGUhhjb3VudGVyTmV4dFJvdW5kUXVhbnRpdHmIAQESNAoWbm9uX2NvbnRpbnVvdX'
     'Nfc3ltYm9scxgOIAMoCVIUbm9uQ29udGludW91c1N5bWJvbHMSHQoKaGVsZF9jb3VudBgPIAEo'
     'DVIJaGVsZENvdW50EisKD2hlbGRfYW1vdW50X3BjdBgQIAEoAUgHUg1oZWxkQW1vdW50UGN0iA'
-    'EBEiYKDGJhc2tldF9pbmRleBgRIAEoAUgIUgtiYXNrZXRJbmRleIgBAUIRCg9fY3VycmVudF9z'
-    'cHJlYWRCFAoSX2Jhc2VfdG9wX3F1YW50aXR5QhcKFV9jb3VudGVyX3RvcF9xdWFudGl0eUIZCh'
-    'dfcHJldmlvdXNfZmlsbF9yYXRlX3BjdEIUChJfbGFzdF9sYXVuY2hfZXJyb3JCGwoZX2Jhc2Vf'
-    'bmV4dF9yb3VuZF9xdWFudGl0eUIeChxfY291bnRlcl9uZXh0X3JvdW5kX3F1YW50aXR5QhIKEF'
-    '9oZWxkX2Ftb3VudF9wY3RCDwoNX2Jhc2tldF9pbmRleA==');
+    'EBEiYKDGJhc2tldF9pbmRleBgRIAEoAUgIUgtiYXNrZXRJbmRleIgBARJGCg1iYXNlX3Byb2dy'
+    'ZXNzGBIgASgLMiEua2RvLnYxLnBhaXJfdjIuUGFpclYyTGVnUHJvZ3Jlc3NSDGJhc2VQcm9ncm'
+    'VzcxJMChBjb3VudGVyX3Byb2dyZXNzGBMgASgLMiEua2RvLnYxLnBhaXJfdjIuUGFpclYyTGVn'
+    'UHJvZ3Jlc3NSD2NvdW50ZXJQcm9ncmVzc0IRCg9fY3VycmVudF9zcHJlYWRCFAoSX2Jhc2VfdG'
+    '9wX3F1YW50aXR5QhcKFV9jb3VudGVyX3RvcF9xdWFudGl0eUIZChdfcHJldmlvdXNfZmlsbF9y'
+    'YXRlX3BjdEIUChJfbGFzdF9sYXVuY2hfZXJyb3JCGwoZX2Jhc2VfbmV4dF9yb3VuZF9xdWFudG'
+    'l0eUIeChxfY291bnRlcl9uZXh0X3JvdW5kX3F1YW50aXR5QhIKEF9oZWxkX2Ftb3VudF9wY3RC'
+    'DwoNX2Jhc2tldF9pbmRleA==');
+
+@$core.Deprecated('Use pairV2LegProgressDescriptor instead')
+const PairV2LegProgress$json = {
+  '1': 'PairV2LegProgress',
+  '2': [
+    {'1': 'filled_quantity', '3': 1, '4': 1, '5': 3, '10': 'filledQuantity'},
+    {'1': 'target_quantity', '3': 2, '4': 1, '5': 3, '10': 'targetQuantity'},
+    {'1': 'filled_rounds', '3': 3, '4': 1, '5': 13, '10': 'filledRounds'},
+  ],
+};
+
+/// Descriptor for `PairV2LegProgress`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List pairV2LegProgressDescriptor = $convert.base64Decode(
+    'ChFQYWlyVjJMZWdQcm9ncmVzcxInCg9maWxsZWRfcXVhbnRpdHkYASABKANSDmZpbGxlZFF1YW'
+    '50aXR5EicKD3RhcmdldF9xdWFudGl0eRgCIAEoA1IOdGFyZ2V0UXVhbnRpdHkSIwoNZmlsbGVk'
+    'X3JvdW5kcxgDIAEoDVIMZmlsbGVkUm91bmRz');
 
 @$core.Deprecated('Use pairV2OrderDescriptor instead')
 const PairV2Order$json = {
